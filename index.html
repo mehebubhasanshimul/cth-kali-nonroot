@@ -89,12 +89,12 @@ code.secret{font-size:1.05em;letter-spacing:.5px}
 button.locked{opacity:.55}
 table.cmp{width:100%;border-collapse:collapse;font-size:13px}table.cmp td,table.cmp th{border:1px solid #134e4a;padding:8px;text-align:left;vertical-align:top}
 </style><style>
-/* ===== v1.7.0 pages / terminal / lock / unique crimson design ===== */
-:root{--bg:#070408;--panel:#12070b;--accent:#ff3355;--accent2:#22d3ee;--cardPad:16px;--gap:14px}
-body{background:radial-gradient(900px 520px at 85% -10%,rgba(255,51,85,.28),transparent),radial-gradient(700px 500px at -10% 30%,rgba(34,211,238,.14),transparent),var(--bg);padding-bottom:92px}
+/* ===== v1.8.0 pages / terminal / lock / unique crimson design ===== */
+:root{--bg:#010a05;--panel:#03170d;--accent:#00e676;--accent2:#22d3ee;--cardPad:16px;--gap:14px}
+body{background:radial-gradient(900px 520px at 85% -10%,rgba(0,230,118,.28),transparent),radial-gradient(700px 500px at -10% 30%,rgba(34,211,238,.14),transparent),var(--bg);padding-bottom:92px}
 body[data-density="compact"]{--cardPad:10px;--gap:8px}
 body[data-density="spacious"]{--cardPad:22px;--gap:20px}
-.card{padding:var(--cardPad);margin:var(--gap) 0;background:linear-gradient(160deg,rgba(32,8,16,.94),rgba(5,8,18,.96));border-color:color-mix(in srgb,var(--accent) 42%,transparent)}
+.card{padding:var(--cardPad);margin:var(--gap) 0;background:linear-gradient(160deg,rgba(3,32,18,.94),rgba(5,8,18,.96));border-color:color-mix(in srgb,var(--accent) 42%,transparent)}
 main{padding:0 14px;max-width:820px;margin:auto}
 .page{display:none}.page.on{display:block;animation:pageIn .25s ease}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -115,7 +115,7 @@ nav button{flex:1;padding:6px 2px;font-size:10.5px}
 nav button.on{color:#fff;background:color-mix(in srgb,var(--accent) 28%,transparent)}
 .statusGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.statusGrid{grid-template-columns:1fr 1fr}}
-.statusCard{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(255,51,85,.16),rgba(34,211,238,.08));text-align:center}
+.statusCard{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(0,230,118,.16),rgba(34,211,238,.08));text-align:center}
 .statusCard .bigIcon{font-size:42px;line-height:1}
 .statusCard b{display:block;margin:6px 0 2px}
 .statusCard .st{font-size:12.5px;color:#cbd5e1;white-space:pre-wrap;word-break:break-word}
@@ -133,7 +133,7 @@ nav button.on{color:#fff;background:color-mix(in srgb,var(--accent) 28%,transpar
 .termMeta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px}
 .switchRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#lockOverlay{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:radial-gradient(700px 500px at 50% 0%,rgba(255,51,85,.35),transparent),#070408}
+#lockOverlay{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:radial-gradient(700px 500px at 50% 0%,rgba(0,230,118,.35),transparent),#070408}
 #lockOverlay.on{display:grid}
 .lockBox{width:min(420px,100%);text-align:center;background:rgba(18,7,11,.96);border:1px solid var(--accent);border-radius:24px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
 .lockBox .lockIcon{font-size:58px}
@@ -145,7 +145,7 @@ select,input[type=number]{background:#020617;color:#fff;border:1px solid var(--a
 .pageSub{color:#b6c2cf;margin:0 2px 10px;font-size:.92em}
 </style><style>
 /* professional logo + live hacker hero animation */
-.cthLogo{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(255,51,85,.55)) drop-shadow(0 0 10px rgba(34,211,238,.35));animation:logoFloat 3.2s ease-in-out infinite}
+.cthLogo{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(0,230,118,.55)) drop-shadow(0 0 10px rgba(34,211,238,.35));animation:logoFloat 3.2s ease-in-out infinite}
 .cthLogo.miniLogo{width:42px;height:42px;animation:none}
 .devCard .cthLogo{width:92px;height:92px}
 @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
@@ -156,7 +156,7 @@ select,input[type=number]{background:#020617;color:#fff;border:1px solid var(--a
 @keyframes wingFlap{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
 .circuitLine{animation:circuitDash 1.2s linear infinite}
 @keyframes circuitDash{to{stroke-dashoffset:-16}}
-.heroScene{display:block;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:22px;background:radial-gradient(520px 260px at 50% 0%,rgba(255,51,85,.28),transparent),linear-gradient(160deg,#16040a,#020617);padding:14px;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.heroScene{display:block;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:22px;background:radial-gradient(520px 260px at 50% 0%,rgba(0,230,118,.28),transparent),linear-gradient(160deg,#16040a,#020617);padding:14px;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .heroScene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px);pointer-events:none;animation:scanMove 7s linear infinite}
 @keyframes scanMove{to{background-position:0 90px}}
 .heroSvg{width:100%;height:auto;display:block}
@@ -176,7 +176,7 @@ select,input[type=number]{background:#020617;color:#fff;border:1px solid var(--a
 .heroCaption{position:relative;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
 body.no-anim .cthLogo,body.no-anim .heroScene:before,body.no-anim .heroSvg *{animation:none!important}
 </style><style>
-/* v1.7.0 size fix: full phone width, no squeezed left column */
+/* v1.8.0 size fix: full phone width, no squeezed left column */
 html,body{width:100%!important;max-width:100%!important;min-height:100%;margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{position:relative}
@@ -196,211 +196,211 @@ input,textarea,select,pre,code{-webkit-user-select:text;user-select:text}
 .appItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff}
 .appItem .ai{font-size:24px}.appItem small{display:block;color:#b6c2cf;font-weight:400;word-break:break-all}
 .hubGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hubCard{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(255,51,85,.16),rgba(34,211,238,.08));text-align:center}
+.hubCard{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(0,230,118,.16),rgba(34,211,238,.08));text-align:center}
 .hubCard .hi{font-size:38px}.hubCard b{display:block;margin:6px 0 2px}.hubCard .hs{font-size:12px;color:#cbd5e1;margin:4px 0 10px}
 #controlOut{white-space:pre-wrap;word-break:break-word;background:#02140a;border:1px solid rgba(34,211,238,.4);border-radius:12px;padding:12px;min-height:56px;font-size:.92em;line-height:1.7}
 nav button{font-size:9.5px;padding:6px 1px}nav .ic{font-size:18px}
 </style></head><body><canvas id="matrix"></canvas><div id="lockOverlay" aria-modal="true" role="dialog">
-<div class="lockBox"><div class="lockIcon">🐉🔒</div><h2>CTH KALI</h2>
+<div class="lockBox"><div class="lockIcon"></div><h2>CTH KALI</h2>
 <p class="small" data-bn="অ্যাপ লক করা আছে। PIN দাও অথবা বায়োমেট্রিক ব্যবহার করো।" data-en="App is locked. Enter PIN or use biometrics."></p>
 <input id="lockPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="PIN">
-<button id="unlockBtn" data-bn="🔓 আনলক" data-en="🔓 Unlock">🔓 আনলক</button>
-<button id="bioUnlockBtn" class="ghost" data-bn="👆 বায়োমেট্রিক আনলক" data-en="👆 Biometric unlock">👆 বায়োমেট্রিক আনলক</button>
+<button id="unlockBtn" data-bn=" আনলক" data-en=" Unlock"> আনলক</button>
+<button id="bioUnlockBtn" class="ghost" data-bn=" বায়োমেট্রিক আনলক" data-en=" Biometric unlock"> বায়োমেট্রিক আনলক</button>
 <p class="small" id="lockMsg"></p></div></div><div id="topbar">
 <svg class="cthLogo miniLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
-<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
-<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e676"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
 <path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
-<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
-<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#00e676" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#065f46" stroke="#00e676"></path>
 <path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
 <path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
 <path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
 <ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
-<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#00e676"></ellipse>
 <path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
 <path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
 <path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#00e676"></circle>
 <path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
-</svg><div><div class="brand">CTH <span>KALI</span></div><div class="pageName" id="pageName">🏠 হোম</div></div>
-<div class="spacer"></div><button class="ghost" id="lockNowBtn" title="Lock">🔒</button>
-<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn="🏠 হোম" data-en="🏠 Home">🏠 হোম</span></button><button data-page="tools" role="tab"><span data-bn="🛠️ টুলস" data-en="🛠️ Tools">🛠️ টুলস</span></button><button data-page="terminal" role="tab"><span data-bn="⌨️ টার্মিনাল" data-en="⌨️ Terminal">⌨️ টার্মিনাল</span></button><button data-page="control" role="tab"><span data-bn="📱 কন্ট্রোল" data-en="📱 Control">📱 কন্ট্রোল</span></button><button data-page="network" role="tab"><span data-bn="📡 নেটওয়ার্ক" data-en="📡 Network">📡 নেটওয়ার্ক</span></button><button data-page="learn" role="tab"><span data-bn="🎓 শেখা" data-en="🎓 Learn">🎓 শেখা</span></button><button data-page="settings" role="tab"><span data-bn="⚙️ সেটিংস" data-en="⚙️ Settings">⚙️ সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle">🏠 <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
-<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
-<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+</svg><div><div class="brand">CTH <span>KALI</span></div><div class="pageName" id="pageName"> হোম</div></div>
+<div class="spacer"></div><button class="ghost" id="lockNowBtn" title="Lock"></button>
+<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn=" হোম" data-en=" Home"> হোম</span></button><button data-page="tools" role="tab"><span data-bn=" টুলস" data-en=" Tools"> টুলস</span></button><button data-page="terminal" role="tab"><span data-bn=" টার্মিনাল" data-en=" Terminal"> টার্মিনাল</span></button><button data-page="control" role="tab"><span data-bn=" কন্ট্রোল" data-en=" Control"> কন্ট্রোল</span></button><button data-page="network" role="tab"><span data-bn=" নেটওয়ার্ক" data-en=" Network"> নেটওয়ার্ক</span></button><button data-page="ai" role="tab"><span data-bn="AI সহকারী" data-en="AI Assistant">AI সহকারী</span></button><button data-page="settings" role="tab"><span data-bn=" সেটিংস" data-en=" Settings"> সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle"> <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e676"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
 <path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
-<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
-<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#00e676" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#065f46" stroke="#00e676"></path>
 <path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
 <path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
 <path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
 <ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
-<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#00e676"></ellipse>
 <path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
 <path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
 <path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#00e676"></circle>
 <path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
 </svg></div>
-<header><div class="mascots"><svg class="penguin" viewbox="0 0 64 76" aria-label="Linux penguin"><ellipse cx="32" cy="42" rx="22" ry="30" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"></ellipse><ellipse cx="32" cy="50" rx="13" ry="20" fill="#f8fafc"></ellipse><circle cx="25" cy="28" r="3.4" fill="#fff"></circle><circle cx="39" cy="28" r="3.4" fill="#fff"></circle><circle cx="25" cy="28" r="1.6" fill="#0f172a"></circle><circle cx="39" cy="28" r="1.6" fill="#0f172a"></circle><path d="M27 34 L37 34 L32 40Z" fill="#f59e0b"></path><path d="M11 42 Q2 52 10 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M53 42 Q62 52 54 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><ellipse cx="23" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse><ellipse cx="41" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse></svg><div class="dragonFly">🐉</div></div><div class="title glitch">CTH <span>KALI</span> NON-ROOT</div>
+<header><div class="mascots"><svg class="penguin" viewbox="0 0 64 76" aria-label="Linux penguin"><ellipse cx="32" cy="42" rx="22" ry="30" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"></ellipse><ellipse cx="32" cy="50" rx="13" ry="20" fill="#f8fafc"></ellipse><circle cx="25" cy="28" r="3.4" fill="#fff"></circle><circle cx="39" cy="28" r="3.4" fill="#fff"></circle><circle cx="25" cy="28" r="1.6" fill="#0f172a"></circle><circle cx="39" cy="28" r="1.6" fill="#0f172a"></circle><path d="M27 34 L37 34 L32 40Z" fill="#f59e0b"></path><path d="M11 42 Q2 52 10 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M53 42 Q62 52 54 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><ellipse cx="23" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse><ellipse cx="41" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse></svg><svg class="dragonFly" viewBox="0 0 100 80" width="54"><path d="M8 58 C28 18 62 6 92 18 C74 28 66 40 68 54 C52 40 32 48 26 66 C40 60 54 66 60 76 C42 72 20 70 8 58Z" fill="rgba(0,230,118,.2)" stroke="#00e676" stroke-width="4" stroke-linejoin="round"/><circle cx="76" cy="30" r="4" fill="#00e676"/></svg></div><div class="title glitch">CTH <span>KALI</span> NON-ROOT</div>
 <div class="sub">Kali NetHunter — নন-রুট ও রুট, দুই ফোনেই Kali Linux<br>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
 <div class="row" style="justify-content:center;margin-top:10px"></div><div id="bootTerm" aria-hidden="true"></div></header>
 
-<div class="warn" data-bn="⚠️ সৎ কথা: এটা অফিসিয়াল Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; পদ্ধতি (Termux-এর ভিতরে)। রুট/কার্নেল ছাড়া WiFi monitor mode, packet injection, BadUSB চলবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে, অনুমতি নিয়ে শেখার জন্য ব্যবহার করো। অন্যের সিস্টেমে অনুমতি ছাড়া টেস্ট করা অপরাধ।" data-en="⚠️ Honest note: this is the official Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; method (inside Termux). Without root/kernel, WiFi monitor mode, packet injection and BadUSB will not work. Use only on your own devices/networks with permission. Testing others' systems without permission is a crime."></div>
+<div class="warn" data-bn=" সৎ কথা: এটা অফিসিয়াল Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; পদ্ধতি (Termux-এর ভিতরে)। রুট/কার্নেল ছাড়া WiFi monitor mode, packet injection, BadUSB চলবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে, অনুমতি নিয়ে শেখার জন্য ব্যবহার করো। অন্যের সিস্টেমে অনুমতি ছাড়া টেস্ট করা অপরাধ।" data-en=" Honest note: this is the official Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; method (inside Termux). Without root/kernel, WiFi monitor mode, packet injection and BadUSB will not work. Use only on your own devices/networks with permission. Testing others' systems without permission is a crime."></div>
 
 <section class="heroScene" aria-label="Live hacker animation">
 <svg class="heroSvg" viewbox="0 0 380 230" role="img" aria-label="Animated hooded hacker cartoon with Tux and dragon">
-<defs><lineargradient id="heroGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
-<circle class="heroRing" cx="190" cy="112" r="78" fill="none" stroke="#ff3355" stroke-width="2"></circle>
+<defs><lineargradient id="heroGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e676"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<circle class="heroRing" cx="190" cy="112" r="78" fill="none" stroke="#00e676" stroke-width="2"></circle>
 <circle cx="190" cy="112" r="86" fill="none" stroke="#22d3ee" stroke-opacity=".25" stroke-dasharray="5 8"></circle>
 <g font-family="monospace" font-size="11" fill="#22d3ee" opacity=".75">
 <text x="18" y="34">0101 KALI</text><text x="292" y="42">root@cth:~#</text><text x="24" y="196">nethunter</text><text x="292" y="198">bootkali</text></g>
 <g class="heroTux"><ellipse cx="62" cy="150" rx="27" ry="38" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"></ellipse><ellipse cx="62" cy="160" rx="16" ry="25" fill="#f8fafc"></ellipse><circle cx="53" cy="132" r="3" fill="#fff"></circle><circle cx="71" cy="132" r="3" fill="#fff"></circle><path d="M55 140 L69 140 L62 148Z" fill="#f59e0b"></path><ellipse cx="50" cy="190" rx="10" ry="4" fill="#f59e0b"></ellipse><ellipse cx="74" cy="190" rx="10" ry="4" fill="#f59e0b"></ellipse></g>
-<g class="heroDragon"><text x="306" y="112" font-size="58">🐉</text></g>
+<g class="heroDragon" fill="none" stroke="#00e676" stroke-width="5" stroke-linecap="round"><path d="M282 132 C300 88 338 70 366 82 C348 92 340 104 342 118 C326 104 306 112 300 132 C314 128 326 136 330 150 C312 146 294 146 282 132Z" fill="rgba(0,230,118,.18)"/><circle cx="344" cy="96" r="4" fill="#00e676"/></g>
 <g class="heroHacker">
 <path d="M132 112 C132 58 156 34 190 34 C224 34 248 58 248 112 L238 158 C218 172 162 172 142 158Z" fill="#111827" stroke="url(#heroGlow)" stroke-width="3"></path>
 <path d="M150 110 C150 76 166 58 190 58 C214 58 230 76 230 110 C230 140 214 156 190 156 C166 156 150 140 150 110Z" fill="#020617"></path>
-<ellipse class="logoEye" cx="174" cy="106" rx="7" ry="4" fill="#22d3ee"></ellipse><ellipse class="logoEye" cx="206" cy="106" rx="7" ry="4" fill="#ff3355"></ellipse>
+<ellipse class="logoEye" cx="174" cy="106" rx="7" ry="4" fill="#22d3ee"></ellipse><ellipse class="logoEye" cx="206" cy="106" rx="7" ry="4" fill="#00e676"></ellipse>
 <path d="M168 132 Q190 143 212 132" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"></path>
-<path class="typeArmL" d="M148 150 C128 164 122 178 130 190 L158 178Z" fill="#1f2937" stroke="#ff3355"></path>
+<path class="typeArmL" d="M148 150 C128 164 122 178 130 190 L158 178Z" fill="#1f2937" stroke="#00e676"></path>
 <path class="typeArmR" d="M232 150 C252 164 258 178 250 190 L222 178Z" fill="#1f2937" stroke="#22d3ee"></path>
 </g>
 <g><rect x="132" y="168" width="116" height="42" rx="8" fill="#020617" stroke="#22d3ee" stroke-width="2"></rect>
 <path class="codeLine" d="M144 182 H224 M144 194 H204" stroke="#7CFC9A" stroke-width="4" stroke-linecap="round"></path>
-<path d="M122 212 H258 L246 224 H134Z" fill="#1f2937" stroke="#ff3355"></path></g>
+<path d="M122 212 H258 L246 224 H134Z" fill="#1f2937" stroke="#00e676"></path></g>
 </svg>
-<div class="heroCaption"><div><b>🐉 LIVE HACKER MODE</b><div class="small">হুডেড হ্যাকার কার্টুন · লাইভ টার্মিনাল টাইপিং · ম্যাট্রিক্স · গ্লিচ · Tux ও ড্রাগন</div></div>
+<div class="heroCaption"><div><b> LIVE HACKER MODE</b><div class="small">হুডেড হ্যাকার কার্টুন · লাইভ টার্মিনাল টাইপিং · ম্যাট্রিক্স · গ্লিচ · Tux ও ড্রাগন</div></div>
 </div>
-</section><section class="card pageCard"><h2>📡 লাইভ স্ট্যাটাস</h2>
+</section><section class="card pageCard"><h2> লাইভ স্ট্যাটাস</h2>
 <div class="statusGrid">
-<div class="statusCard"><div class="bigIcon">📶</div><b>WiFi</b><div class="st" id="homeWifiStatus">চেক করা হয়নি</div></div>
-<div class="statusCard"><div class="bigIcon">🔵</div><b>Bluetooth</b><div class="st" id="homeBtStatus">চেক করা হয়নি</div></div>
-<div class="statusCard"><div class="bigIcon">🔐</div><b>Root</b><div class="st" id="homeRootStatus">চেক করা হয়নি</div></div>
-<div class="statusCard"><div class="bigIcon">🔋</div><b>Battery</b><div class="st" id="homeBattStatus">চেক করা হয়নি</div></div>
-</div><div class="row" style="margin-top:12px"><button onclick="refreshNetworkStatus()">🔄 স্ট্যাটাস রিফ্রেশ</button>
-<button class="ghost" onclick="showPage('network')">📡 নেটওয়ার্ক পেজ</button></div></section>
-<section class="card pageCard"><h2>⚡ দ্রুত শুরু</h2><div class="quickGrid">
-<button onclick="showPage('terminal')">⌨️<br>টার্মিনাল</button>
-<button onclick="showPage('tools')">🛠️<br>টুলস</button>
-<button onclick="showPage('network')">📶<br>WiFi / BT</button>
-<button onclick="showPage('learn')">🎓<br>শেখা</button>
-<button onclick="showPage('control')">📱<br>ফোন কন্ট্রোল</button>
-<button onclick="nat('termux')">🐉<br>Termux</button>
-<button onclick="openKeX()">🖥️<br>KeX</button>
+<div class="statusCard"><div class="bigIcon"></div><b>WiFi</b><div class="st" id="homeWifiStatus">চেক করা হয়নি</div></div>
+<div class="statusCard"><div class="bigIcon"></div><b>Bluetooth</b><div class="st" id="homeBtStatus">চেক করা হয়নি</div></div>
+<div class="statusCard"><div class="bigIcon"></div><b>Root</b><div class="st" id="homeRootStatus">চেক করা হয়নি</div></div>
+<div class="statusCard"><div class="bigIcon"></div><b>Battery</b><div class="st" id="homeBattStatus">চেক করা হয়নি</div></div>
+</div><div class="row" style="margin-top:12px"><button onclick="refreshNetworkStatus()"> স্ট্যাটাস রিফ্রেশ</button>
+<button class="ghost" onclick="showPage('network')"> নেটওয়ার্ক পেজ</button></div></section>
+<section class="card pageCard"><h2> দ্রুত শুরু</h2><div class="quickGrid">
+<button onclick="showPage('terminal')"><br>টার্মিনাল</button>
+<button onclick="showPage('tools')"><br>টুলস</button>
+<button onclick="showPage('network')"><br>WiFi / BT</button>
+<button onclick="showPage('ai')"><br>AI</button>
+<button onclick="showPage('control')"><br>ফোন কন্ট্রোল</button>
+<button onclick="nat('termux')"><br>Termux</button>
+<button onclick="openKeX()"><br>KeX</button>
 </div></section>
-<section class="card pageCard"><h2>🐉 NetHunter ফিচার</h2>
+<section class="card pageCard"><h2> NetHunter ফিচার</h2>
 <p class="small">সব টুল শুধু নিজের ডিভাইস/নেটওয়ার্ক বা লিখিত অনুমতিপ্রাপ্ত ল্যাবে।</p>
 <div class="featureGrid">
-<div class="feature"><div class="fi">📱</div><b>Rootless</b><p>Termux + proot দিয়ে নন-রুট ফোনে Kali পরিবেশ ও KeX ডেস্কটপ।</p></div>
-<div class="feature"><div class="fi">🔐</div><b>Full / Root</b><p>রুট থাকলে chroot অবস্থা, bootkali গাইড ও ডায়াগনস্টিক।</p></div>
-<div class="feature"><div class="fi">⌨️</div><b>আসল টার্মিনাল</b><p>Android shell, রুট থাকলে su shell; Termux/NetHunter চালুর পথ।</p></div>
-<div class="feature"><div class="fi">🖥️</div><b>KeX Desktop</b><p>গ্রাফিক্যাল Kali ডেস্কটপ চালু/বন্ধ ও শর্টকাট।</p></div>
-<div class="feature"><div class="fi">🔎</div><b>তথ্য সংগ্রহ</b><p>নিজের নেটওয়ার্ক, DNS, WHOIS, পোর্ট ও সার্ভিস যাচাই।</p></div>
-<div class="feature"><div class="fi">🛡️</div><b>ভালনারেবিলিটি শেখা</b><p>নিজের ল্যাব/ওয়েবসাইটের হেডার, SSL ও কনফিগারেশন পরীক্ষা।</p></div>
-<div class="feature"><div class="fi">🌐</div><b>ওয়েব টুলস</b><p>curl, openssl, dig ও অনুমতিপ্রাপ্ত ল্যাবের জন্য গাইড।</p></div>
-<div class="feature"><div class="fi">📱</div><b>ফোন কন্ট্রোল</b><p>নিজের ফোনের অ্যাপ, ভলিউম, ফ্ল্যাশলাইট ও সেটিংস প্যানেল এক জায়গায়।</p></div>
-<div class="feature"><div class="fi">📡</div><b>ওয়্যারলেস সীমা</b><p>Monitor mode/injection শুধু উপযুক্ত root + NetHunter kernel থাকলে।</p></div>
-<div class="feature"><div class="fi">🧾</div><b>রিপোর্টিং</b><p>নিজের অডিটের ফল নোট করা ও সুরক্ষা চেকলিস্ট।</p></div>
+<div class="feature"><div class="fi"></div><b>Rootless</b><p>Termux + proot দিয়ে নন-রুট ফোনে Kali পরিবেশ ও KeX ডেস্কটপ।</p></div>
+<div class="feature"><div class="fi"></div><b>Full / Root</b><p>রুট থাকলে chroot অবস্থা, bootkali গাইড ও ডায়াগনস্টিক।</p></div>
+<div class="feature"><div class="fi"></div><b>আসল টার্মিনাল</b><p>Android shell, রুট থাকলে su shell; Termux/NetHunter চালুর পথ।</p></div>
+<div class="feature"><div class="fi"></div><b>KeX Desktop</b><p>গ্রাফিক্যাল Kali ডেস্কটপ চালু/বন্ধ ও শর্টকাট।</p></div>
+<div class="feature"><div class="fi"></div><b>তথ্য সংগ্রহ</b><p>নিজের নেটওয়ার্ক, DNS, WHOIS, পোর্ট ও সার্ভিস যাচাই।</p></div>
+<div class="feature"><div class="fi"></div><b>ভালনারেবিলিটি চেক</b><p>নিজের ল্যাব/ওয়েবসাইটের হেডার, SSL ও কনফিগারেশন পরীক্ষা।</p></div>
+<div class="feature"><div class="fi"></div><b>ওয়েব টুলস</b><p>curl, openssl, dig ও অনুমতিপ্রাপ্ত ল্যাবের জন্য গাইড।</p></div>
+<div class="feature"><div class="fi"></div><b>ফোন কন্ট্রোল</b><p>নিজের ফোনের অ্যাপ, ভলিউম, ফ্ল্যাশলাইট ও সেটিংস প্যানেল এক জায়গায়।</p></div>
+<div class="feature"><div class="fi"></div><b>ওয়্যারলেস সীমা</b><p>Monitor mode/injection শুধু উপযুক্ত root + NetHunter kernel থাকলে।</p></div>
+<div class="feature"><div class="fi"></div><b>রিপোর্টিং</b><p>নিজের অডিটের ফল নোট করা ও সুরক্ষা চেকলিস্ট।</p></div>
 </div>
-<div class="row" style="margin-top:12px"><button onclick="showPage('tools')">🛠️ টুল ক্যাটাগরি</button>
-<button class="ghost" onclick="showPage('terminal')">⌨️ টার্মিনালে যাও</button></div></section><div id="s-install" class="legacyBlock">
-<div class="card"><h2 data-bn="📦 ইনস্টলের আগে চেক" data-en="📦 Before installing"></h2>
+<div class="row" style="margin-top:12px"><button onclick="showPage('tools')"> টুল ক্যাটাগরি</button>
+<button class="ghost" onclick="showPage('terminal')"> টার্মিনালে যাও</button></div></section><div id="s-install" class="legacyBlock">
+<div class="card"><h2 data-bn=" ইনস্টলের আগে চেক" data-en=" Before installing"></h2>
 <div class="bar"><i id="prog"></i></div><p class="small" id="progTxt"></p>
 <label class="chk"><input type="checkbox" data-k="c1"><span data-bn="ফোনে অন্তত &lt;b&gt;4-6 GB ফাঁকা স্টোরেজ&lt;/b&gt; আছে (full image বড়; minimal ছোট)" data-en="At least &lt;b&gt;4–6 GB free storage&lt;/b&gt; (full image is large; minimal is smaller)"></span></label>
 <label class="chk"><input type="checkbox" data-k="c2"><span data-bn="&lt;b&gt;RAM 4 GB+&lt;/b&gt; হলে ভালো চলে; 3 GB-তেও minimal চলবে ধীরে" data-en="&lt;b&gt;4 GB+ RAM&lt;/b&gt; recommended; minimal runs slowly on 3 GB"></span></label>
 <label class="chk"><input type="checkbox" data-k="c3"><span data-bn="ভালো ইন্টারনেট/WiFi (ডাউনলোড কয়েকশো MB–GB হতে পারে)" data-en="Good internet/WiFi (download can be hundreds of MB to GB)"></span></label>
 <label class="chk"><input type="checkbox" data-k="c4"><span data-bn="Termux &lt;b&gt;F-Droid&lt;/b&gt; থেকে ইনস্টল করা (Play Store সংস্করণ পুরনো, সমস্যা করে)" data-en="Termux installed from &lt;b&gt;F-Droid&lt;/b&gt; (Play Store version is outdated)"></span></label>
-<div class="row"><button class="ghost" onclick="openLink('https://f-droid.org/packages/com.termux/')">⬇️ Termux (F-Droid)</button>
-<button class="ghost" onclick="openLink('https://www.kali.org/docs/nethunter/nethunter-rootless/')">📖 অফিসিয়াল গাইড</button></div>
+<div class="row"><button class="ghost" onclick="openLink('https://f-droid.org/packages/com.termux/')"> Termux (F-Droid)</button>
+<button class="ghost" onclick="openLink('https://www.kali.org/docs/nethunter/nethunter-rootless/')"> অফিসিয়াল গাইড</button></div>
 </div>
 
-<div class="card"><h2 data-bn="🚀 ধাপে ধাপে ইনস্টল" data-en="🚀 Step-by-step install"></h2>
+<div class="card"><h2 data-bn=" ধাপে ধাপে ইনস্টল" data-en=" Step-by-step install"></h2>
 <div class="step"><div class="num">১</div><div><b data-bn="Termux খুলে স্টোরেজ পারমিশন দাও" data-en="Open Termux, grant storage"></b>
-<code class="cmd">termux-setup-storage</code><button onclick="cp(this)">📋 কপি</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button></div></div>
+<code class="cmd">termux-setup-storage</code><button onclick="cp(this)"> কপি</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button></div></div>
 <div class="step"><div class="num">২</div><div><b data-bn="আপডেট + wget ইনস্টল" data-en="Update + install wget"></b>
 <code class="cmd">pkg update &amp;&amp; pkg upgrade -y
-pkg install wget -y</code><button onclick="cp(this)">📋 কপি</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button></div></div>
+pkg install wget -y</code><button onclick="cp(this)"> কপি</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button></div></div>
 <div class="step"><div class="num">৩</div><div><b data-bn="NetHunter Rootless ইনস্টলার ডাউনলোড" data-en="Download NetHunter Rootless installer"></b>
-<code class="cmd">wget -O install-nethunter-termux https://offs.ec/2MceZWr</code><button onclick="cp(this)">📋 কপি</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button></div></div>
+<code class="cmd">wget -O install-nethunter-termux https://offs.ec/2MceZWr</code><button onclick="cp(this)"> কপি</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button></div></div>
 <div class="step"><div class="num">৪</div><div><b data-bn="ইনস্টলার চালাও — full / minimal / nano বেছে নাও" data-en="Run installer — choose full / minimal / nano"></b>
 <code class="cmd">chmod +x install-nethunter-termux
-./install-nethunter-termux</code><button onclick="cp(this)">📋 কপি</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button>
-<p class="small" data-bn="💡 ফোন/ডেটা কম হলে &lt;b&gt;minimal&lt;/b&gt; নাও। KeX ডেস্কটপ চাইলে full ভালো। সময় লাগতে পারে, স্ক্রিন বন্ধ কোরো না।" data-en="💡 Low storage/data? Choose &lt;b&gt;minimal&lt;/b&gt;. For KeX desktop, full is better. It takes time; keep screen on."></p></div></div>
+./install-nethunter-termux</code><button onclick="cp(this)"> কপি</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button>
+<p class="small" data-bn=" ফোন/ডেটা কম হলে &lt;b&gt;minimal&lt;/b&gt; নাও। KeX ডেস্কটপ চাইলে full ভালো। সময় লাগতে পারে, স্ক্রিন বন্ধ কোরো না।" data-en=" Low storage/data? Choose &lt;b&gt;minimal&lt;/b&gt;. For KeX desktop, full is better. It takes time; keep screen on."></p></div></div>
 <div class="step"><div class="num">৫</div><div><b data-bn="Kali-তে ঢোকো" data-en="Enter Kali"></b>
-<code class="cmd">nethunter</code><button onclick="cp(this)">📋 কপি</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button>
-<p class="small" data-bn="প্রম্পটে &lt;b&gt;kali&lt;/b&gt; দেখালে সফল 🎉 বের হতে: exit" data-en="If prompt shows &lt;b&gt;kali&lt;/b&gt;, success 🎉 To exit: exit"></p></div></div>
-<label class="chk"><input type="checkbox" data-k="c5"><span data-bn="✅ আমার ফোনে Kali চালু হয়েছে" data-en="✅ Kali runs on my phone"></span></label>
+<code class="cmd">nethunter</code><button onclick="cp(this)"> কপি</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button>
+<p class="small" data-bn="প্রম্পটে &lt;b&gt;kali&lt;/b&gt; দেখালে সফল বের হতে: exit" data-en="If prompt shows &lt;b&gt;kali&lt;/b&gt;, success To exit: exit"></p></div></div>
+<label class="chk"><input type="checkbox" data-k="c5"><span data-bn=" আমার ফোনে Kali চালু হয়েছে" data-en=" Kali runs on my phone"></span></label>
 </div>
 
-<div class="card"><h2 data-bn="🖥️ KeX ডেস্কটপ (গ্রাফিক্যাল Kali)" data-en="🖥️ KeX desktop (graphical Kali)"></h2>
+<div class="card"><h2 data-bn=" KeX ডেস্কটপ (গ্রাফিক্যাল Kali)" data-en=" KeX desktop (graphical Kali)"></h2>
 <p data-bn="১. NetHunter KeX অ্যাপ ইনস্টল করো (F-Droid / Kali Store)। ২. Termux-এ KeX পাসওয়ার্ড সেট করে সার্ভার চালাও:" data-en="1. Install NetHunter KeX app (F-Droid / Kali Store). 2. In Termux set KeX password and start server:"></p>
 <code class="cmd">nethunter kex passwd
-nethunter kex &amp;</code><button onclick="cp(this)">📋 কপি</button>
+nethunter kex &amp;</code><button onclick="cp(this)"> কপি</button>
 <p data-bn="৩. KeX অ্যাপে ঠিকানা &lt;b&gt;localhost:5901&lt;/b&gt; (বা অ্যাপে দেখানো পোর্ট) + পাসওয়ার্ড দিয়ে কানেক্ট করো।" data-en="3. In KeX app connect to &lt;b&gt;localhost:5901&lt;/b&gt; (or shown port) with your password."></p>
 <h3 data-bn="বন্ধ করা" data-en="Stop"></h3>
-<code class="cmd">nethunter kex stop</code><button onclick="cp(this)">📋 কপি</button>
-<div class="row"><button class="ghost" onclick="openLink('https://store.nethunter.com/')">⬇️ NetHunter Store / KeX</button></div>
+<code class="cmd">nethunter kex stop</code><button onclick="cp(this)"> কপি</button>
+<div class="row"><button class="ghost" onclick="openLink('https://store.nethunter.com/')"> NetHunter Store / KeX</button></div>
 </div>
 </div>
 
-<section class="card pageCard"><h2>🖥️ KeX ও ডেস্কটপ</h2><h3>🖥️ KeX ডেস্কটপ শর্টকাট</h3>
+<section class="card pageCard"><h2> KeX ও ডেস্কটপ</h2><h3> KeX ডেস্কটপ শর্টকাট</h3>
 <p class="small">১) Termux-এ <code>nethunter kex passwd</code> দিয়ে পাসওয়ার্ড সেট ২) <code>nethunter kex &amp;</code> চালু ৩) KeX অ্যাপে <b>localhost:5901</b> + পাসওয়ার্ড। বন্ধ: <code>nethunter kex stop</code></p>
-<div class="row"><button onclick="openKeX()">🖥️ KeX অ্যাপ খোলো</button>
-<button onclick="runTermux('nethunter kex &amp;')">▶️ KeX সার্ভার চালু</button>
-<button onclick="runTermux('nethunter kex stop')">⏹️ KeX বন্ধ</button></div>
+<div class="row"><button onclick="openKeX()"> KeX অ্যাপ খোলো</button>
+<button onclick="runTermux('nethunter kex &amp;')">▶ KeX সার্ভার চালু</button>
+<button onclick="runTermux('nethunter kex stop')"> KeX বন্ধ</button></div>
 
-</section><section class="card pageCard" id="powerCard"><h2 data-bn="🔋 পাওয়ার তথ্য (ব্যাটারি)" data-en="🔋 Power info (battery)"></h2>
+</section><section class="card pageCard" id="powerCard"><h2 data-bn=" পাওয়ার তথ্য (ব্যাটারি)" data-en=" Power info (battery)"></h2>
 <div class="battBar"><i id="battFill"></i></div><div id="powerOut">…</div>
-<div class="row" style="margin-top:10px"><button onclick="powerInfo()">🔄 <span data-bn="আবার দেখো" data-en="Refresh"></span></button></div>
+<div class="row" style="margin-top:10px"><button onclick="powerInfo()"> <span data-bn="আবার দেখো" data-en="Refresh"></span></button></div>
 <p class="small" data-bn="Android অ্যাপে আসল তথ্য: চার্জ %, চার্জ হচ্ছে কিনা, তাপমাত্রা, ভোল্টেজ, ব্যাটারি হেলথ। ব্রাউজারে শুধু চার্জ % ও চার্জিং অবস্থা পাওয়া যেতে পারে (যদি ব্রাউজার সাপোর্ট করে) — তাপমাত্রা/ভোল্টেজ ব্রাউজারে পাওয়া যায় না।" data-en="In the Android app: charge %, charging state, temperature, voltage, battery health. In a browser only charge % and charging may be available (if supported) — temperature/voltage are not available in browsers."></p></section>
 
-</div><div class="page" id="page-tools"><div class="pageTitle">🛠️ <span data-bn="টুলস" data-en="Tools">টুলস</span></div><div id="s-tools" class="legacyBlock">
-<div class="card"><h2 data-bn="🛠️ টুল ক্যাটালগ (নিজের নেটওয়ার্ক/শেখার জন্য)" data-en="🛠️ Tool catalog (own network / learning)"></h2>
-<input type="search" id="toolSearch" placeholder="🔍 টুল খুঁজো… nmap, whois, dig">
+</div><div class="page" id="page-tools"><div class="pageTitle"> <span data-bn="টুলস" data-en="Tools">টুলস</span></div><div id="s-tools" class="legacyBlock">
+<div class="card"><h2 data-bn=" টুল ক্যাটালগ (নিজের নেটওয়ার্কের জন্য)" data-en=" Tool catalog (own network / learning)"></h2>
+<input type="search" id="toolSearch" placeholder=" টুল খুঁজো… nmap, whois, dig">
 <div id="toolList"></div>
 <p class="small" data-bn="সব কমান্ড Kali টার্মিনালে (nethunter লিখে ঢোকার পর) চালাতে হয়। শুধু নিজের ডিভাইস/নেটওয়ার্কে বা লিখিত অনুমতি থাকলে ব্যবহার করো।" data-en="Run all commands inside Kali terminal (after typing nethunter). Only on your own devices/networks or with written permission."></p></div>
 
 </div>
 
-<section class="card pageCard"><h2>⌨️ Termux সংযোগ ও টুল ইনস্টলার</h2><h3>⌨️ Termux সংযোগ (অ্যাপ থেকে কমান্ড পাঠাও)</h3>
+<section class="card pageCard"><h2> Termux সংযোগ ও টুল ইনস্টলার</h2><h3> Termux সংযোগ (অ্যাপ থেকে কমান্ড পাঠাও)</h3>
 <p class="small">একবার সেটআপ: Termux খুলে নিচের কমান্ডটা চালাও, তারপর Termux পুরোপুরি বন্ধ করে আবার খোলো। এরপর ▶ বাটনে কমান্ড সরাসরি Termux-এ যাবে। সেটআপ না থাকলে কমান্ড কপি হয়ে থাকবে — Termux-এ পেস্ট করলেই হবে।</p>
-<code class="cmd">mkdir -p ~/.termux &amp;&amp; echo 'allow-external-apps=true' &gt;&gt; ~/.termux/termux.properties</code><button onclick="cp(this)">📋 কপি</button>
+<code class="cmd">mkdir -p ~/.termux &amp;&amp; echo 'allow-external-apps=true' &gt;&gt; ~/.termux/termux.properties</code><button onclick="cp(this)"> কপি</button>
 <div class="row" style="margin-top:8px">
-<button onclick="runTermux('echo CTH Kali connected; whoami')">▶️ সংযোগ টেস্ট</button>
-<button onclick="runTermux('nethunter')">🐉 Kali চালু (nethunter)</button>
-<button onclick="nat('termux')">⌨️ শুধু Termux খোলো</button></div>
+<button onclick="runTermux('echo CTH Kali connected; whoami')">▶ সংযোগ টেস্ট</button>
+<button onclick="runTermux('nethunter')"> Kali চালু (nethunter)</button>
+<button onclick="nat('termux')"> শুধু Termux খোলো</button></div>
 <pre id="termuxOut">রেডি…</pre>
 
-<h3>📦 Kali টুল ইনস্টলার (এক ট্যাপে)</h3>
-<p class="small">আগে Kali-তে ঢোকো (nethunter), তারপর ইনস্টল কমান্ড চালাও। ▶ দিলে Termux-এ যাবে (Kali-র ভিতরে থাকলে সেখানেই চলবে), 📋 দিলে কপি হবে।</p>
-<input type="search" id="instSearch" placeholder="🔍 ইনস্টলার খুঁজো… nmap, python">
+<h3> Kali টুল ইনস্টলার (এক ট্যাপে)</h3>
+<p class="small">আগে Kali-তে ঢোকো (nethunter), তারপর ইনস্টল কমান্ড চালাও। ▶ দিলে Termux-এ যাবে (Kali-র ভিতরে থাকলে সেখানেই চলবে), দিলে কপি হবে।</p>
+<input type="search" id="instSearch" placeholder=" ইনস্টলার খুঁজো… nmap, python">
 <div id="instList"></div>
 
-</section><section class="card pageCard"><h2>🔳 QR টুল</h2><h3>🔳 QR কোড বানাও / স্ক্যান গাইড</h3>
+</section><section class="card pageCard"><h2> QR টুল</h2><h3> QR কোড বানাও / স্ক্যান গাইড</h3>
 <input type="text" id="qrIn" placeholder="লিংক/লেখা (গোপন তথ্য দিও না — অনলাইন QR সার্ভিসে যাবে)">
-<div class="row"><button onclick="qrGen()">🔳 QR বানাও</button><button onclick="qrScan()">📷 স্ক্যান (ক্যামেরা)</button></div>
+<div class="row"><button onclick="qrGen()"> QR বানাও</button><button onclick="qrScan()"> স্ক্যান (ক্যামেরা)</button></div>
 <div id="qrOut" style="text-align:center;margin-top:8px"></div>
-<p class="small">⚠️ QR স্ক্যানে পাওয়া লিংক খোলার আগে ঠিকানা মিলিয়ে দেখো — অচেনা QR থেকে ফিশিং/প্রতারণা হতে পারে। ব্যাংক/OTP পেজ হলে সঙ্গে সঙ্গে বন্ধ করো।</p>
+<p class="small"> QR স্ক্যানে পাওয়া লিংক খোলার আগে ঠিকানা মিলিয়ে দেখো — অচেনা QR থেকে ফিশিং/প্রতারণা হতে পারে। ব্যাংক/OTP পেজ হলে সঙ্গে সঙ্গে বন্ধ করো।</p>
 
 </section>
-<section class="card pageCard"><h2>📱 ডিভাইস ও IP বিস্তারিত</h2>
+<section class="card pageCard"><h2> ডিভাইস ও IP বিস্তারিত</h2>
 <div class="grid2">
-<button onclick="nat2('deviceFull')">📱 পুরো ডিভাইস তথ্য</button>
-<button onclick="nat2('netDetails')">🌐 IP / Gateway / DNS</button>
-<button onclick="nat2('publicIp')">🌍 Public IP</button>
-<button onclick="nat2('speedTest')">🚀 স্পিড টেস্ট</button>
-<button class="ghost" onclick="openLink('https://fast.com')">📶 fast.com খোলো</button>
-<button class="ghost" onclick="nat('device')">🔋 ব্যাটারি/মৌলিক তথ্য</button>
+<button onclick="nat2('deviceFull')"> পুরো ডিভাইস তথ্য</button>
+<button onclick="nat2('netDetails')"> IP / Gateway / DNS</button>
+<button onclick="nat2('publicIp')"> Public IP</button>
+<button onclick="nat2('speedTest')"> স্পিড টেস্ট</button>
+<button class="ghost" onclick="openLink('https://fast.com')"> fast.com খোলো</button>
+<button class="ghost" onclick="nat('device')"> ব্যাটারি/মৌলিক তথ্য</button>
 </div><pre id="toolsOut">রেডি…</pre></section>
-<section class="card pageCard"><h2>⚡ ফোন ফাস্ট ও পরিষ্কার</h2>
+<section class="card pageCard"><h2> ফোন ফাস্ট ও পরিষ্কার</h2>
 <p class="small">সৎ কথা: কোনো অ্যাপ জাদুতে ফোন ফাস্ট করে না। এখানে আসল কাজগুলোই আছে — নিজের অ্যাপের ক্যাশ মোছা, বড় ফাইল খোঁজা, RAM অবস্থা দেখা।</p>
 <div class="grid2">
-<button onclick="nat2('clearCache')">🧹 ক্যাশ পরিষ্কার</button>
-<button onclick="nat2('storageScan')">💾 বড় ফাইল/স্টোরেজ বিশ্লেষণ</button>
-<button onclick="nat2('ramClean')">🧠 RAM পরিষ্কার</button>
-<button onclick="nat2('appScan')">🛡️ ভাইরাস/সন্দেহজনক অ্যাপ স্ক্যান</button>
+<button onclick="nat2('clearCache')"> ক্যাশ পরিষ্কার</button>
+<button onclick="nat2('storageScan')"> বড় ফাইল/স্টোরেজ বিশ্লেষণ</button>
+<button onclick="nat2('ramClean')"> RAM পরিষ্কার</button>
+<button onclick="nat2('appScan')"> ভাইরাস/সন্দেহজনক অ্যাপ স্ক্যান</button>
 </div><pre id="fastOut">রেডি…</pre>
-<h3>🚀 ফাস্ট করার আসল মেথড</h3>
+<h3> ফাস্ট করার আসল মেথড</h3>
 <ul class="small">
 <li>Developer options → Window/Transition/Animator animation scale 0.5x বা Off</li>
 <li>অপ্রয়োজনীয় অ্যাপ আনইনস্টল, বড় ভিডিও/ডাউনলোড মুছো, স্টোরেজে অন্তত ২০% ফাঁকা রাখো</li>
@@ -408,39 +408,39 @@ nethunter kex &amp;</code><button onclick="cp(this)">📋 কপি</button>
 <li>Debloat (নিজের ফোন, সাবধানে): ADB দিয়ে <code>adb shell pm uninstall -k --user 0 প্যাকেজ-নাম</code> — সিস্টেমের জরুরি অ্যাপ মুছলে ফোন ভাঙতে পারে, আগে প্যাকেজ যাচাই করো। রুট থাকলেও একই সতর্কতা।</li>
 <li>ভাইরাস সন্দেহ হলে Play Protect স্ক্যান: Play Store → প্রোফাইল → Play Protect → Scan। অচেনা APK মুছে ফেলো।</li>
 </ul></section>
-<section class="card pageCard"><h2>🔓 ফোনের গোপন সেটিংস (নিজের ফোন)</h2>
-<p class="small">⚠️ গোপন কোড সব ফোনে কাজ করে না, ভুল কোডে ফোন রিসেটও হতে পারে — শুধু নিজের ফোনে, বুঝে ব্যবহার করো। কোড কপি করে ডায়ালারে বসাও।</p>
+<section class="card pageCard"><h2> ফোনের গোপন সেটিংস (নিজের ফোন)</h2>
+<p class="small"> গোপন কোড সব ফোনে কাজ করে না, ভুল কোডে ফোন রিসেটও হতে পারে — শুধু নিজের ফোনে, বুঝে ব্যবহার করো। কোড কপি করে ডায়ালারে বসাও।</p>
 <div class="grid2">
-<button onclick="nat2('openDev')">👨‍💻 Developer Options খোলো</button>
-<button onclick="nat2('openAbout')">📱 About Phone</button>
-<button onclick="nat2('openBatteryOpt')">🔋 Battery Optimization</button>
-<button onclick="nat2('openAutostart')">🚀 Autostart (MIUI)</button>
-<button onclick="nat2('openSecurity')">🛡️ Security Settings</button>
-<button onclick="nat2('openAccessibility')">♿ Accessibility</button>
+<button onclick="nat2('openDev')">‍ Developer Options খোলো</button>
+<button onclick="nat2('openAbout')"> About Phone</button>
+<button onclick="nat2('openBatteryOpt')"> Battery Optimization</button>
+<button onclick="nat2('openAutostart')"> Autostart (MIUI)</button>
+<button onclick="nat2('openSecurity')"> Security Settings</button>
+<button onclick="nat2('openAccessibility')"> Accessibility</button>
 </div>
-<p><code class="cmd secret">*#*#4636#*#*</code> <button onclick="secretCode(this)">📋 কপি</button> <span class="small">Phone info / ব্যাটারি / usage</span></p>
-<p><code class="cmd secret">*#06#</code> <button onclick="secretCode(this)">📋 কপি</button> <span class="small">IMEI দেখা (নিজের ফোন)</span></p>
-<p><code class="cmd secret">*#*#225#*#*</code> <button onclick="secretCode(this)">📋 কপি</button> <span class="small">Calendar info (কিছু ফোনে)</span></p>
-<p><code class="cmd secret">*#*#426#*#*</code> <button onclick="secretCode(this)">📋 কপি</button> <span class="small">Google Play services info</span></p>
-<h3>🔧 Engineer Mode</h3>
+<p><code class="cmd secret">*#*#4636#*#*</code> <button onclick="secretCode(this)"> কপি</button> <span class="small">Phone info / ব্যাটারি / usage</span></p>
+<p><code class="cmd secret">*#06#</code> <button onclick="secretCode(this)"> কপি</button> <span class="small">IMEI দেখা (নিজের ফোন)</span></p>
+<p><code class="cmd secret">*#*#225#*#*</code> <button onclick="secretCode(this)"> কপি</button> <span class="small">Calendar info (কিছু ফোনে)</span></p>
+<p><code class="cmd secret">*#*#426#*#*</code> <button onclick="secretCode(this)"> কপি</button> <span class="small">Google Play services info</span></p>
+<h3> Engineer Mode</h3>
 <p class="small">MediaTek ফোনে সাধারণত <code>*#*#3646633#*#*</code>, Qualcomm-এ ডায়াগনস্টিক অ্যাপ লাগে। সব ফোনে থাকে না। ভুল সেটিং বদলালে নেটওয়ার্ক/ক্যামেরা নষ্ট হতে পারে — শুধু দেখো, না বুঝে বদলিও না।</p>
-<h3>👑 Super Permission</h3>
+<h3> Super Permission</h3>
 <ul class="small">
 <li><b>Root/Magisk:</b> Network পেজে Root স্ট্যাটাস ও অনুমতি চাও।</li>
 <li><b>Shizuku:</b> রুট ছাড়া ADB-স্তরের অনুমতি — Shizuku অ্যাপ ইনস্টল করে Wireless debugging দিয়ে চালু করো, তারপর সমর্থিত অ্যাপে অনুমতি দাও।</li>
 <li><b>ADB:</b> Developer options → USB/Wireless debugging চালু করে কম্পিউটার/Termux থেকে <code>adb shell pm grant প্যাকেজ অনুমতি</code> (শুধু নিজের ফোন)।</li>
 </ul><pre id="secretOut">রেডি…</pre></section>
-</div><div class="page" id="page-terminal"><div class="pageTitle">⌨️ <span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></div><section class="card pageCard"><h2>⌨️ আসল ইন-অ্যাপ টার্মিনাল</h2>
+</div><div class="page" id="page-terminal"><div class="pageTitle"> <span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></div><section class="card pageCard"><h2> আসল ইন-অ্যাপ টার্মিনাল</h2>
 <p class="small">সব Android shell কমান্ড চলবে। রুট থাকলে su টগল দাও। Kali কমান্ড: Termux-এ <code>nethunter</code> · Full NetHunter থাকলে <code>bootkali</code>।</p>
-<div class="termMeta"><span class="pill" id="termState">⏸️ বন্ধ</span><span class="pill" id="termCwd">📁 —</span><span class="pill" id="termExit">exit: —</span></div>
+<div class="termMeta"><span class="pill" id="termState"> বন্ধ</span><span class="pill" id="termCwd"> —</span><span class="pill" id="termExit">exit: —</span></div>
 <div class="switchRow" style="margin-bottom:10px">
-<label class="chk" style="flex:1;margin:0"><input type="checkbox" id="termRoot"><span>🔐 Root shell (su) — শুধু রুটেড ফোনে</span></label>
-<button id="termStartBtn">▶️ চালু</button><button class="ghost" id="termStopBtn">⏹️ থামাও</button>
-<button class="ghost" id="termCopyBtn">📋 আউটপুট কপি</button><button class="ghost" id="termClearBtn">🧹 পরিষ্কার</button>
+<label class="chk" style="flex:1;margin:0"><input type="checkbox" id="termRoot"><span> Root shell (su) — শুধু রুটেড ফোনে</span></label>
+<button id="termStartBtn">▶ চালু</button><button class="ghost" id="termStopBtn"> থামাও</button>
+<button class="ghost" id="termCopyBtn"> আউটপুট কপি</button><button class="ghost" id="termClearBtn"> পরিষ্কার</button>
 </div>
-<div class="termShell"><div class="termHead"><span class="termDot" style="background:#ff3355"></span><span class="termDot" style="background:#f59e0b"></span><span class="termDot" style="background:#22c55e"></span><b>cth@kali</b><span class="small">sh / su · নিজের ডিভাইস</span></div>
-<pre id="termOut">CTH KALI Terminal v1.7.0
-▶️ চালু চাপো, অথবা কমান্ড লিখে Enter দাও।
+<div class="termShell"><div class="termHead"><span class="termDot" style="background:#00e676"></span><span class="termDot" style="background:#f59e0b"></span><span class="termDot" style="background:#22c55e"></span><b>cth@kali</b><span class="small">sh / su · নিজের ডিভাইস</span></div>
+<pre id="termOut">CTH KALI Terminal v1.8.0
+▶ চালু চাপো, অথবা কমান্ড লিখে Enter দাও।
 উদাহরণ: pwd · id · ls -la · uname -a
 Kali: Termux-এ nethunter · Full NetHunter: bootkali
 </pre>
@@ -454,278 +454,219 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 <button class="ghost" data-term-cmd="free -m || cat /proc/meminfo | head">free</button>
 <button class="ghost" data-term-cmd="getprop ro.product.model">model</button>
 <button class="ghost" data-term-cmd="alias">alias</button><button class="ghost" data-term-cmd="help">help</button>
-<button class="ghost" onclick="runTermux('nethunter')">🐉 Termux-এ nethunter</button>
-<button class="ghost" id="termHistUp">⬆️ আগের</button><button class="ghost" id="termHistDown">⬇️ পরের</button>
+<button class="ghost" onclick="runTermux('nethunter')"> Termux-এ nethunter</button>
+<button class="ghost" id="termHistUp"> আগের</button><button class="ghost" id="termHistDown"> পরের</button>
 </div>
-<p class="small">⚠️ ধ্বংসাত্মক কমান্ডে নিশ্চিতকরণ চাইবে। অন্যের পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়ার কমান্ড ব্লক করা হয়। শুধু নিজের ডিভাইসে ব্যবহার করো।</p>
+<p class="small"> ধ্বংসাত্মক কমান্ডে নিশ্চিতকরণ চাইবে। অন্যের পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়ার কমান্ড ব্লক করা হয়। শুধু নিজের ডিভাইসে ব্যবহার করো।</p>
 </section><div id="s-cmds" class="legacyBlock">
-<div class="card"><h2 data-bn="⌨️ কমান্ড লাইব্রেরি" data-en="⌨️ Command library"></h2>
-<input type="search" id="cmdSearch" placeholder="🔍 কমান্ড খুঁজো…">
+<div class="card"><h2 data-bn=" কমান্ড লাইব্রেরি" data-en=" Command library"></h2>
+<input type="search" id="cmdSearch" placeholder=" কমান্ড খুঁজো…">
 <div id="cmdList"></div></div>
-<div class="card"><h2 data-bn="🎓 প্র্যাকটিস টার্মিনাল (সিমুলেটর)" data-en="🎓 Practice terminal (simulator)"></h2>
+<div class="card"><h2 data-bn=" প্র্যাকটিস টার্মিনাল (সিমুলেটর)" data-en=" Practice terminal (simulator)"></h2>
 <p class="small" data-bn="এটা শুধু অনুশীলন — আসল কমান্ড এখানে চলে না। help লিখে দেখো।" data-en="Practice only — real commands do not run here. Type help."></p>
 <code class="cmd" id="simOut">kali@phone:~$ </code>
 <div class="row"><input type="text" id="simIn" placeholder="help" style="flex:1"><button onclick="simRun()">▶</button></div></div>
 </div>
 
-</div><div class="page" id="page-control"><div class="pageTitle">📱 <span data-bn="ফোন কন্ট্রোল" data-en="Phone Control">ফোন কন্ট্রোল</span></div>
-<section class="card pageCard"><h2>📱 নিজের ফোন কন্ট্রোল</h2>
-<p class="small">✅ শুধু <b>নিজের ফোন</b>, চোখের সামনে, তোমার অনুমতিতে। লুকানো/গোপন নিয়ন্ত্রণ নয় — প্রতিটা কাজ এই স্ক্রিন থেকেই হবে।</p>
-<h3>🚀 অ্যাপ খোলো</h3>
-<input type="search" id="appSearch" placeholder="🔍 অ্যাপ খুঁজো…">
-<div class="row"><button onclick="loadApps()">📱 অ্যাপের তালিকা আনো</button></div>
+</div><div class="page" id="page-control"><div class="pageTitle"> <span data-bn="ফোন কন্ট্রোল" data-en="Phone Control">ফোন কন্ট্রোল</span></div>
+<section class="card pageCard"><h2> নিজের ফোন কন্ট্রোল</h2>
+<p class="small"> শুধু <b>নিজের ফোন</b>, চোখের সামনে, তোমার অনুমতিতে। লুকানো/গোপন নিয়ন্ত্রণ নয় — প্রতিটা কাজ এই স্ক্রিন থেকেই হবে।</p>
+<h3> অ্যাপ খোলো</h3>
+<input type="search" id="appSearch" placeholder=" অ্যাপ খুঁজো…">
+<div class="row"><button onclick="loadApps()"> অ্যাপের তালিকা আনো</button></div>
 <div id="appList"><p class="small">বাটন চাপলে এই ফোনে ইনস্টল করা খোলার মতো অ্যাপগুলো আসবে।</p></div>
-<h3>⚙️ সেটিংস প্যানেল</h3>
+<h3> সেটিংস প্যানেল</h3>
 <div class="grid2">
-<button onclick="phonePanel('wifi')">📶 WiFi প্যানেল</button>
-<button onclick="phonePanel('bluetooth')">🔵 Bluetooth সেটিংস</button>
-<button onclick="phonePanel('airplane')">✈️ Airplane Mode</button>
-<button onclick="phonePanel('dnd')">🌙 Do Not Disturb</button>
-<button onclick="phonePanel('battery')">🔋 Battery সেটিংস</button>
-<button onclick="phonePanel('storage')">💾 Storage সেটিংস</button>
-<button onclick="phonePanel('apps')">📦 App Manager</button>
-<button onclick="phonePanel('brightness')">☀️ Brightness / Display</button>
-<button onclick="phonePanel('sound')">🔊 Sound সেটিংস</button>
-<button onclick="phonePanel('location')">📍 Location সেটিংস</button>
+<button onclick="phonePanel('wifi')"> WiFi প্যানেল</button>
+<button onclick="phonePanel('bluetooth')"> Bluetooth সেটিংস</button>
+<button onclick="phonePanel('airplane')"> Airplane Mode</button>
+<button onclick="phonePanel('dnd')"> Do Not Disturb</button>
+<button onclick="phonePanel('battery')"> Battery সেটিংস</button>
+<button onclick="phonePanel('storage')"> Storage সেটিংস</button>
+<button onclick="phonePanel('apps')"> App Manager</button>
+<button onclick="phonePanel('brightness')"> Brightness / Display</button>
+<button onclick="phonePanel('sound')"> Sound সেটিংস</button>
+<button onclick="phonePanel('location')"> Location সেটিংস</button>
 </div>
-<h3>🎚️ ভলিউম ও ফ্ল্যাশলাইট</h3>
+<h3> ভলিউম ও ফ্ল্যাশলাইট</h3>
 <div class="grid2">
-<button onclick="phoneVolume('up')">🔊 ভলিউম বাড়াও</button>
-<button onclick="phoneVolume('down')">🔉 ভলিউম কমাও</button>
-<button onclick="phoneVolume('mute')">🔇 Mute / Unmute</button>
-<button onclick="phoneFlash()">🔦 ফ্ল্যাশলাইট অন/অফ</button>
+<button onclick="phoneVolume('up')"> ভলিউম বাড়াও</button>
+<button onclick="phoneVolume('down')"> ভলিউম কমাও</button>
+<button onclick="phoneVolume('mute')"> Mute / Unmute</button>
+<button onclick="phoneFlash()"> ফ্ল্যাশলাইট অন/অফ</button>
 </div>
-<h3>⏻ পাওয়ার (শুধু রুট)</h3>
+<h3> পাওয়ার (শুধু রুট)</h3>
 <p class="small">রুট না থাকলে Reboot/Power Off অ্যাপ থেকে হবে না — ফোনের পাওয়ার বাটন ব্যবহার করো। রুট থাকলে Magisk অনুমতি লাগবে।</p>
 <div class="grid2">
-<button class="ghost" onclick="phonePower('reboot')">🔄 Reboot (রুট)</button>
-<button class="ghost" onclick="phonePower('poweroff')">⏻ Power Off (রুট)</button>
+<button class="ghost" onclick="phonePower('reboot')"> Reboot (রুট)</button>
+<button class="ghost" onclick="phonePower('poweroff')"> Power Off (রুট)</button>
 </div>
 <pre id="controlOut">রেডি…</pre></section>
-<section class="card pageCard"><h2>🔗 কানেক্টেড অ্যাপস হাব</h2>
+<section class="card pageCard"><h2> কানেক্টেড অ্যাপস হাব</h2>
 <p class="small">সব কাজের অ্যাপ এক জায়গায়। ইনস্টল থাকলে সরাসরি খুলবে, না থাকলে অফিসিয়াল ডাউনলোড পেজে যাবে।</p>
 <div class="hubGrid">
-<div class="hubCard"><div class="hi">⌨️</div><b>Termux</b><div class="hs" data-hub="termux">চেক করা হয়নি</div><button onclick="openConnected('termux')">খোলো / ডাউনলোড</button></div>
-<div class="hubCard"><div class="hi">🖥️</div><b>NetHunter KeX</b><div class="hs" data-hub="kex">চেক করা হয়নি</div><button onclick="openConnected('kex')">খোলো / ডাউনলোড</button></div>
-<div class="hubCard"><div class="hi">🐉</div><b>NetHunter</b><div class="hs" data-hub="nethunter">চেক করা হয়নি</div><button onclick="openConnected('nethunter')">খোলো / ডাউনলোড</button></div>
-<div class="hubCard"><div class="hi">🎭</div><b>Magisk</b><div class="hs" data-hub="magisk">চেক করা হয়নি</div><button onclick="openConnected('magisk')">খোলো / ডাউনলোড</button></div>
-<div class="hubCard"><div class="hi">🛡️</div><b>Shizuku</b><div class="hs" data-hub="shizuku">চেক করা হয়নি</div><button onclick="openConnected('shizuku')">খোলো / ডাউনলোড</button></div>
-<div class="hubCard"><div class="hi">🔌</div><b>Bugjaeger</b><div class="hs" data-hub="bugjaeger">চেক করা হয়নি</div><button onclick="openConnected('bugjaeger')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>Termux</b><div class="hs" data-hub="termux">চেক করা হয়নি</div><button onclick="openConnected('termux')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>NetHunter KeX</b><div class="hs" data-hub="kex">চেক করা হয়নি</div><button onclick="openConnected('kex')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>NetHunter</b><div class="hs" data-hub="nethunter">চেক করা হয়নি</div><button onclick="openConnected('nethunter')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>Magisk</b><div class="hs" data-hub="magisk">চেক করা হয়নি</div><button onclick="openConnected('magisk')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>Shizuku</b><div class="hs" data-hub="shizuku">চেক করা হয়নি</div><button onclick="openConnected('shizuku')">খোলো / ডাউনলোড</button></div>
+<div class="hubCard"><div class="hi"></div><b>Bugjaeger</b><div class="hs" data-hub="bugjaeger">চেক করা হয়নি</div><button onclick="openConnected('bugjaeger')">খোলো / ডাউনলোড</button></div>
 </div>
-<div class="row" style="margin-top:12px"><button onclick="hubStatus()">🔄 ইনস্টল অবস্থা চেক</button>
-<button class="ghost" onclick="runTermux('nethunter')">🐉 Termux-এ Kali চালু</button></div>
+<div class="row" style="margin-top:12px"><button onclick="hubStatus()"> ইনস্টল অবস্থা চেক</button>
+<button class="ghost" onclick="runTermux('nethunter')"> Termux-এ Kali চালু</button></div>
 </section>
-<div class="page" id="page-network"><div class="pageTitle">📡 <span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></div><section class="card pageCard"><h2>📡 WiFi ও Bluetooth</h2>
+<div class="page" id="page-network"><div class="pageTitle"> <span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></div><section class="card pageCard"><h2> WiFi ও Bluetooth</h2>
 <div class="statusGrid">
-<div class="statusCard"><div class="bigIcon">📶</div><b>WiFi</b><div class="st" id="netWifiStatus">চেক করা হয়নি</div>
+<div class="statusCard"><div class="bigIcon"></div><b>WiFi</b><div class="st" id="netWifiStatus">চেক করা হয়নি</div>
 <div class="row" style="justify-content:center;margin-top:10px"><button onclick="nat('wifi')">তথ্য</button><button class="ghost" onclick="nat('wifiscan')">স্ক্যান</button></div></div>
-<div class="statusCard"><div class="bigIcon">🔵</div><b>Bluetooth</b><div class="st" id="netBtStatus">চেক করা হয়নি</div>
+<div class="statusCard"><div class="bigIcon"></div><b>Bluetooth</b><div class="st" id="netBtStatus">চেক করা হয়নি</div>
 <div class="row" style="justify-content:center;margin-top:10px"><button onclick="nat('bt')">Paired ডিভাইস</button></div></div>
-</div><div class="row" style="margin-top:12px"><button class="ghost" onclick="refreshNetworkStatus()">🔄 স্ট্যাটাস রিফ্রেশ</button></div>
-<p class="small">WiFi স্ক্যানের জন্য Android location অনুমতি এবং Bluetooth-এর জন্য কাছের ডিভাইস অনুমতি লাগতে পারে।</p></section><section class="card pageCard"><h2>📱 ফোনের ফিচার</h2>
+</div><div class="row" style="margin-top:12px"><button class="ghost" onclick="refreshNetworkStatus()"> স্ট্যাটাস রিফ্রেশ</button></div>
+<p class="small">WiFi স্ক্যানের জন্য Android location অনুমতি এবং Bluetooth-এর জন্য কাছের ডিভাইস অনুমতি লাগতে পারে।</p></section><section class="card pageCard"><h2> ফোনের ফিচার</h2>
 <div class="nativeGrid">
-<button onclick="nat('device')">📱 ডিভাইস তথ্য</button><button onclick="nat('root')">🔐 Root চেক</button>
-<button onclick="nat('wifi')">📶 WiFi তথ্য</button><button onclick="nat('wifiscan')">📡 WiFi স্ক্যান</button>
-<button onclick="nat('bt')">🔵 Bluetooth</button><button onclick="nat('termux')">⌨️ Termux খোলো</button>
+<button onclick="nat('device')"> ডিভাইস তথ্য</button><button onclick="nat('root')"> Root চেক</button>
+<button onclick="nat('wifi')"> WiFi তথ্য</button><button onclick="nat('wifiscan')"> WiFi স্ক্যান</button>
+<button onclick="nat('bt')"> Bluetooth</button><button onclick="nat('termux')"> Termux খোলো</button>
 </div><pre id="nativeOut">রেডি…</pre>
-<h3>🖥️ VM / Virtual</h3><p class="small">NetHunter Rootless হলো <b>proot container</b>, আসল VM নয় — তাই হালকা ও দ্রুত। QEMU দিয়ে আসল VM ফোনে খুব ভারী/ধীর হবে, শুধু শেখার জন্য Termux-এ <code>pkg install qemu-system-x86-64-headless</code> (ঐচ্ছিক)।</p>
-<p class="small">⚠️ সৎ সীমা: root/kernel ছাড়া WiFi monitor mode, packet injection, BadUSB হবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে অনুমতি নিয়ে শেখো।</p></section>
+<h3> VM / Virtual</h3><p class="small">NetHunter Rootless হলো <b>proot container</b>, আসল VM নয় — তাই হালকা ও দ্রুত। QEMU দিয়ে আসল VM ফোনে খুব ভারী/ধীর হবে, শুধু শেখার জন্য Termux-এ <code>pkg install qemu-system-x86-64-headless</code> (ঐচ্ছিক)।</p>
+<p class="small"> সৎ সীমা: root/kernel ছাড়া WiFi monitor mode, packet injection, BadUSB হবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে অনুমতি নিয়ে শেখো।</p></section>
 
-<section class="card rootCard pageCard"><h2>🔐 Root ফিচার (রুট থাকলে)</h2>
+<section class="card rootCard pageCard"><h2> Root ফিচার (রুট থাকলে)</h2>
 <div id="rootStatus">Root স্ট্যাটাস: এখনো চেক হয়নি</div>
 <p class="small">রুট থাকলে Magisk অনুমতি দিয়ে নিজের ফোনের নিরাপদ ডায়াগনস্টিক কমান্ড (শুধু allowlist) চালানো যাবে। রুট না থাকলে এই বাটনগুলো লক থাকবে — বাকি সব ফিচার Non-Root মোডে চলবে। এই অ্যাপ নিজে ফোন root করে না, কোনো তথ্য কোথাও পাঠায় না।</p>
 <div class="nativeGrid">
-<button onclick="rootNat('status')">🔍 Root স্ট্যাটাস চেক</button>
-<button class="rootBtn locked" onclick="rootNat('request')">🔐 Root অনুমতি চাও (su id)</button>
-<button class="rootBtn locked" onclick="rootNat('diag:id')">🆔 id</button>
-<button class="rootBtn locked" onclick="rootNat('diag:getprop')">📋 getprop</button>
-<button class="rootBtn locked" onclick="rootNat('diag:ipaddr')">🌐 ip addr</button>
-<button class="rootBtn locked" onclick="rootNat('diag:iw')">📡 iw dev/info</button>
-<button class="rootBtn locked" onclick="rootNat('diag:nhsystem')">🐉 NetHunter chroot আছে?</button>
-<button class="rootBtn locked" onclick="rootNat('diag:magisk')">🎭 magisk -v</button>
-<button class="rootBtn locked" onclick="rootNat('diag:uname')">🐧 uname -a</button>
-<button class="rootBtn locked" onclick="rootNat('diag:df')">💾 df (স্টোরেজ)</button>
-<button class="rootBtn locked" onclick="rootNat('diag:free')">🧠 free (RAM)</button>
-<button class="rootBtn locked" onclick="rootNat('monitor')">📶 WiFi Monitor সাপোর্ট?</button>
+<button onclick="rootNat('status')"> Root স্ট্যাটাস চেক</button>
+<button class="rootBtn locked" onclick="rootNat('request')"> Root অনুমতি চাও (su id)</button>
+<button class="rootBtn locked" onclick="rootNat('diag:id')"> id</button>
+<button class="rootBtn locked" onclick="rootNat('diag:getprop')"> getprop</button>
+<button class="rootBtn locked" onclick="rootNat('diag:ipaddr')"> ip addr</button>
+<button class="rootBtn locked" onclick="rootNat('diag:iw')"> iw dev/info</button>
+<button class="rootBtn locked" onclick="rootNat('diag:nhsystem')"> NetHunter chroot আছে?</button>
+<button class="rootBtn locked" onclick="rootNat('diag:magisk')"> magisk -v</button>
+<button class="rootBtn locked" onclick="rootNat('diag:uname')"> uname -a</button>
+<button class="rootBtn locked" onclick="rootNat('diag:df')"> df (স্টোরেজ)</button>
+<button class="rootBtn locked" onclick="rootNat('diag:free')"> free (RAM)</button>
+<button class="rootBtn locked" onclick="rootNat('monitor')"> WiFi Monitor সাপোর্ট?</button>
 </div><pre id="rootOut">রেডি… আগে Root স্ট্যাটাস চেক চাপো।</pre>
 
-<h3>🐉 NetHunter Full (রুট) বনাম Rootless (নন-রুট)</h3>
+<h3> NetHunter Full (রুট) বনাম Rootless (নন-রুট)</h3>
 <table class="cmp"><tr><th></th><th>Rootless (এই অ্যাপের মূল পথ)</th><th>Full NetHunter (রুট)</th></tr>
 <tr><td><b>রুট লাগে?</b></td><td>না — Termux-এর ভিতরে proot</td><td>হ্যাঁ — আনলক বুটলোডার + Magisk + ডিভাইস অনুযায়ী NetHunter কার্নেল/ইমেজ</td></tr>
 <tr><td><b>Kali টুল</b></td><td>বেশিরভাগ টুল চলে</td><td>সব টুল + chroot (আসল root পরিবেশ)</td></tr>
-<tr><td><b>Monitor mode / injection / BadUSB</b></td><td>❌ হবে না</td><td>⚠️ শুধু NetHunter কার্নেল সাপোর্ট থাকা ফোনে; সব ফোনে নয়</td></tr>
+<tr><td><b>Monitor mode / injection / BadUSB</b></td><td> হবে না</td><td> শুধু NetHunter কার্নেল সাপোর্ট থাকা ফোনে; সব ফোনে নয়</td></tr>
 <tr><td><b>ঝুঁকি</b></td><td>কম, আনইনস্টল সহজ</td><td>বুটলুপ/ওয়ারেন্টি/ডেটা মুছে যাওয়ার ঝুঁকি — ব্যাকআপ ছাড়া নয়</td></tr></table>
 <p class="small">Full NetHunter শুধু অফিসিয়াল সাপোর্টেড ডিভাইসে: kali.org থেকে নিজের মডেলের ইমেজ দেখে, ব্যাকআপ নিয়ে, অফিসিয়াল গাইড অনুসরণ করো। ভুল মডেলের ইমেজ ফ্ল্যাশ করলে ফোন বুটলুপে যাবে।</p>
-<div class="row"><button class="ghost" onclick="openLink('https://www.kali.org/get-kali/#kali-mobile')">⬇️ অফিসিয়াল NetHunter ইমেজ</button>
-<button class="ghost" onclick="openLink('https://www.kali.org/docs/nethunter/')">📖 অফিসিয়াল গাইড</button></div>
+<div class="row"><button class="ghost" onclick="openLink('https://www.kali.org/get-kali/#kali-mobile')"> অফিসিয়াল NetHunter ইমেজ</button>
+<button class="ghost" onclick="openLink('https://www.kali.org/docs/nethunter/')"> অফিসিয়াল গাইড</button></div>
 
-<h3>⌨️ রুট chroot কমান্ড (Full NetHunter থাকলে)</h3>
+<h3> রুট chroot কমান্ড (Full NetHunter থাকলে)</h3>
 <p class="small">NetHunter অ্যাপের Kali Chroot Manager থেকে start/stop সবচেয়ে নিরাপদ। টার্মিনালে:</p>
-<code class="cmd">su -c bootkali</code><button onclick="cp(this)">📋 কপি</button>
-<code class="cmd">su -c 'bootkali kex &amp;'</code><button onclick="cp(this)">📋 কপি</button>
+<code class="cmd">su -c bootkali</code><button onclick="cp(this)"> কপি</button>
+<code class="cmd">su -c 'bootkali kex &amp;'</code><button onclick="cp(this)"> কপি</button>
 <p class="small">KeX বন্ধ: NetHunter অ্যাপ → KeX Manager → Stop Server। Chroot বন্ধ: Kali Chroot Manager → Stop। Rootless-এ KeX: <code>nethunter kex &amp;</code> / <code>nethunter kex stop</code> (ইনস্টল ট্যাবে আছে)।</p>
-<p class="small">⚠️ Monitor mode: উপরের চেক শুধু সাপোর্ট আছে কিনা বলে, জোর করে চালু করে না। কার্নেল/ড্রাইভারে না থাকলে রুট দিয়েও হবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে অনুমতি নিয়ে শেখো।</p></section>
+<p class="small"> Monitor mode: উপরের চেক শুধু সাপোর্ট আছে কিনা বলে, জোর করে চালু করে না। কার্নেল/ড্রাইভারে না থাকলে রুট দিয়েও হবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে অনুমতি নিয়ে শেখো।</p></section>
 
 
-<section class="card pageCard"><h2>📡 নিজের নেটওয়ার্ক অডিট</h2><h3>📡 নিজের WiFi নেটওয়ার্ক স্ক্যান</h3>
-<label class="chk"><input type="checkbox" id="ownNet"><span>✅ এটা আমার নিজের WiFi নেটওয়ার্ক (অন্যের নেটওয়ার্ক স্ক্যান করবো না)</span></label>
-<div class="row"><button onclick="netScan()">📡 স্ক্যান করো</button></div>
+<section class="card pageCard"><h2> নিজের নেটওয়ার্ক অডিট</h2><h3> নিজের WiFi নেটওয়ার্ক স্ক্যান</h3>
+<label class="chk"><input type="checkbox" id="ownNet"><span> এটা আমার নিজের WiFi নেটওয়ার্ক (অন্যের নেটওয়ার্ক স্ক্যান করবো না)</span></label>
+<div class="row"><button onclick="netScan()"> স্ক্যান করো</button></div>
 
-<h3>🔌 পোর্ট চেক (নিজের ডিভাইস/সার্ভার)</h3>
+<h3> পোর্ট চেক (নিজের ডিভাইস/সার্ভার)</h3>
 <input type="text" id="portHost" placeholder="নিজের IP/ডোমেইন, যেমন 192.168.1.1">
 <input type="text" id="portList" value="22,80,443,8080,5901" placeholder="পোর্ট, কমা দিয়ে">
-<div class="row"><button onclick="portCheck()">🔌 চেক করো</button></div>
+<div class="row"><button onclick="portCheck()"> চেক করো</button></div>
 
-<h3>🌐 DNS + 🔎 WHOIS</h3>
+<h3> DNS + WHOIS</h3>
 <input type="text" id="dnsHost" placeholder="ডোমেইন, যেমন example.com">
-<div class="row"><button onclick="dnsLookup()">🌐 DNS</button><button onclick="whoisLookup()">🔎 WHOIS</button></div>
+<div class="row"><button onclick="dnsLookup()"> DNS</button><button onclick="whoisLookup()"> WHOIS</button></div>
 <pre id="netOut">রেডি…</pre>
 
-</section><section class="card pageCard"><h2>📶 WiFi সিগন্যাল মিটার</h2><h3>📶 WiFi সিগন্যাল মিটার (লাইভ গ্রাফ)</h3>
+</section><section class="card pageCard"><h2> WiFi সিগন্যাল মিটার</h2><h3> WiFi সিগন্যাল মিটার (লাইভ গ্রাফ)</h3>
 <canvas id="wifiGraph" width="640" height="180"></canvas>
 <p class="small" id="wifiSigTxt">Android অ্যাপে আসল সিগন্যাল (dBm) লাইভ দেখাবে।</p>
-<div class="row"><button onclick="wifiMeterStart()">▶️ লাইভ চালু</button><button onclick="wifiMeterStop()">⏹️ বন্ধ</button></div>
+<div class="row"><button onclick="wifiMeterStart()">▶ লাইভ চালু</button><button onclick="wifiMeterStop()"> বন্ধ</button></div>
 
-</section></div><div class="page" id="page-learn"><div class="pageTitle">🎓 <span data-bn="শেখা" data-en="Learn">শেখা</span></div><section class="card pageCard"><h2>🛡️ সিকিউরিটি স্কোর</h2><h3>🛡️ সিকিউরিটি স্কোর (নিজের ডিভাইস)</h3>
-<div class="scoreBig" id="secScore">—</div>
-<div class="bar"><i id="secBar"></i></div>
-<p class="small" id="secTips"></p>
-<div class="row"><button onclick="secScoreCalc()">🔄 স্কোর হিসাব করো</button></div>
-<p class="small">স্কোর আসে সাইবার সিকিউরিটি চেকলিস্ট + ইনস্টল প্রস্তুতি থেকে — এই ফোনেই হিসাব হয়, কোথাও পাঠানো হয় না।</p>
-
-</section><section class="card pageCard" id="cyberCard"><h2 data-bn="🛡️ সাইবার সিকিউরিটি শেখো (Defensive)" data-en="🛡️ Learn cybersecurity (defensive)"></h2>
-<details class="lesson"><summary data-bn="🔐 শক্তিশালী পাসওয়ার্ড" data-en="🔐 Strong passwords"></summary>
-<p data-bn="প্রতিটা অ্যাকাউন্টে আলাদা, লম্বা (১২+ অক্ষর) পাসওয়ার্ড ব্যবহার করো। জন্মতারিখ/মোবাইল নম্বর নয়। পাসওয়ার্ড ম্যানেজার ব্যবহার করলে মনে রাখা সহজ।" data-en="Use a unique, long (12+ chars) password per account. Not your birthdate/phone number. A password manager helps."></p></details>
-<details class="lesson"><summary data-bn="📱 Two-Factor (2FA) চালু করো" data-en="📱 Turn on two-factor (2FA)"></summary>
-<p data-bn="Facebook, Gmail, ব্যাংক/মোবাইল ব্যাংকিংয়ে 2FA চালু রাখো। Authenticator অ্যাপ SMS-এর চেয়ে নিরাপদ। OTP/কোড কাউকে দিও না — ব্যাংক বা কোম্পানি কখনো ফোনে OTP চায় না।" data-en="Enable 2FA on Facebook, Gmail, banking. Authenticator apps are safer than SMS. Never share OTP codes — banks/companies never ask for them by phone."></p></details>
-<details class="lesson"><summary data-bn="🎣 ফিশিং চেনো" data-en="🎣 Spot phishing"></summary>
-<p data-bn="তাড়াহুড়া, ভয় বা লোভ দেখানো মেসেজ সন্দেহ করো। লিংকে ক্লিকের আগে ঠিকানা মিলিয়ে দেখো (বানান ভুল, অদ্ভুত ডোমেইন)। সন্দেহ হলে অফিসিয়াল অ্যাপ/ওয়েবসাইট নিজে টাইপ করে ঢোকো, মেসেজের লিংক দিয়ে নয়।" data-en="Be suspicious of urgency, fear or too-good offers. Check the address before clicking (misspellings, odd domains). If unsure, type the official site yourself instead of using the message link."></p></details>
-<details class="lesson"><summary data-bn="📶 নিজের WiFi সুরক্ষা" data-en="📶 Protect your own WiFi"></summary>
-<p data-bn="রাউটারের ডিফল্ট পাসওয়ার্ড বদলাও, WPA2/WPA3 রাখো, WPS বন্ধ রাখো, ফার্মওয়্যার আপডেট রাখো। নিজের নেটওয়ার্কে nmap দিয়ে দেখতে পারো কোন ডিভাইস যুক্ত আছে।" data-en="Change the router default password, use WPA2/WPA3, turn WPS off, keep firmware updated. Use nmap on your own network to see connected devices."></p></details>
-<h3 data-bn="✅ নিজের ডিভাইস সুরক্ষা চেকলিস্ট" data-en="✅ Own-device safety checklist"></h3>
-<label class="chk"><input type="checkbox" data-k="sec1"><span data-bn="স্ক্রিন লক (PIN/ফিঙ্গারপ্রিন্ট) চালু" data-en="Screen lock (PIN/fingerprint) on"></span></label>
-<label class="chk"><input type="checkbox" data-k="sec2"><span data-bn="গুরুত্বপূর্ণ অ্যাকাউন্টে 2FA চালু" data-en="2FA on important accounts"></span></label>
-<label class="chk"><input type="checkbox" data-k="sec3"><span data-bn="প্রতিটা অ্যাকাউন্টে আলাদা পাসওয়ার্ড" data-en="Unique password per account"></span></label>
-<label class="chk"><input type="checkbox" data-k="sec4"><span data-bn="অ্যাপ শুধু অফিসিয়াল স্টোর/F-Droid থেকে" data-en="Apps only from official stores/F-Droid"></span></label>
-<label class="chk"><input type="checkbox" data-k="sec5"><span data-bn="ফোন ও অ্যাপ আপডেট রাখি" data-en="Phone and apps kept updated"></span></label>
-<label class="chk"><input type="checkbox" data-k="sec6"><span data-bn="গুরুত্বপূর্ণ ছবি/ফাইল ব্যাকআপ আছে" data-en="Important photos/files backed up"></span></label>
-<h3 data-bn="🇧🇩 বাংলাদেশে সাইবার অপরাধ রিপোর্ট (অফিসিয়াল)" data-en="🇧🇩 Report cybercrime in Bangladesh (official)"></h3>
-<p data-bn="প্রতারণা/হ্যাকিং/হয়রানির শিকার হলে প্রমাণ (স্ক্রিনশট, লিংক, নম্বর) সংরক্ষণ করে অফিসিয়াল চ্যানেলে জানাও:" data-en="If you face fraud/hacking/harassment, save evidence (screenshots, links, numbers) and report via official channels:"></p>
-<div class="row">
-<button class="ghost" onclick="openLink('https://www.cirt.gov.bd/')">🛡️ BGD e-GOV CIRT</button>
-<button class="ghost" onclick="openLink('tel:999')">🚨 জরুরি ৯৯৯</button>
-<button class="ghost" onclick="openLink('tel:333')">☎️ ৩৩৩ (সরকারি সেবা)</button>
-<button class="ghost" onclick="openLink('tel:+8801320010148')">👮 CID Cyber Police 01320-010148</button>
+</section></div><div class="page" id="page-ai"><div class="pageTitle"><span data-bn="AI সহকারী" data-en="AI Assistant">AI সহকারী</span></div>
+<section class="card pageCard aiCard"><h2>CTH AI — Local Assistant</h2>
+<p class="small">অফলাইন লোকাল সহকারী: কমান্ড, টুল সাজেশন আর সমস্যা সমাধান। ইন্টারনেট ছাড়াই চলে, কোনো তথ্য বাইরে যায় না। বড় মডেল চাইলে নিচে Termux Ollama অপশন আছে।</p>
+<div id="aiChat" aria-live="polite"></div>
+<div class="aiChips">
+<button onclick="aiAsk('nmap দিয়ে নিজের নেটওয়ার্ক স্ক্যান')">nmap স্ক্যান</button>
+<button onclick="aiAsk('KeX ডেস্কটপ চালু করবো কিভাবে')">KeX চালু</button>
+<button onclick="aiAsk('Termux কমান্ড চলছে না')">Termux সমস্যা</button>
+<button onclick="aiAsk('আমার IP কিভাবে দেখবো')">আমার IP</button>
+<button onclick="aiAsk('WiFi monitor mode হবে')">Monitor mode</button>
+<button onclick="aiAsk('ফোন স্লো ক্যাশ পরিষ্কার')">ফোন ফাস্ট</button>
 </div>
-<p class="small" data-bn="শেখা শুধু নিজের ডিভাইস/নেটওয়ার্কে বা লিখিত অনুমতি নিয়ে। অন্যের সিস্টেমে অনুমতি ছাড়া টেস্ট করা অপরাধ।" data-en="Learn only on your own devices/networks or with written permission. Testing others' systems without permission is a crime."></p></section>
-
-<section class="card pageCard"><h2>🔊 বাংলা ভয়েস গাইড</h2><h3>🔊 বাংলা ভয়েস গাইড</h3>
-<p class="small">ধাপ বেছে ▶ শোনো চাপো। ফোনে বাংলা (bn-BD) ভয়েস থাকলে বাংলায় বলবে; না থাকলে ফোনের ডিফল্ট ভয়েসে পড়বে।</p>
-<select id="voiceStep" style="width:100%"></select>
-<div class="row"><button onclick="speakStep()">▶️ শোনো</button><button onclick="speechSynthesis.cancel()">⏹️ থামাও</button>
-<button onclick="speakAll()">🔊 সব ধাপ শোনো</button></div>
-</section><section class="card pageCard"><h2>🎓 কোর্স, কুইজ ও অফলাইন</h2><h3>🎓 Linux কুইজ (লেভেল + পয়েন্ট)</h3>
-<p class="small" id="quizMeta"></p>
-<div id="quizBox"></div>
-<div class="row"><button onclick="quizStart()">▶️ কুইজ শুরু</button></div>
-
-<h3>📚 বাংলা সাইবার কোর্স (ধাপে ধাপে)</h3>
-<details class="lesson"><summary>মডিউল ১: Linux বেসিক</summary><p>pwd (কোথায় আছি), ls (ফাইল তালিকা), cd (ফোল্ডার বদল), cat (ফাইল পড়া), mkdir/touch (বানানো), rm সাবধানে। Kali-তে প্রতিদিন ১০ মিনিট প্র্যাকটিস করো।</p><label class="chk"><input type="checkbox" data-k="course1"><span>✅ শেষ করেছি</span></label></details>
-<details class="lesson"><summary>মডিউল ২: নেটওয়ার্ক বেসিক</summary><p>IP, DNS, পোর্ট কী; ping/dig/curl দিয়ে নিজের নেটওয়ার্ক বোঝা; রাউটার সুরক্ষা WPA2/WPA3, WPS বন্ধ, ডিফল্ট পাসওয়ার্ড বদল।</p><label class="chk"><input type="checkbox" data-k="course2"><span>✅ শেষ করেছি</span></label></details>
-<details class="lesson"><summary>মডিউল ৩: অ্যাকাউন্ট সুরক্ষা</summary><p>আলাদা লম্বা পাসওয়ার্ড, 2FA, OTP কাউকে নয়, ফিশিং চেনা, অফিসিয়াল অ্যাপ থেকে লগইন।</p><label class="chk"><input type="checkbox" data-k="course3"><span>✅ শেষ করেছি</span></label></details>
-<details class="lesson"><summary>মডিউল ৪: Ethical Hacking পথ</summary><p>শুধু নিজের ল্যাব/CTF/লিখিত অনুমতিতে। TryHackMe/HackTheBox-এর ফ্রি রুম, নিজের রাউটার-ফোনে প্র্যাকটিস, রিপোর্ট লেখা শেখো।</p><label class="chk"><input type="checkbox" data-k="course4"><span>✅ শেষ করেছি</span></label></details>
-
-<h3>📴 অফলাইন মোড</h3>
-<p class="small" id="offlineTxt">সব গাইড ও টুল অফলাইনেও চলবে।</p>
-
-<h3>🧩 হোম স্ক্রিন উইজেট</h3>
-<p class="small">Android অ্যাপ ইনস্টল থাকলে: হোম স্ক্রিনে লং-প্রেস → Widgets → <b>CTH Kali</b> বেছে নাও। উইজেটে ব্যাটারি % দেখাবে, ট্যাপ করলে অ্যাপ খুলবে।</p>
-</section><div id="s-help" class="legacyBlock">
-<div class="card"><h2 data-bn="🩹 সমস্যা সমাধান" data-en="🩹 Troubleshooting"></h2>
-<h3>pkg update-এ error</h3><p data-bn="Termux F-Droid সংস্করণ কিনা দেখো। তারপর:" data-en="Check Termux is F-Droid version. Then:"></p>
-<code class="cmd">termux-change-repo</code><button onclick="cp(this)">📋 কপি</button>
-<h3 data-bn="ডাউনলোড মাঝপথে বন্ধ" data-en="Download stopped midway"></h3>
-<p data-bn="ইন্টারনেট ঠিক করে ইনস্টলার আবার চালাও; স্টোরেজ ফাঁকা আছে কিনা দেখো।" data-en="Fix internet, rerun installer; check free storage."></p>
-<h3>nethunter: command not found</h3>
-<code class="cmd">ls ~/kali-arm64 2&gt;/dev/null || ls ~/kali-*
-./install-nethunter-termux</code><button onclick="cp(this)">📋 কপি</button>
-<h3 data-bn="KeX কানেক্ট হয় না" data-en="KeX won't connect"></h3>
-<p data-bn="আগে &lt;b&gt;nethunter kex &amp;&lt;/b&gt; চালু আছে কিনা দেখো, পাসওয়ার্ড আবার সেট করো, KeX অ্যাপে পোর্ট মিলিয়ে নাও।" data-en="Ensure &lt;b&gt;nethunter kex &amp;&lt;/b&gt; is running, reset password, match port in KeX app."></p>
-<h3 data-bn="খুব ধীর / গরম" data-en="Very slow / hot"></h3>
-<p data-bn="minimal image ব্যবহার করো, KeX বন্ধ রাখো, ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করো।" data-en="Use minimal image, stop KeX, close background apps."></p>
-</div>
-<div class="card"><h2 data-bn="🚫 নন-রুটে যা হবে না (সৎ সীমা)" data-en="🚫 What non-root cannot do"></h2>
-<ul>
-<li data-bn="WiFi monitor mode / packet injection — বিশেষ কার্নেল+ড্রাইভার লাগে" data-en="WiFi monitor mode / packet injection — needs special kernel+driver">
-</li><li data-bn="BadUSB / HID আক্রমণ — রুট+কার্নেল লাগে" data-en="BadUSB / HID attacks — needs root+kernel">
-</li><li data-bn="বাইরের WiFi অ্যাডাপ্টার দিয়ে মনিটর মোড — ফোনে ড্রাইভার নেই" data-en="External WiFi adapter monitor mode — no driver on phone">
-</li><li data-bn="সিস্টেম-স্তরের কাজ — Termux স্যান্ডবক্সের ভিতরেই সীমাবদ্ধ" data-en="System-level tasks — limited to Termux sandbox">
-</li></ul>
-<p data-bn="✅ যা হবে: Kali টুল শেখা, নিজের নেটওয়ার্ক স্ক্যান, DNS/WHOIS, স্ক্রিপ্টিং, KeX ডেস্কটপ, CTF অনুশীলন।" data-en="✅ What works: learning Kali tools, scanning your own network, DNS/WHOIS, scripting, KeX desktop, CTF practice."></p></div>
-<div class="card"><h2 data-bn="⚖️ নিরাপত্তা ও আইন" data-en="⚖️ Safety &amp; law"></h2>
-<p data-bn="শুধু নিজের ডিভাইস, নিজের নেটওয়ার্ক, বা লিখিত অনুমতি আছে এমন সিস্টেমে টেস্ট করো। অনুমতি ছাড়া অন্যের সিস্টেমে ঢোকা/স্ক্যান করা বাংলাদেশের আইনে অপরাধ হতে পারে। শেখার জন্য নিজের রাউটার, নিজের ফোন, CTF ল্যাব ব্যবহার করো।" data-en="Test only your own devices, your own network, or systems with written permission. Unauthorized access/scanning can be a crime under Bangladesh law. Learn on your own router, phone, and CTF labs."></p>
-<button class="ghost" onclick="resetAll()">🗑️ <span data-bn="চেকলিস্ট রিসেট" data-en="Reset checklist"></span></button></div>
-</div>
-</div><div class="page" id="page-settings"><div class="pageTitle">⚙️ <span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></div><section class="card pageCard"><h2>🎨 কাস্টমাইজ</h2>
-<div class="setRow"><span>🖌️ নিজের অ্যাকসেন্ট রঙ</span><span class="row"><input type="color" id="setAccent" value="#ff3355"><button class="ghost" id="clearAccent">থিমের রঙ</button></span></div>
+<div class="aiRow"><input id="aiIn" placeholder="প্রশ্ন লেখো… যেমন: dns চেক কিভাবে" autocomplete="off">
+<button id="aiSend" onclick="aiSend()">পাঠাও</button></div>
+</section>
+<section class="card pageCard"><h2>Local AI Model — Termux Ollama (ঐচ্ছিক)</h2>
+<p class="small">আসল ছোট AI মডেল ফোনেই চালাতে Termux-এ Ollama বসাও। মডেল ডাউনলোডে ইন্টারনেট ও জায়গা লাগবে, ধীর ফোনে ছোট মডেল নাও।</p>
+<code class="cmd">pkg install ollama -y</code>
+<div class="row"><button onclick="cpText('pkg install ollama -y')">কপি</button><button onclick="runTermux('pkg install ollama -y')">Termux-এ চালাও</button></div>
+<code class="cmd">ollama run qwen2.5:0.5b</code>
+<div class="row"><button onclick="cpText('ollama run qwen2.5:0.5b')">কপি</button><button onclick="runTermux('ollama run qwen2.5:0.5b')">Termux-এ চালাও</button></div>
+</section></div><div class="page" id="page-settings"><div class="pageTitle"> <span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></div><section class="card pageCard"><h2> কাস্টমাইজ</h2>
+<div class="setRow"><span> নিজের অ্যাকসেন্ট রঙ</span><span class="row"><input type="color" id="setAccent" value="#00e676"><button class="ghost" id="clearAccent">থিমের রঙ</button></span></div>
 <p class="small">থিম, ভাষা ও শব্দ নিচের মূল সেটিংসে আছে। সাইজ লক করা — ছোট/বড় হবে না, জুম হবে না। অ্যানিমেশন সবসময় অটো চলবে।</p></section>
-<section class="card pageCard"><h2>🔒 অ্যাপ লক</h2>
+<section class="card pageCard"><h2> অ্যাপ লক</h2>
 <p class="small" id="lockStatus">লক অবস্থা দেখছি…</p>
 <input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="নতুন PIN (৪–৮ সংখ্যা)">
 <input id="confirmPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN আবার লিখো">
 <input id="currentPin" type="password" inputmode="numeric" maxlength="8" placeholder="বর্তমান PIN (বদল/মুছতে লাগবে)">
-<div class="row"><button id="setPinBtn">🔐 PIN সেট/বদল</button><button class="ghost" id="removePinBtn">🗑️ PIN মুছো</button><button class="ghost" id="testBioBtn">👆 বায়োমেট্রিক পরীক্ষা</button></div>
-<div class="setRow"><span>👆 বায়োমেট্রিক আনলক</span><input type="checkbox" id="setBiometric"></div>
-<div class="setRow"><span>⏱️ অটো-লক</span><select id="setAutoLock"><option value="0">বন্ধ</option><option value="1">১ মিনিট</option><option value="5">৫ মিনিট</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option></select></div>
-<p class="small">বায়োমেট্রিক শুধু ফোনে সেটআপ ও সাপোর্ট থাকলে কাজ করবে। PIN ভুলে গেলে অ্যাপ ডেটা মুছতে হতে পারে।</p></section><section class="card pageCard" id="settingsCard"><h2 data-bn="⚙️ সেটিংস" data-en="⚙️ Settings"></h2>
-<div class="setRow"><span data-bn="🎨 থিম রঙ" data-en="🎨 Theme color"></span><div class="swatches" id="swatches"></div></div>
+<div class="row"><button id="setPinBtn"> PIN সেট/বদল</button><button class="ghost" id="removePinBtn"> PIN মুছো</button><button class="ghost" id="testBioBtn"> বায়োমেট্রিক পরীক্ষা</button></div>
+<div class="setRow"><span> বায়োমেট্রিক আনলক</span><input type="checkbox" id="setBiometric"></div>
+<div class="setRow"><span> অটো-লক</span><select id="setAutoLock"><option value="0">বন্ধ</option><option value="1">১ মিনিট</option><option value="5">৫ মিনিট</option><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option></select></div>
+<p class="small">বায়োমেট্রিক শুধু ফোনে সেটআপ ও সাপোর্ট থাকলে কাজ করবে। PIN ভুলে গেলে অ্যাপ ডেটা মুছতে হতে পারে।</p></section><section class="card pageCard" id="settingsCard"><h2 data-bn=" সেটিংস" data-en=" Settings"></h2>
+<div class="setRow"><span data-bn=" থিম রঙ" data-en=" Theme color"></span><div class="swatches" id="swatches"></div></div>
 
-<div class="setRow"><span data-bn="🌧️ অ্যানিমেশন ঘনত্ব" data-en="🌧️ Animation intensity"></span><input type="range" id="setIntensity" min="0" max="100" step="5"></div>
-<div class="setRow"><span data-bn="🌐 ভাষা" data-en="🌐 Language"></span><select id="setLang"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
-<div class="setRow"><span data-bn="🔊 বাটন ক্লিক শব্দ" data-en="🔊 Button click sound"></span><input type="checkbox" id="setSound"></div>
+<div class="setRow"><span data-bn=" অ্যানিমেশন ঘনত্ব" data-en=" Animation intensity"></span><input type="range" id="setIntensity" min="0" max="100" step="5"></div>
+<div class="setRow"><span data-bn=" ভাষা" data-en=" Language"></span><select id="setLang"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+<div class="setRow"><span data-bn=" বাটন ক্লিক শব্দ" data-en=" Button click sound"></span><input type="checkbox" id="setSound"></div>
 <p class="small" data-bn="সেটিংস এই ফোনেই সেভ থাকে। অ্যানিমেশন অটো চলবে; ধীর ফোনে ঘনত্ব কম রাখো।" data-en="Settings are saved on this device. Animation runs automatically; keep intensity low on slow phones."></p>
-<div class="row"><button class="ghost" onclick="resetAll()">🗑️ <span data-bn="অগ্রগতি রিসেট" data-en="Reset progress"></span></button>
-<button class="ghost" onclick="resetSettings()">↩️ <span data-bn="সেটিংস রিসেট" data-en="Reset settings"></span></button></div></section>
+<div class="row"><button class="ghost" onclick="resetAll()"> <span data-bn="অগ্রগতি রিসেট" data-en="Reset progress"></span></button>
+<button class="ghost" onclick="resetSettings()">↩ <span data-bn="সেটিংস রিসেট" data-en="Reset settings"></span></button></div></section>
 
-<section class="card devCard pageCard"><h2 data-bn="👨‍💻 ডেভেলপার" data-en="👨‍💻 Developer"></h2>
+<section class="card devCard pageCard"><h2 data-bn="‍ ডেভেলপার" data-en="‍ Developer"></h2>
 <div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
-<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
-<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e676"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
 <path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
-<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
-<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#00e676" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#065f46" stroke="#00e676"></path>
 <path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
 <path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
 <path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
 <ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
-<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#00e676"></ellipse>
 <path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
 <path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
 <path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#00e676"></circle>
 <path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
 </svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
-<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.7.0</b> · CTH KALI NON-ROOT</p>
+<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.8.0</b> · CTH KALI NON-ROOT</p>
 <div class="row" style="justify-content:center">
-<button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')">🐙 GitHub</button>
-<button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')">🌐 Portfolio</button>
-<button class="ghost" onclick="openLink('https://bd-automated-tools.vercel.app')">🧰 BD Tools</button>
+<button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')"> GitHub</button>
+<button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')"> Portfolio</button>
+<button class="ghost" onclick="openLink('https://bd-automated-tools.vercel.app')"> BD Tools</button>
 </div>
-<div class="row" style="justify-content:center;margin-top:10px"><button onclick="checkUpdate()">🔄 <span data-bn="আপডেট চেক" data-en="Check for update"></span></button></div>
-<div id="updOut" style="margin-top:10px;text-align:left"></div><div class="row" style="justify-content:center;margin-top:8px"><button id="updDownloadBtn" style="display:none" onclick="downloadUpdateApk()">⬇️ অ্যাপের ভিতরে আপডেট ডাউনলোড ও ইনস্টল</button></div><div class="bar" style="margin-top:8px"><i id="updBar"></i></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button onclick="checkUpdate()"> <span data-bn="আপডেট চেক" data-en="Check for update"></span></button></div>
+<div id="updOut" style="margin-top:10px;text-align:left"></div><div class="row" style="justify-content:center;margin-top:8px"><button id="updDownloadBtn" style="display:none" onclick="downloadUpdateApk()"> অ্যাপের ভিতরে আপডেট ডাউনলোড ও ইনস্টল</button></div><div class="bar" style="margin-top:8px"><i id="updBar"></i></div>
 <p class="small" data-bn="আপডেট চেক GitHub রিলিজ দেখে; ইন্টারনেট না থাকলে বা রিলিজ না থাকলে সৎভাবে জানাবে।" data-en="Update check looks at GitHub releases; it honestly reports if offline or no release exists."></p></section>
 </div></main><footer>CTH KALI NON-ROOT · MEHEBUB HASAN SHIMUL · CYBER TEAM HELP<br><span data-bn="শেখার জন্য, অনুমতি নিয়ে ব্যবহার করো" data-en="For learning, use with permission"></span></footer>
 
-<nav id="bottomNav" aria-label="Main"><button data-page="home"><span class="ic">🏠</span><span data-bn="হোম" data-en="Home">হোম</span></button><button data-page="tools"><span class="ic">🛠️</span><span data-bn="টুলস" data-en="Tools">টুলস</span></button><button data-page="terminal"><span class="ic">⌨️</span><span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></button><button data-page="control"><span class="ic">📱</span><span data-bn="কন্ট্রোল" data-en="Control">কন্ট্রোল</span></button><button data-page="network"><span class="ic">📡</span><span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></button><button data-page="learn"><span class="ic">🎓</span><span data-bn="শেখা" data-en="Learn">শেখা</span></button><button data-page="settings"><span class="ic">⚙️</span><span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button></nav><script>
+<nav id="bottomNav" aria-label="Main"><button data-page="home"><span class="ic"></span><span data-bn="হোম" data-en="Home">হোম</span></button><button data-page="tools"><span class="ic"></span><span data-bn="টুলস" data-en="Tools">টুলস</span></button><button data-page="terminal"><span class="ic"></span><span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></button><button data-page="control"><span class="ic"></span><span data-bn="কন্ট্রোল" data-en="Control">কন্ট্রোল</span></button><button data-page="network"><span class="ic"></span><span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></button><button data-page="ai"><span class="ic"></span><span data-bn="AI" data-en="AI">AI</span></button><button data-page="settings"><span class="ic"></span><span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button></nav><script>
 /* ===== Linux animated background engine (settings-aware, low-end friendly) ===== */
 var SETTINGS_KEY='cthKaliSettings';
 var lowEnd=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
 var reducedMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var settings={theme:'nethunter',anim:true,intensity:lowEnd?35:65,font:16,sound:false,density:'comfortable',accent:'',biometric:false,autoLock:5};
 try{Object.assign(settings,JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'))}catch(e){}
-var THEMES={nethunter:['#ff3355','#22d3ee'],teal:['#2dd4bf','#00ff88'],green:['#22c55e','#a3e635'],cyan:['#22d3ee','#38bdf8'],purple:['#a78bfa','#e879f9'],red:['#fb7185','#ff2d55'],amber:['#fbbf24','#f59e0b']};
+var THEMES={nethunter:['#00e676','#22d3ee'],teal:['#2dd4bf','#00ff88'],green:['#22c55e','#a3e635'],cyan:['#22d3ee','#38bdf8'],purple:['#a78bfa','#e879f9'],red:['#fb7185','#ff2d55'],amber:['#fbbf24','#f59e0b']};
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}catch(e){}}
 var bg={raf:0,last:0,cols:[],running:false};
 function bgResize(){var c=document.getElementById('matrix');c.width=innerWidth;c.height=innerHeight;
@@ -738,8 +679,8 @@ function bgFrame(t){if(!bg.running)return;bg.raf=requestAnimationFrame(bgFrame);
  x.fillStyle=(THEMES[settings.theme]||THEMES.teal)[1];x.font='14px monospace';
  var glyphs='01KALI<>/$#penguin';
  for(var i=0;i<bg.cols.length;i++){var y=bg.cols[i];
-  x.fillText(glyphs[Math.random()*glyphs.length|0],i*(c.width/Math.max(1,bg.cols.length)),y);
-  bg.cols[i]=(y>c.height&&Math.random()>.97)?0:y+16;}}
+ x.fillText(glyphs[Math.random()*glyphs.length|0],i*(c.width/Math.max(1,bg.cols.length)),y);
+ bg.cols[i]=(y>c.height&&Math.random()>.97)?0:y+16;}}
 function bgStart(){var c=document.getElementById('matrix');
  if(!settings.anim||settings.intensity<=0||document.hidden){bgStop();c.style.display='none';return}
  c.style.display='block';c.style.opacity=String(.12+settings.intensity/100*.4);
@@ -748,15 +689,15 @@ function bgStop(){bg.running=false;if(bg.raf)cancelAnimationFrame(bg.raf);bg.raf
 addEventListener('resize',function(){if(bg.running)bgResize()});
 document.addEventListener('visibilitychange',function(){if(document.hidden){bgStop();bootStop()}else{bgStart();bootStart()}});
 /* boot terminal typing */
-var BOOT=['$ whoami','kali','[ OK ] Linux kernel ready 🐧','[ OK ] NetHunter Rootless (proot)','[ OK ] Defensive tools loaded 🛡️','$ nethunter','kali@phone:~$ welcome, hacker (ethical) 🐉'];
+var BOOT=['$ whoami','kali','[ OK ] Linux kernel ready ','[ OK ] NetHunter Rootless (proot)','[ OK ] Defensive tools loaded ','$ nethunter','kali@phone:~$ welcome, hacker (ethical) '];
 var bootTimer=0,bootLine=0,bootChar=0,bootText='';
 function bootTick(){var el=document.getElementById('bootTerm');if(!el)return;
  if(false){el.textContent=BOOT.join('\n');return}
  var line=BOOT[bootLine%BOOT.length];
  if(bootChar<=line.length){el.innerHTML=bootText+line.slice(0,bootChar)+'<span class="cur">▊</span>';bootChar++;
-  bootTimer=setTimeout(bootTick,line[0]=='$'?55:16);}
+ bootTimer=setTimeout(bootTick,line[0]=='$'?55:16);}
  else{bootText+=line+'\n';var lines=bootText.split('\n');if(lines.length>7)bootText=lines.slice(-7).join('\n');
-  bootLine++;bootChar=0;bootTimer=setTimeout(bootTick,bootLine%BOOT.length==0?2600:320);}}
+ bootLine++;bootChar=0;bootTimer=setTimeout(bootTick,bootLine%BOOT.length==0?2600:320);}}
 function bootStart(){bootStop();bootTick()}
 function bootStop(){if(bootTimer)clearTimeout(bootTimer);bootTimer=0}
 /* apply settings */
@@ -778,50 +719,50 @@ function applySettings(){var th=THEMES[settings.theme]||THEMES.teal;
  document.querySelectorAll('#swatches .sw').forEach(function(b){b.classList.toggle('on',b.dataset.theme==settings.theme)});
  bgStart();bootStart();}
 function resetSettings(){settings={theme:'nethunter',anim:true,intensity:lowEnd?35:65,font:16,sound:false,density:'comfortable',accent:'',biometric:false,autoLock:5};
- saveSettings();applySettings();if(typeof toast=='function')toast('↩️')}
+ saveSettings();applySettings();if(typeof toast=='function')toast('↩')}
 /* UI click sound (WebAudio, only if enabled, after user gesture) */
 var audioCtx=null;
 document.addEventListener('click',function(e){if(!settings.sound)return;
  if(!e.target.closest||!e.target.closest('button'))return;
  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='square';o.frequency.value=880;g.gain.setValueAtTime(.04,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.07);
-  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.08);}catch(err){}},true);
-function nat(k){var o=document.getElementById('nativeOut');if(!window.CTHNative){o.textContent='⚠️ এই ফিচার Android অ্যাপে কাজ করবে। APK ইনস্টল করো।';return}
+ var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='square';o.frequency.value=880;g.gain.setValueAtTime(.04,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.07);
+ o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.08);}catch(err){}},true);
+function nat(k){var o=document.getElementById('nativeOut');if(!window.CTHNative){o.textContent=' এই ফিচার Android অ্যাপে কাজ করবে। APK ইনস্টল করো।';return}
  try{var r=k=='device'?CTHNative.deviceInfo():k=='root'?CTHNative.rootCheck():k=='wifi'?CTHNative.wifiInfo():k=='bt'?CTHNative.bluetoothInfo():k=='wifiscan'?CTHNative.wifiScan():CTHNative.openTermux();o.textContent=r}catch(e){o.textContent='Error: '+e}}
 window.onNative=function(t){document.getElementById('nativeOut').textContent=t};
 var rootLikely=false;
 function setRootUI(yes,msg){rootLikely=yes;var s=document.getElementById('rootStatus');s.className=yes?'yes':'no';s.textContent=msg;
  document.querySelectorAll('.rootBtn').forEach(function(b){b.classList.toggle('locked',!yes)});}
 function rootNat(k){var o=document.getElementById('rootOut');
- if(!window.CTHNative){o.textContent='⚠️ Root ফিচার Android অ্যাপে কাজ করবে। APK ইনস্টল করো।';return}
+ if(!window.CTHNative){o.textContent=' Root ফিচার Android অ্যাপে কাজ করবে। APK ইনস্টল করো।';return}
  try{
-  if(k=='status'){var j=JSON.parse(CTHNative.rootStatus());
-   if(j.rootedLikely){setRootUI(true,'🔐 Root সম্ভাবনা আছে'+(j.magisk?' (Magisk পাওয়া গেছে)':'')+' — অনুমতি চেয়ে ডায়াগনস্টিক চালাতে পারো');o.textContent='পাওয়া গেছে: '+(j.found.join(', ')||'test-keys')+'\nএবার "Root অনুমতি চাও" চাপো।';}
-   else{setRootUI(false,'✅ Root পাওয়া যায়নি — Non-Root মোড। Root বাটন লক, বাকি সব চলবে।');o.textContent='রুট নেই, সমস্যা নেই — উপরের Rootless ইনস্টল ধাপে Kali চলবে। Monitor mode/injection/BadUSB রুট+কার্নেল ছাড়া হবে না।';}
-   return}
-  if(!rootLikely && k!='request'){o.textContent='🔒 লক: আগে Root স্ট্যাটাস চেক করো। রুট না থাকলে এই ফিচার চলবে না — Non-Root মোডে বাকি সব ব্যবহার করো।';return}
-  var r=k=='request'?CTHNative.requestRoot():k=='monitor'?CTHNative.wifiMonitorCheck():CTHNative.rootDiag(k.slice(5));
-  o.textContent=r;
+ if(k=='status'){var j=JSON.parse(CTHNative.rootStatus());
+ if(j.rootedLikely){setRootUI(true,' Root সম্ভাবনা আছে'+(j.magisk?' (Magisk পাওয়া গেছে)':'')+' — অনুমতি চেয়ে ডায়াগনস্টিক চালাতে পারো');o.textContent='পাওয়া গেছে: '+(j.found.join(', ')||'test-keys')+'\nএবার "Root অনুমতি চাও" চাপো।';}
+ else{setRootUI(false,' Root পাওয়া যায়নি — Non-Root মোড। Root বাটন লক, বাকি সব চলবে।');o.textContent='রুট নেই, সমস্যা নেই — উপরের Rootless ইনস্টল ধাপে Kali চলবে। Monitor mode/injection/BadUSB রুট+কার্নেল ছাড়া হবে না।';}
+ return}
+ if(!rootLikely && k!='request'){o.textContent=' লক: আগে Root স্ট্যাটাস চেক করো। রুট না থাকলে এই ফিচার চলবে না — Non-Root মোডে বাকি সব ব্যবহার করো।';return}
+ var r=k=='request'?CTHNative.requestRoot():k=='monitor'?CTHNative.wifiMonitorCheck():CTHNative.rootDiag(k.slice(5));
+ o.textContent=r;
  }catch(e){o.textContent='Error: '+e}}
 window.onRootResult=function(t){document.getElementById('rootOut').textContent=t;
- if(/uid=0/.test(t))setRootUI(true,'🔐 Root অনুমতি মিলেছে (uid=0) — ডায়াগনস্টিক চালাতে পারো');};
-</script><div class="toast" id="toast">✅ কপি হয়েছে</div>
+ if(/uid=0/.test(t))setRootUI(true,' Root অনুমতি মিলেছে (uid=0) — ডায়াগনস্টিক চালাতে পারো');};
+</script><div class="toast" id="toast"> কপি হয়েছে</div>
 
 <script>
 let lang=localStorage.getItem('cthKaliLang')||'bn';
 function applyLang(){document.querySelectorAll('[data-bn]').forEach(e=>{e.innerHTML=e.dataset[lang]});document.getElementById('langBtn').textContent=lang==='bn'?'EN':'বাংলা';document.documentElement.lang=lang;renderTools();renderCmds()}
 document.getElementById('langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';localStorage.setItem('cthKaliLang',lang);applyLang()};
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
-async function cpText(txt){try{await navigator.clipboard.writeText(txt.trim());toast(lang==='bn'?'✅ কপি হয়েছে':'✅ Copied')}catch(e){let ta=document.createElement('textarea');ta.value=txt.trim();document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('✅')}}
+async function cpText(txt){try{await navigator.clipboard.writeText(txt.trim());toast(lang==='bn'?' কপি হয়েছে':' Copied')}catch(e){let ta=document.createElement('textarea');ta.value=txt.trim();document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('')}}
 function cp(btn){cpText(btn.parentElement.querySelector('code.cmd').textContent)}
 function openLink(u){window.open(u,'_blank')}
 // checklist
 let saved=JSON.parse(localStorage.getItem('cthKaliChk')||'{}');
 function prog(){let boxes=[...document.querySelectorAll('#s-install input[type=checkbox]')];let done=boxes.filter(b=>b.checked).length;document.getElementById('prog').style.width=(done/boxes.length*100)+'%';document.getElementById('progTxt').textContent=(lang==='bn'?'প্রস্তুতি: ':'Progress: ')+done+'/'+boxes.length}
 document.querySelectorAll('input[type=checkbox][data-k]').forEach(b=>{b.checked=!!saved[b.dataset.k];b.onchange=()=>{saved[b.dataset.k]=b.checked;localStorage.setItem('cthKaliChk',JSON.stringify(saved));prog()}});
-function resetAll(){localStorage.removeItem('cthKaliChk');saved={};document.querySelectorAll('input[type=checkbox][data-k]').forEach(b=>b.checked=false);prog();toast('🗑️')}
+function resetAll(){localStorage.removeItem('cthKaliChk');saved={};document.querySelectorAll('input[type=checkbox][data-k]').forEach(b=>b.checked=false);prog();toast('')}
 // tools
 const TOOLS=[
 {n:'nmap',t:'নেটওয়ার্ক',bn:'নিজের নেটওয়ার্কে কোন ডিভাইস/পোর্ট খোলা আছে দেখো',en:'See devices/open ports on your own network',c:'nmap -sn 192.168.1.0/24\nnmap -sV 192.168.1.1'},
@@ -830,13 +771,13 @@ const TOOLS=[
 {n:'ping / traceroute',t:'নেটওয়ার্ক',bn:'কানেকশন ও রুট পরীক্ষা',en:'Connection and route check',c:'ping -c 4 8.8.8.8\ntraceroute example.com'},
 {n:'curl',t:'ওয়েব',bn:'নিজের সাইটের হেডার/স্ট্যাটাস দেখো',en:'Check your site headers/status',c:'curl -I https://example.com'},
 {n:'openssl',t:'SSL',bn:'সার্টিফিকেট মেয়াদ যাচাই',en:'Check certificate expiry',c:'echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates'},
-{n:'hashcat / john',t:'হ্যাশ',bn:'নিজের হ্যাশ শক্তি শেখা (CTF)',en:'Learn hash strength (CTF, own hashes)',c:'hashcat --help\njohn --help'},
-{n:'python3',t:'স্ক্রিপ্ট',bn:'নিজের স্ক্রিপ্ট/অটোমেশন শেখা',en:'Learn scripting/automation',c:'python3 --version'},
-{n:'sqlmap',t:'শেখা',bn:'শুধু নিজের/অনুমতিপ্রাপ্ত ল্যাব সাইটে',en:'Only on your own/permitted lab sites',c:'sqlmap --help'},
+{n:'hashcat / john',t:'হ্যাশ',bn:'নিজের হ্যাশ শক্তি যাচাই (CTF)',en:'Learn hash strength (CTF, own hashes)',c:'hashcat --help\njohn --help'},
+{n:'python3',t:'স্ক্রিপ্ট',bn:'নিজের স্ক্রিপ্ট/অটোমেশন',en:'Learn scripting/automation',c:'python3 --version'},
+{n:'sqlmap',t:'ওয়েব',bn:'শুধু নিজের/অনুমতিপ্রাপ্ত ল্যাব সাইটে',en:'Only on your own/permitted lab sites',c:'sqlmap --help'},
 {n:'netstat / ss',t:'সিস্টেম',bn:'নিজের ডিভাইসের কানেকশন দেখো',en:'View your device connections',c:'ss -tulpn'}];
 function renderTools(){let q=(document.getElementById('toolSearch').value||'').toLowerCase();
 document.getElementById('toolList').innerHTML=TOOLS.filter(t=>(t.n+t.bn+t.en).toLowerCase().includes(q)).map(t=>
-`<div class="tool"><b>${t.n}</b><span class="tag">${t.t}</span><p>${lang==='bn'?t.bn:t.en}</p><code class="cmd">${t.c}</code><button onclick="cpText(this.previousElementSibling.textContent)">📋 ${lang==='bn'?'কপি':'Copy'}</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button></div>`).join('')||'<p>—</p>'}
+`<div class="tool"><span class="toolMark">${t.n.replace(/[^a-zA-Z0-9]/g,'').slice(0,2).toUpperCase()}</span><b>${t.n}</b><span class="tag">${t.t}</span><p>${lang==='bn'?t.bn:t.en}</p><code class="cmd">${t.c}</code><button onclick="cpText(this.previousElementSibling.textContent)"> ${lang==='bn'?'কপি':'Copy'}</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button></div>`).join('')||'<p>—</p>'}
 document.getElementById('toolSearch').oninput=renderTools;
 // commands
 const CMDS=[
@@ -850,10 +791,10 @@ const CMDS=[
 ['Termux-এ ফেরত','Back to Termux','exit']];
 function renderCmds(){let q=(document.getElementById('cmdSearch').value||'').toLowerCase();
 document.getElementById('cmdList').innerHTML=CMDS.filter(c=>(c[0]+c[1]+c[2]).toLowerCase().includes(q)).map(c=>
-`<div class="tool"><b>${lang==='bn'?c[0]:c[1]}</b><code class="cmd">${c[2]}</code><button onclick="cpText(this.previousElementSibling.textContent)">📋 ${lang==='bn'?'কপি':'Copy'}</button> <button onclick="runCmdEl(this)">▶️ Termux-এ চালাও</button></div>`).join('')||'<p>—</p>'}
+`<div class="tool"><b>${lang==='bn'?c[0]:c[1]}</b><code class="cmd">${c[2]}</code><button onclick="cpText(this.previousElementSibling.textContent)"> ${lang==='bn'?'কপি':'Copy'}</button> <button onclick="runCmdEl(this)">▶ Termux-এ চালাও</button></div>`).join('')||'<p>—</p>'}
 document.getElementById('cmdSearch').oninput=renderCmds;
 // simulator
-const SIM={help:'nethunter / whoami / pwd / ls / exit — practice only',whoami:'kali',pwd:'/home/kali',ls:'Desktop  Documents  Downloads',nethunter:'(practice) Welcome to Kali NetHunter Rootless 🐉',exit:'(practice) back to Termux'};
+const SIM={help:'nethunter / whoami / pwd / ls / exit — practice only',whoami:'kali',pwd:'/home/kali',ls:'Desktop Documents Downloads',nethunter:'(practice) Welcome to Kali NetHunter Rootless ',exit:'(practice) back to Termux'};
 function simRun(){let v=document.getElementById('simIn').value.trim().toLowerCase();let out=document.getElementById('simOut');
 out.textContent+='\n$ '+v+'\n'+(SIM[v]||'command not found (practice): '+v)+'\nkali@phone:~$ ';document.getElementById('simIn').value='';out.scrollTop=out.scrollHeight}
 document.getElementById('simIn').addEventListener('keydown',e=>{if(e.key==='Enter')simRun()});
@@ -863,47 +804,47 @@ applyLang();prog();
 /* ===== Power info ===== */
 function powerInfo(){var o=document.getElementById('powerOut'),fill=document.getElementById('battFill');
  if(window.CTHNative&&CTHNative.batteryInfo){try{var j=JSON.parse(CTHNative.batteryInfo());
-   fill.style.width=j.percent+'%';
-   o.textContent=(lang==='bn'?'🔋 চার্জ: ':'🔋 Charge: ')+j.percent+'%'+(j.charging?(lang==='bn'?' ⚡ চার্জ হচ্ছে':' ⚡ charging'):(lang==='bn'?' (চার্জ হচ্ছে না)':' (not charging)'))
-    +'\n🌡️ '+(lang==='bn'?'তাপমাত্রা: ':'Temperature: ')+j.temperature+'°C'
-    +'\n⚡ '+(lang==='bn'?'ভোল্টেজ: ':'Voltage: ')+j.voltage+' V'
-    +'\n❤️ '+(lang==='bn'?'ব্যাটারি হেলথ: ':'Health: ')+j.health
-    +(j.plugged?'\n🔌 '+(lang==='bn'?'পাওয়ার সোর্স: ':'Plugged: ')+j.plugged:'')
-    +(j.technology?'\n🧪 '+j.technology:'');
-   return}catch(e){}}
+ fill.style.width=j.percent+'%';
+ o.textContent=(lang==='bn'?' চার্জ: ':' Charge: ')+j.percent+'%'+(j.charging?(lang==='bn'?' চার্জ হচ্ছে':' charging'):(lang==='bn'?' (চার্জ হচ্ছে না)':' (not charging)'))
+ +'\n '+(lang==='bn'?'তাপমাত্রা: ':'Temperature: ')+j.temperature+'°C'
+ +'\n '+(lang==='bn'?'ভোল্টেজ: ':'Voltage: ')+j.voltage+' V'
+ +'\n '+(lang==='bn'?'ব্যাটারি হেলথ: ':'Health: ')+j.health
+ +(j.plugged?'\n '+(lang==='bn'?'পাওয়ার সোর্স: ':'Plugged: ')+j.plugged:'')
+ +(j.technology?'\n '+j.technology:'');
+ return}catch(e){}}
  if(navigator.getBattery){navigator.getBattery().then(function(b){
-   var pct=Math.round(b.level*100);fill.style.width=pct+'%';
-   o.textContent=(lang==='bn'?'🔋 চার্জ: ':'🔋 Charge: ')+pct+'%'+(b.charging?(lang==='bn'?' ⚡ চার্জ হচ্ছে':' ⚡ charging'):'')
-    +'\n'+(lang==='bn'?'⚠️ ব্রাউজারে তাপমাত্রা/ভোল্টেজ/হেলথ পাওয়া যায় না — Android অ্যাপে পাবে।':'⚠️ Temperature/voltage/health unavailable in browser — use the Android app.');
-   b.onlevelchange=b.onchargingchange=function(){powerInfo()};
-  }).catch(function(){o.textContent=lang==='bn'?'⚠️ এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':'⚠️ Battery info unavailable in this browser. Use the Android app.'});}
- else{o.textContent=lang==='bn'?'⚠️ এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':'⚠️ Battery info unavailable in this browser. The Android app shows full info.'}}
+ var pct=Math.round(b.level*100);fill.style.width=pct+'%';
+ o.textContent=(lang==='bn'?' চার্জ: ':' Charge: ')+pct+'%'+(b.charging?(lang==='bn'?' চার্জ হচ্ছে':' charging'):'')
+ +'\n'+(lang==='bn'?' ব্রাউজারে তাপমাত্রা/ভোল্টেজ/হেলথ পাওয়া যায় না — Android অ্যাপে পাবে।':' Temperature/voltage/health unavailable in browser — use the Android app.');
+ b.onlevelchange=b.onchargingchange=function(){powerInfo()};
+ }).catch(function(){o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':' Battery info unavailable in this browser. Use the Android app.'});}
+ else{o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':' Battery info unavailable in this browser. The Android app shows full info.'}}
 /* ===== Developer: update check (honest) ===== */
-var APP_VERSION='1.7.0';
+var APP_VERSION='1.8.0';
 function cmpVer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
  for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
 function checkUpdate(){var o=document.getElementById('updOut');
- o.textContent=lang==='bn'?'🔄 GitHub-এ আপডেট দেখছি…':'🔄 Checking GitHub…';
+ o.textContent=lang==='bn'?' GitHub-এ আপডেট দেখছি…':' Checking GitHub…';
  var ctrl=('AbortController' in window)?new AbortController():null;
  var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):0;
  fetch('https://api.github.com/repos/mehebubhasanshimul/cth-kali-nonroot/releases/latest',ctrl?{signal:ctrl.signal}:{})
  .then(function(r){if(timer)clearTimeout(timer);
-   if(r.status===404){o.textContent=lang==='bn'?'ℹ️ এখনো কোনো রিলিজ প্রকাশ হয়নি (রিপো/রিলিজ তৈরি বাকি)। তোমার সংস্করণ v'+APP_VERSION+' — এটাই সর্বশেষ।':'ℹ️ No release published yet. Your version v'+APP_VERSION+' is the latest.';return null}
-   if(!r.ok)throw new Error(r.status);return r.json()})
+ if(r.status===404){o.textContent=lang==='bn'?'ℹ এখনো কোনো রিলিজ প্রকাশ হয়নি (রিপো/রিলিজ তৈরি বাকি)। তোমার সংস্করণ v'+APP_VERSION+' — এটাই সর্বশেষ।':'ℹ No release published yet. Your version v'+APP_VERSION+' is the latest.';return null}
+ if(!r.ok)throw new Error(r.status);return r.json()})
  .then(function(j){if(!j)return;var tag=(j.tag_name||'').replace(/^v/,'');
-   var asset=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name||'')})[0];
-   window._updateApkUrl=asset?asset.browser_download_url:'';
-   var db=document.getElementById('updDownloadBtn');
-   if(db)db.style.display=(tag&&cmpVer(tag,APP_VERSION)>0&&window._updateApkUrl)?'':'none';
-   o.textContent=(tag&&cmpVer(tag,APP_VERSION)>0)
-    ?((lang==='bn'?'🆕 নতুন সংস্করণ আছে: v':'🆕 New version: v')+tag+' (তোমার v'+APP_VERSION+')\n'+(window._updateApkUrl?'নিচের বাটনে অ্যাপের ভিতরেই ডাউনলোড ও ইনস্টল হবে।':(j.html_url||'')))
-    :((lang==='bn'?'✅ তুমি সর্বশেষ সংস্করণেই আছো: v':'✅ You are on the latest: v')+APP_VERSION);})
- .catch(function(){o.textContent=lang==='bn'?'⚠️ আপডেট চেক করা গেল না (ইন্টারনেট নেই বা GitHub পৌঁছানো যাচ্ছে না)। তোমার সংস্করণ v'+APP_VERSION:'⚠️ Could not check (offline or GitHub unreachable). Your version v'+APP_VERSION});}
+ var asset=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name||'')})[0];
+ window._updateApkUrl=asset?asset.browser_download_url:'';
+ var db=document.getElementById('updDownloadBtn');
+ if(db)db.style.display=(tag&&cmpVer(tag,APP_VERSION)>0&&window._updateApkUrl)?'':'none';
+ o.textContent=(tag&&cmpVer(tag,APP_VERSION)>0)
+ ?((lang==='bn'?' নতুন সংস্করণ আছে: v':' New version: v')+tag+' (তোমার v'+APP_VERSION+')\n'+(window._updateApkUrl?'নিচের বাটনে অ্যাপের ভিতরেই ডাউনলোড ও ইনস্টল হবে।':(j.html_url||'')))
+ :((lang==='bn'?' তুমি সর্বশেষ সংস্করণেই আছো: v':' You are on the latest: v')+APP_VERSION);})
+ .catch(function(){o.textContent=lang==='bn'?' আপডেট চেক করা গেল না (ইন্টারনেট নেই বা GitHub পৌঁছানো যাচ্ছে না)। তোমার সংস্করণ v'+APP_VERSION:' Could not check (offline or GitHub unreachable). Your version v'+APP_VERSION});}
 /* ===== Settings wiring ===== */
 (function(){var sw=document.getElementById('swatches');
  Object.keys(THEMES).forEach(function(name){var b=document.createElement('button');
-  b.className='sw';b.dataset.theme=name;b.title=name;b.style.background=THEMES[name][0];b.style.color=THEMES[name][0];
-  b.onclick=function(){settings.theme=name;saveSettings();applySettings()};sw.appendChild(b)});
+ b.className='sw';b.dataset.theme=name;b.title=name;b.style.background=THEMES[name][0];b.style.color=THEMES[name][0];
+ b.onclick=function(){settings.theme=name;saveSettings();applySettings()};sw.appendChild(b)});
  document.getElementById('setIntensity').oninput=function(e){settings.intensity=+e.target.value;saveSettings();bgStart()};
  var _sf=document.getElementById('setFont');if(_sf)_sf.onchange=function(){};
  document.getElementById('setSound').onchange=function(e){settings.sound=e.target.checked;saveSettings()};
@@ -920,31 +861,31 @@ function checkUpdate(){var o=document.getElementById('updOut');
 /* ===== v1.3.0 PRO features ===== */
 function runTermux(cmd){var o=document.getElementById('termuxOut');
  if(window.CTHNative&&CTHNative.runInTermux){try{o.textContent=CTHNative.runInTermux(cmd);return}catch(e){o.textContent='Error: '+e;return}}
- cpText(cmd);o.textContent='⚠️ ব্রাউজারে সরাসরি Termux-এ পাঠানো যায় না — কমান্ড কপি করেছি, Termux খুলে পেস্ট করো:\n'+cmd}
+ cpText(cmd);o.textContent=' ব্রাউজারে সরাসরি Termux-এ পাঠানো যায় না — কমান্ড কপি করেছি, Termux খুলে পেস্ট করো:\n'+cmd}
 function openKeX(){var o=document.getElementById('termuxOut');
  if(window.CTHNative&&CTHNative.openKeX){try{o.textContent=CTHNative.openKeX();return}catch(e){}}
- o.textContent='🖥️ NetHunter KeX অ্যাপ খোলো (F-Droid/Kali Store থেকে ইনস্টল)। আগে Termux-এ: nethunter kex & তারপর localhost:5901 + পাসওয়ার্ড।'}
+ o.textContent=' NetHunter KeX অ্যাপ খোলো (F-Droid/Kali Store থেকে ইনস্টল)। আগে Termux-এ: nethunter kex & তারপর localhost:5901 + পাসওয়ার্ড।'}
 window.onNetResult=function(t){document.getElementById('netOut').textContent=t};
 function netScan(){var o=document.getElementById('netOut');
- if(!document.getElementById('ownNet').checked){o.textContent='⚠️ আগে নিশ্চিত করো এটা তোমার নিজের WiFi — উপরের বাক্সে টিক দাও। অন্যের নেটওয়ার্ক স্ক্যান করা যাবে না।';return}
+ if(!document.getElementById('ownNet').checked){o.textContent=' আগে নিশ্চিত করো এটা তোমার নিজের WiFi — উপরের বাক্সে টিক দাও। অন্যের নেটওয়ার্ক স্ক্যান করা যাবে না।';return}
  if(window.CTHNative&&CTHNative.networkScan){o.textContent=CTHNative.networkScan();return}
- o.textContent='⚠️ নেটওয়ার্ক স্ক্যান Android অ্যাপে কাজ করবে। Kali-তে নিজের নেটওয়ার্কে: nmap -sn 192.168.1.0/24'}
+ o.textContent=' নেটওয়ার্ক স্ক্যান Android অ্যাপে কাজ করবে। Kali-তে নিজের নেটওয়ার্কে: nmap -sn 192.168.1.0/24'}
 function portCheck(){var o=document.getElementById('netOut'),h=document.getElementById('portHost').value.trim(),pl=document.getElementById('portList').value.trim();
- if(!h){o.textContent='✍️ নিজের ডিভাইস/সার্ভারের IP বা ডোমেইন দাও।';return}
+ if(!h){o.textContent=' নিজের ডিভাইস/সার্ভারের IP বা ডোমেইন দাও।';return}
  if(window.CTHNative&&CTHNative.portCheck){o.textContent=CTHNative.portCheck(h,pl);return}
- o.textContent='⚠️ পোর্ট চেক Android অ্যাপে কাজ করবে (ব্রাউজার socket খুলতে পারে না)। Kali-তে: nmap -p '+pl+' '+h}
+ o.textContent=' পোর্ট চেক Android অ্যাপে কাজ করবে (ব্রাউজার socket খুলতে পারে না)। Kali-তে: nmap -p '+pl+' '+h}
 function dnsLookup(){var o=document.getElementById('netOut'),h=document.getElementById('dnsHost').value.trim().replace(/^https?:\/\//,'').split('/')[0];
- if(!h){o.textContent='✍️ ডোমেইন দাও।';return}
+ if(!h){o.textContent=' ডোমেইন দাও।';return}
  if(window.CTHNative&&CTHNative.dnsLookup){o.textContent=CTHNative.dnsLookup(h);return}
- o.textContent='🌐 DNS দেখছি (DoH): '+h+' …';
+ o.textContent=' DNS দেখছি (DoH): '+h+' …';
  fetch('https://dns.google/resolve?name='+encodeURIComponent(h)+'&type=A').then(r=>r.json()).then(j=>{
-  var a=(j.Answer||[]).map(x=>'• '+x.data+'  (TTL '+x.TTL+')').join('\n');
-  o.textContent='🌐 DNS A: '+h+'\n'+(a||'কোনো A রেকর্ড নেই')+'\nMX/TXT-এর জন্য Kali-তে: dig '+h+' MX';
- }).catch(()=>{o.textContent='❌ DNS ব্যর্থ (ইন্টারনেট?)। Kali-তে: dig '+h})}
+ var a=(j.Answer||[]).map(x=>'• '+x.data+' (TTL '+x.TTL+')').join('\n');
+ o.textContent=' DNS A: '+h+'\n'+(a||'কোনো A রেকর্ড নেই')+'\nMX/TXT-এর জন্য Kali-তে: dig '+h+' MX';
+ }).catch(()=>{o.textContent=' DNS ব্যর্থ (ইন্টারনেট?)। Kali-তে: dig '+h})}
 function whoisLookup(){var o=document.getElementById('netOut'),h=document.getElementById('dnsHost').value.trim();
- if(!h){o.textContent='✍️ ডোমেইন দাও।';return}
+ if(!h){o.textContent=' ডোমেইন দাও।';return}
  if(window.CTHNative&&CTHNative.whoisLookup){o.textContent=CTHNative.whoisLookup(h);return}
- o.textContent='⚠️ WHOIS socket ব্রাউজারে হয় না। Kali-তে: whois '+h+'\nঅথবা ওয়েব: https://lookup.icann.org/rdap/domain/'+h}
+ o.textContent=' WHOIS socket ব্রাউজারে হয় না। Kali-তে: whois '+h+'\nঅথবা ওয়েব: https://lookup.icann.org/rdap/domain/'+h}
 /* installer */
 const INSTALLERS=[
 ['nmap','নিজের নেটওয়ার্ক স্ক্যান','sudo apt install -y nmap'],
@@ -963,8 +904,8 @@ const INSTALLERS=[
 function renderInst(){var q=(document.getElementById('instSearch').value||'').toLowerCase();
  document.getElementById('instList').innerHTML=INSTALLERS.filter(t=>(t[0]+t[1]).toLowerCase().includes(q)).map(t=>
  '<div class="tool"><b>'+t[0]+'</b><p>'+t[1]+'</p><code class="cmd">'+t[2]+'</code>'+
- '<button onclick="cpText(this.previousElementSibling.textContent)">📋 কপি</button> '+
- '<button onclick="runTermux(this.parentElement.querySelector(\'code.cmd\').textContent)">▶️ Termux-এ চালাও</button></div>').join('')||'<p>—</p>'}
+ '<button onclick="cpText(this.previousElementSibling.textContent)"> কপি</button> '+
+ '<button onclick="runTermux(this.parentElement.querySelector(\'code.cmd\').textContent)">▶ Termux-এ চালাও</button></div>').join('')||'<p>—</p>'}
 document.getElementById('instSearch').oninput=renderInst;renderInst();
 /* Bangla voice guide */
 const VOICE_STEPS=[
@@ -976,7 +917,7 @@ const VOICE_STEPS=[
 'মনে রাখো। রুট আর বিশেষ কার্নেল ছাড়া ওয়াইফাই মনিটর মোড চলবে না। শুধু নিজের ডিভাইস আর নিজের নেটওয়ার্কে শেখো।'];
 (function(){var sel=document.getElementById('voiceStep');
  VOICE_STEPS.forEach(function(t,i){var op=document.createElement('option');op.value=i;op.textContent='ধাপ '+(i+1)+': '+t.slice(0,42)+'…';sel.appendChild(op)})})();
-function speakText(t){if(!('speechSynthesis' in window)){toast('⚠️ এই ফোনে ভয়েস নেই');return}
+function speakText(t){if(!('speechSynthesis' in window)){toast(' এই ফোনে ভয়েস নেই');return}
  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.92;
  var v=speechSynthesis.getVoices().find(x=>/^bn/i.test(x.lang));if(v)u.voice=v;
  speechSynthesis.speak(u)}
@@ -987,80 +928,39 @@ function speakAll(){speakText(VOICE_STEPS.join(' '))}
  if(Date.now()-last<86400000)return;localStorage.setItem('cthKaliUpdChk',Date.now());
  fetch('https://api.github.com/repos/mehebubhasanshimul/cth-kali-nonroot/releases/latest')
  .then(r=>r.ok?r.json():null).then(j=>{if(!j)return;var tag=(j.tag_name||'').replace(/^v/,'');
-  if(tag&&cmpVer(tag,APP_VERSION)>0){toast('🆕 নতুন সংস্করণ v'+tag+' আছে');
-   var o=document.getElementById('updOut');if(o)o.textContent='🆕 নতুন সংস্করণ v'+tag+'\n'+(j.html_url||'')}}).catch(()=>{})}catch(e){}})();
+ if(tag&&cmpVer(tag,APP_VERSION)>0){toast(' নতুন সংস্করণ v'+tag+' আছে');
+ var o=document.getElementById('updOut');if(o)o.textContent=' নতুন সংস্করণ v'+tag+'\n'+(j.html_url||'')}}).catch(()=>{})}catch(e){}})();
 </script>
 
 <script>
 /* ===== v1.4.0 premium ===== */
-function secScoreCalc(){var sec=['sec1','sec2','sec3','sec4','sec5','sec6'];
- var done=sec.filter(k=>saved[k]).length;
- var course=['course1','course2','course3','course4'].filter(k=>saved[k]).length;
- var score=Math.round(done/sec.length*80+course/4*20);
- document.getElementById('secScore').textContent=score+'/100';
- var bar=document.getElementById('secBar');bar.style.width=score+'%';
- bar.style.background=score>=80?'#22c55e':score>=50?'#eab308':'#ef4444';
- var tips=[];if(!saved.sec1)tips.push('স্ক্রিন লক চালু করো');if(!saved.sec2)tips.push('2FA চালু করো');
- if(!saved.sec3)tips.push('আলাদা পাসওয়ার্ড ব্যবহার করো');if(!saved.sec6)tips.push('ব্যাকআপ রাখো');
- document.getElementById('secTips').textContent=score>=80?'🎉 দারুণ! সুরক্ষা ভালো অবস্থায়।':
-  'উন্নতির জায়গা: '+(tips.join(', ')||'কোর্স মডিউল শেষ করো')+' (নিচের সাইবার সিকিউরিটি চেকলিস্টে টিক দিলে স্কোর বাড়বে)'}
-var wifiTimer=0,wifiData=[];
 function wifiMeterStart(){wifiMeterStop();
- if(!(window.CTHNative&&CTHNative.wifiSignal)){document.getElementById('wifiSigTxt').textContent='⚠️ লাইভ সিগন্যাল Android অ্যাপে পাওয়া যাবে (ব্রাউজারে WiFi dBm পড়া যায় না)।';return}
+ if(!(window.CTHNative&&CTHNative.wifiSignal)){document.getElementById('wifiSigTxt').textContent=' লাইভ সিগন্যাল Android অ্যাপে পাওয়া যাবে (ব্রাউজারে WiFi dBm পড়া যায় না)।';return}
  var tick=function(){if(document.hidden)return;try{var j=JSON.parse(CTHNative.wifiSignal());
-  wifiData.push(j.rssi);if(wifiData.length>40)wifiData.shift();
-  var c=document.getElementById('wifiGraph'),x=c.getContext('2d');
-  x.clearRect(0,0,c.width,c.height);x.strokeStyle='#00ff88';x.lineWidth=3;x.beginPath();
-  wifiData.forEach(function(v,i){var px=i/(39)*c.width,py=c.height-((v+100)/70)*c.height;
-   i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
-  var q=j.rssi>=-50?'চমৎকার':j.rssi>=-65?'ভালো':j.rssi>=-75?'মোটামুটি':'দুর্বল';
-  document.getElementById('wifiSigTxt').textContent='📶 '+(j.ssid||'WiFi')+' · '+j.rssi+' dBm ('+q+') · '+j.linkSpeed+' Mbps · '+j.frequency+' MHz';
+ wifiData.push(j.rssi);if(wifiData.length>40)wifiData.shift();
+ var c=document.getElementById('wifiGraph'),x=c.getContext('2d');
+ x.clearRect(0,0,c.width,c.height);x.strokeStyle='#00ff88';x.lineWidth=3;x.beginPath();
+ wifiData.forEach(function(v,i){var px=i/(39)*c.width,py=c.height-((v+100)/70)*c.height;
+ i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ var q=j.rssi>=-50?'চমৎকার':j.rssi>=-65?'ভালো':j.rssi>=-75?'মোটামুটি':'দুর্বল';
+ document.getElementById('wifiSigTxt').textContent=' '+(j.ssid||'WiFi')+' · '+j.rssi+' dBm ('+q+') · '+j.linkSpeed+' Mbps · '+j.frequency+' MHz';
  }catch(e){}};
  tick();wifiTimer=setInterval(tick,2000)}
 function wifiMeterStop(){if(wifiTimer)clearInterval(wifiTimer);wifiTimer=0}
 function qrGen(){var v=document.getElementById('qrIn').value.trim(),o=document.getElementById('qrOut');
- if(!v){o.textContent='✍️ লিংক/লেখা দাও।';return}
+ if(!v){o.textContent=' লিংক/লেখা দাও।';return}
  o.innerHTML='<img alt="QR" width="220" height="220" style="background:#fff;padding:8px;border-radius:12px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v)+'"><p class="small">ইন্টারনেট লাগবে QR বানাতে। গোপন তথ্য QR-এ দিও না।</p>'}
 function qrScan(){var o=document.getElementById('qrOut');
  if(window.CTHNative&&CTHNative.openCamera){o.textContent=CTHNative.openCamera();return}
- o.textContent='📷 ফোনের ক্যামেরা অ্যাপ খুলে QR-এর দিকে ধরো। লিংক খোলার আগে ঠিকানা যাচাই করো।'}
-const QUIZ=[
-['pwd কমান্ড কী করে?',['ফাইল মোছে','বর্তমান ফোল্ডার দেখায়','পাসওয়ার্ড বদলায়'],1],
-['ls -la মানে?',['লুকানোসহ সব ফাইল বিস্তারিত','শুধু ফোল্ডার','ফাইল কপি'],0],
-['DNS-এর কাজ?',['ডোমেইনকে IP-তে বদলানো','WiFi বাড়ানো','ভাইরাস মোছা'],0],
-['শক্তিশালী পাসওয়ার্ড কোনটা?',['12345678','জন্মতারিখ','লম্বা আলাদা পাসওয়ার্ড + 2FA'],2],
-['nmap দিয়ে নিজের নেটওয়ার্কে কী দেখা যায়?',['অন্যের পাসওয়ার্ড','কোন ডিভাইস/পোর্ট খোলা','ইন্টারনেট ফ্রি'],1],
-['HTTPS-এর S মানে?',['Speed','Secure (এনক্রিপ্টেড)','Server'],1],
-['chmod দিয়ে কী হয়?',['ফাইল পারমিশন বদল','ডাউনলোড','স্ক্রিনশট'],0],
-['ফিশিং চেনার উপায়?',['তাড়াহুড়া + অদ্ভুত লিংক যাচাই','সব লিংকে ক্লিক','OTP দেওয়া'],0],
-['KeX কোন পোর্টে চলে (সাধারণত)?',['5901','80','22'],0],
-['Rootless NetHunter কীভাবে চলে?',['আসল VM','proot container (Termux-এ)','কার্নেল বদলে'],1],
-['SHA-256 হ্যাশের কাজ?',['ফাইল যাচাই (fingerprint)','পাসওয়ার্ড ফেরত','ফাইল ছোট করা'],0],
-['WPS কেন বন্ধ রাখবে?',['ধীর করে','নিরাপত্তা দুর্বলতা','ব্যাটারি খায়'],1]];
-var quizIdx=0,quizPts=+(localStorage.getItem('cthKaliQuizPts')||0);
-function quizMeta(){var lvl=quizPts>=100?'🏆 লেভেল ৩ (Pro)':quizPts>=50?'⭐ লেভেল ২':'🌱 লেভেল ১';
- document.getElementById('quizMeta').textContent=lvl+' · পয়েন্ট: '+quizPts}
-function quizStart(){quizIdx=0;quizShow()}
-function quizShow(){var box=document.getElementById('quizBox');quizMeta();
- if(quizIdx>=QUIZ.length){box.innerHTML='<p>🎉 কুইজ শেষ! মোট পয়েন্ট: <b>'+quizPts+'</b></p>';return}
- var q=QUIZ[quizIdx];
- box.innerHTML='<p><b>প্রশ্ন '+(quizIdx+1)+'/'+QUIZ.length+':</b> '+q[0]+'</p>'+
-  q[1].map(function(op,i){return '<button class="quizOpt" onclick="quizAns('+i+')">'+op+'</button>'}).join('')}
-function quizAns(i){var q=QUIZ[quizIdx],box=document.getElementById('quizBox');
- if(i===q[2]){quizPts+=10;localStorage.setItem('cthKaliQuizPts',quizPts);
-  box.innerHTML='<p>✅ ঠিক! +১০ পয়েন্ট</p>'}
- else box.innerHTML='<p>❌ ভুল। ঠিক উত্তর: <b>'+q[1][q[2]]+'</b></p>';
- quizMeta();quizIdx++;setTimeout(quizShow,1400)}
-quizMeta();secScoreCalc();
-document.querySelectorAll('input[type=checkbox][data-k]').forEach(function(b){
- b.addEventListener('change',function(){setTimeout(secScoreCalc,50)})});
+ o.textContent=' ফোনের ক্যামেরা অ্যাপ খুলে QR-এর দিকে ধরো। লিংক খোলার আগে ঠিকানা যাচাই করো।'}
+
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
  navigator.serviceWorker.register('sw.js').then(function(){
-  var o=document.getElementById('offlineTxt');if(o)o.textContent+=' ✅ অফলাইন ক্যাশ চালু হয়েছে।'}).catch(function(){})}
+ var o=document.getElementById('offlineTxt');if(o)o.textContent+=' অফলাইন ক্যাশ চালু হয়েছে।'}).catch(function(){})}
 </script>
 <script>
-/* ===== v1.7.0 page router ===== */
-var PAGE_NAMES={home:'🏠 হোম',tools:'🛠️ টুলস',terminal:'⌨️ টার্মিনাল',control:'📱 ফোন কন্ট্রোল',network:'📡 নেটওয়ার্ক',learn:'🎓 শেখা',settings:'⚙️ সেটিংস'};
+/* ===== v1.8.0 page router ===== */
+var PAGE_NAMES={home:' হোম',tools:' টুলস',terminal:' টার্মিনাল',control:' ফোন কন্ট্রোল',network:' নেটওয়ার্ক',learn:'AI সহকারী',settings:' সেটিংস'};
 function showPage(name){
  if(!PAGE_NAMES[name])name='home';
  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='page-'+name)});
@@ -1078,20 +978,20 @@ document.querySelectorAll('[data-page]').forEach(function(b){b.addEventListener(
 function setStatus(id,text){var e=document.getElementById(id);if(e)e.textContent=text}
 function refreshNetworkStatus(){
  if(window.CTHNative&&CTHNative.networkStatus){
-  try{var j=JSON.parse(CTHNative.networkStatus());
-   var wifi=j.wifiEnabled?((j.ssid||'WiFi যুক্ত')+'\n'+j.rssi+' dBm · '+j.ip):'WiFi বন্ধ';
-   var bt=j.bluetoothAvailable?(j.bluetoothEnabled?('চালু · Paired '+j.pairedCount):'Bluetooth বন্ধ'):'Bluetooth নেই';
-   setStatus('homeWifiStatus',wifi);setStatus('netWifiStatus',wifi);
-   setStatus('homeBtStatus',bt);setStatus('netBtStatus',bt);
-   setStatus('homeRootStatus',j.rootLikely?'Root সম্ভাবনা আছে':'Non-Root মোড');
-   setStatus('homeBattStatus',j.batteryPercent>=0?(j.batteryPercent+'%'+(j.charging?' ⚡ চার্জ হচ্ছে':'')):'—');
-   return}catch(e){}
+ try{var j=JSON.parse(CTHNative.networkStatus());
+ var wifi=j.wifiEnabled?((j.ssid||'WiFi যুক্ত')+'\n'+j.rssi+' dBm · '+j.ip):'WiFi বন্ধ';
+ var bt=j.bluetoothAvailable?(j.bluetoothEnabled?('চালু · Paired '+j.pairedCount):'Bluetooth বন্ধ'):'Bluetooth নেই';
+ setStatus('homeWifiStatus',wifi);setStatus('netWifiStatus',wifi);
+ setStatus('homeBtStatus',bt);setStatus('netBtStatus',bt);
+ setStatus('homeRootStatus',j.rootLikely?'Root সম্ভাবনা আছে':'Non-Root মোড');
+ setStatus('homeBattStatus',j.batteryPercent>=0?(j.batteryPercent+'%'+(j.charging?' চার্জ হচ্ছে':'')):'—');
+ return}catch(e){}
  }
  var msg='Android অ্যাপে আসল স্ট্যাটাস দেখাবে';
  setStatus('homeWifiStatus',msg);setStatus('netWifiStatus',msg);
  setStatus('homeBtStatus',msg);setStatus('netBtStatus',msg);
  setStatus('homeRootStatus','Android অ্যাপে চেক হবে');
- if(navigator.getBattery)navigator.getBattery().then(function(b){setStatus('homeBattStatus',Math.round(b.level*100)+'%'+(b.charging?' ⚡':''))}).catch(function(){});
+ if(navigator.getBattery)navigator.getBattery().then(function(b){setStatus('homeBattStatus',Math.round(b.level*100)+'%'+(b.charging?' ':''))}).catch(function(){});
 }
 
 /* ===== Real in-app terminal (native sh/su) ===== */
@@ -1103,18 +1003,18 @@ function termSetState(t){var e=document.getElementById('termState');if(e)e.textC
 window.onTerminalData=function(t){
  termBuffer+=t;var lines=termBuffer.split('\n');termBuffer=lines.pop();
  lines.forEach(function(line){
-  var m=line.match(/^__CTH_DONE__:(-?\d+):(.*)$/);
-  if(m){termRunning=false;termSetState('✅ তৈরি');
-   var ex=document.getElementById('termExit');if(ex)ex.textContent='exit: '+m[1];
-   var cw=document.getElementById('termCwd');if(cw)cw.textContent='📁 '+m[2];
-   termAppend('cth@kali:'+m[2]+'$ ');return}
-  termAppend(line+'\n');
+ var m=line.match(/^__CTH_DONE__:(-?\d+):(.*)$/);
+ if(m){termRunning=false;termSetState(' তৈরি');
+ var ex=document.getElementById('termExit');if(ex)ex.textContent='exit: '+m[1];
+ var cw=document.getElementById('termCwd');if(cw)cw.textContent=' '+m[2];
+ termAppend('cth@kali:'+m[2]+'$ ');return}
+ termAppend(line+'\n');
  });
 };
 window.onTerminalState=function(t){termSetState(t);if(/বন্ধ|থামানো|ব্যর্থ/.test(t))termRunning=false};
 function termDanger(cmd){
  return /(^|[;&|]\s*)(rm|dd|mkfs(\.\w+)?|reboot|shutdown|poweroff|halt|killall|chmod\s+-R|chown\s+-R|setenforce\s+0)\b/.test(cmd)
-  ||/>\s*\/dev\/(sd|mmc|block)/.test(cmd)||/:\(\)\s*\{/.test(cmd);
+ ||/>\s*\/dev\/(sd|mmc|block)/.test(cmd)||/:\(\)\s*\{/.test(cmd);
 }
 function termBlocked(cmd){
  return /(accounts\.db|keystore|shared_prefs|cookies|login\s*data|\/data\/data\/[^ ]*(password|token|cookie)|cat\s+[^|;]*shadow)/i.test(cmd);
@@ -1123,42 +1023,42 @@ function termSend(cmd){
  cmd=(cmd||'').trim();if(!cmd)return;
  var input=document.getElementById('termIn');
  if(cmd==='clear'){document.getElementById('termOut').textContent='';if(input)input.value='';return}
- if(termBlocked(cmd)){termAppend('\n⛔ ব্লক: অন্যের পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়া যাবে না।\n');return}
+ if(termBlocked(cmd)){termAppend('\n ব্লক: অন্যের পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়া যাবে না।\n');return}
  var confirmed=false;
  if(termDanger(cmd)){
-  if(!confirm('⚠️ ধ্বংসাত্মক হতে পারে এমন কমান্ড:\n'+cmd+'\n\nনিজের ডিভাইসে সত্যিই চালাবে?')){termAppend('\nবাতিল: '+cmd+'\n');return}
-  confirmed=true;
+ if(!confirm(' ধ্বংসাত্মক হতে পারে এমন কমান্ড:\n'+cmd+'\n\nনিজের ডিভাইসে সত্যিই চালাবে?')){termAppend('\nবাতিল: '+cmd+'\n');return}
+ confirmed=true;
  }
  termHistory.push(cmd);if(termHistory.length>100)termHistory=termHistory.slice(-100);
  termHistIdx=termHistory.length;
  try{localStorage.setItem('cthTermHistory',JSON.stringify(termHistory))}catch(e){}
  termAppend('\n$ '+cmd+'\n');if(input)input.value='';
  if(!(window.CTHNative&&CTHNative.terminalSend)){
-  termAppend('⚠️ ব্রাউজারে আসল Android shell চলে না। APK ইনস্টল করো, অথবা Termux-এ কমান্ডটি চালাও।\n');
-  if(cmd==='nethunter')termAppend('Termux খুলে লিখো: nethunter\n');
-  return;
+ termAppend(' ব্রাউজারে আসল Android shell চলে না। APK ইনস্টল করো, অথবা Termux-এ কমান্ডটি চালাও।\n');
+ if(cmd==='nethunter')termAppend('Termux খুলে লিখো: nethunter\n');
+ return;
  }
- termRunning=true;termSetState('⏳ চলছে…');
+ termRunning=true;termSetState(' চলছে…');
  try{var r=CTHNative.terminalSend(cmd,!!document.getElementById('termRoot').checked,confirmed);
-  if(r&&r.indexOf('NEED_CONFIRM')===0){termRunning=false;termSetState('⚠️ নিশ্চিতকরণ লাগবে')}
-  else if(r)termAppend(r+'\n');
+ if(r&&r.indexOf('NEED_CONFIRM')===0){termRunning=false;termSetState(' নিশ্চিতকরণ লাগবে')}
+ else if(r)termAppend(r+'\n');
  }catch(e){termRunning=false;termAppend('Error: '+e+'\n')}
 }
 function termStart(){
- if(!(window.CTHNative&&CTHNative.terminalStart)){termAppend('\n⚠️ আসল টার্মিনাল Android অ্যাপে চলবে। ব্রাউজারে shell নেই।\n');return}
- try{termAppend(CTHNative.terminalStart(!!document.getElementById('termRoot').checked)+'\n');termSetState('✅ তৈরি')}catch(e){termAppend('Error: '+e+'\n')}
+ if(!(window.CTHNative&&CTHNative.terminalStart)){termAppend('\n আসল টার্মিনাল Android অ্যাপে চলবে। ব্রাউজারে shell নেই।\n');return}
+ try{termAppend(CTHNative.terminalStart(!!document.getElementById('termRoot').checked)+'\n');termSetState(' তৈরি')}catch(e){termAppend('Error: '+e+'\n')}
 }
 function termStop(){
  if(window.CTHNative&&CTHNative.terminalStop){try{termAppend(CTHNative.terminalStop()+'\n')}catch(e){}}
- termRunning=false;termSetState('⏹️ থামানো');
+ termRunning=false;termSetState(' থামানো');
 }
 (function(){
  var run=document.getElementById('termRunBtn'),input=document.getElementById('termIn');
  if(run)run.onclick=function(){termSend(input.value)};
  if(input)input.addEventListener('keydown',function(e){
-  if(e.key==='Enter')termSend(input.value);
-  else if(e.key==='ArrowUp'){e.preventDefault();if(termHistIdx>0){termHistIdx--;input.value=termHistory[termHistIdx]||''}}
-  else if(e.key==='ArrowDown'){e.preventDefault();if(termHistIdx<termHistory.length){termHistIdx++;input.value=termHistory[termHistIdx]||''}}
+ if(e.key==='Enter')termSend(input.value);
+ else if(e.key==='ArrowUp'){e.preventDefault();if(termHistIdx>0){termHistIdx--;input.value=termHistory[termHistIdx]||''}}
+ else if(e.key==='ArrowDown'){e.preventDefault();if(termHistIdx<termHistory.length){termHistIdx++;input.value=termHistory[termHistIdx]||''}}
  });
  var s=document.getElementById('termStartBtn');if(s)s.onclick=termStart;
  var st=document.getElementById('termStopBtn');if(st)st.onclick=termStop;
@@ -1168,7 +1068,7 @@ function termStop(){
  var up=document.getElementById('termHistUp');if(up)up.onclick=function(){if(termHistIdx>0){termHistIdx--;input.value=termHistory[termHistIdx]||''}input.focus()};
  var dn=document.getElementById('termHistDown');if(dn)dn.onclick=function(){if(termHistIdx<termHistory.length){termHistIdx++;input.value=termHistory[termHistIdx]||''}input.focus()};
  var rootToggle=document.getElementById('termRoot');
- if(rootToggle)rootToggle.onchange=function(){termAppend('\n🔐 Shell মোড: '+(rootToggle.checked?'Root (su)':'Non-Root (sh)')+' — পরের কমান্ড/চালুতে প্রয়োগ হবে।\n')};
+ if(rootToggle)rootToggle.onchange=function(){termAppend('\n Shell মোড: '+(rootToggle.checked?'Root (su)':'Non-Root (sh)')+' — পরের কমান্ড/চালুতে প্রয়োগ হবে।\n')};
 })();
 
 /* ===== App lock: PIN hash + biometric + auto-lock ===== */
@@ -1176,7 +1076,7 @@ var lockUnlocked=true,lastActivity=Date.now(),hiddenAt=0;
 function nativePin(){return !!(window.CTHNative&&CTHNative.hasPin)}
 async function sha256Hex(text){
  if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
  var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<text.length;i++){h1^=text.charCodeAt(i);h1=Math.imul(h1,16777619);h2=Math.imul(h2^text.charCodeAt(i),31)}
  return 'fallback-'+(h1>>>0).toString(16)+'-'+(h2>>>0).toString(16);
 }
@@ -1189,7 +1089,7 @@ async function lockSetPin(pin){
  var salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
  localStorage.setItem('cthKaliPinSalt',salt);
  localStorage.setItem('cthKaliPinHash',await sha256Hex(salt+':'+pin));
- return '✅ PIN সেট হয়েছে (salt-সহ হ্যাশ সেভ)';
+ return ' PIN সেট হয়েছে (salt-সহ হ্যাশ সেভ)';
 }
 async function lockVerifyPin(pin){
  if(nativePin()){try{return !!CTHNative.verifyPin(pin)}catch(e){return false}}
@@ -1198,26 +1098,26 @@ async function lockVerifyPin(pin){
 }
 async function lockRemovePin(pin){
  if(nativePin())return CTHNative.removePin(pin);
- if(!(await lockVerifyPin(pin)))return '❌ বর্তমান PIN মিলেনি';
+ if(!(await lockVerifyPin(pin)))return ' বর্তমান PIN মিলেনি';
  localStorage.removeItem('cthKaliPinHash');localStorage.removeItem('cthKaliPinSalt');
- return '✅ PIN মুছে ফেলা হয়েছে';
+ return ' PIN মুছে ফেলা হয়েছে';
 }
 async function refreshLockStatus(){
  var e=document.getElementById('lockStatus');if(!e)return;
  var has=await lockHasPin();
  var bio='বায়োমেট্রিক: Android অ্যাপে যাচাই হবে';
  if(window.CTHNative&&CTHNative.biometricStatus){try{bio='বায়োমেট্রিক: '+CTHNative.biometricStatus()}catch(err){}}
- e.textContent=(has?'🔒 PIN লক চালু আছে।':'🔓 PIN লক বন্ধ আছে।')+' '+bio;
+ e.textContent=(has?' PIN লক চালু আছে।':' PIN লক বন্ধ আছে।')+' '+bio;
 }
 window.refreshLockStatus=refreshLockStatus;
 function lockApp(){
  lockHasPin().then(function(has){
-  if(!has){toast('আগে Settings-এ PIN সেট করো');showPage('settings');return}
-  lockUnlocked=false;
-  document.getElementById('lockOverlay').classList.add('on');
-  document.getElementById('lockPin').value='';
-  document.getElementById('lockMsg').textContent='';
-  setTimeout(function(){document.getElementById('lockPin').focus()},80);
+ if(!has){toast('আগে Settings-এ PIN সেট করো');showPage('settings');return}
+ lockUnlocked=false;
+ document.getElementById('lockOverlay').classList.add('on');
+ document.getElementById('lockPin').value='';
+ document.getElementById('lockMsg').textContent='';
+ setTimeout(function(){document.getElementById('lockPin').focus()},80);
  });
 }
 function unlockApp(){
@@ -1230,16 +1130,16 @@ window.onBiometricResult=function(ok,msg){
 };
 function biometricUnlock(){
  if(!(window.CTHNative&&CTHNative.biometricUnlock)){
-  document.getElementById('lockMsg').textContent='⚠️ বায়োমেট্রিক Android অ্যাপে কাজ করবে। PIN দাও।';return}
+ document.getElementById('lockMsg').textContent=' বায়োমেট্রিক Android অ্যাপে কাজ করবে। PIN দাও।';return}
  try{document.getElementById('lockMsg').textContent=CTHNative.biometricUnlock()}catch(e){document.getElementById('lockMsg').textContent='Error: '+e}
 }
 (function(){
  var lockBtn=document.getElementById('lockNowBtn');if(lockBtn)lockBtn.onclick=lockApp;
  var unlockBtn=document.getElementById('unlockBtn');
  async function tryUnlock(){
-  var pin=document.getElementById('lockPin').value.trim();
-  if(await lockVerifyPin(pin))unlockApp();
-  else document.getElementById('lockMsg').textContent='❌ PIN মিলেনি। আবার চেষ্টা করো।';
+ var pin=document.getElementById('lockPin').value.trim();
+ if(await lockVerifyPin(pin))unlockApp();
+ else document.getElementById('lockMsg').textContent=' PIN মিলেনি। আবার চেষ্টা করো।';
  }
  if(unlockBtn)unlockBtn.onclick=tryUnlock;
  var lp=document.getElementById('lockPin');
@@ -1247,23 +1147,23 @@ function biometricUnlock(){
  var bioBtn=document.getElementById('bioUnlockBtn');if(bioBtn)bioBtn.onclick=biometricUnlock;
  var setBtn=document.getElementById('setPinBtn');
  if(setBtn)setBtn.onclick=async function(){
-  var pin=document.getElementById('newPin').value.trim(),conf=document.getElementById('confirmPin').value.trim(),cur=document.getElementById('currentPin').value.trim();
-  if(!/^\d{4,8}$/.test(pin)){toast('PIN ৪–৮ সংখ্যা দাও');return}
-  if(pin!==conf){toast('দুই PIN মিলেনি');return}
-  if(await lockHasPin()&&!(await lockVerifyPin(cur))){toast('বর্তমান PIN মিলেনি');return}
-  toast(await lockSetPin(pin));
-  document.getElementById('newPin').value='';document.getElementById('confirmPin').value='';document.getElementById('currentPin').value='';
-  refreshLockStatus();
+ var pin=document.getElementById('newPin').value.trim(),conf=document.getElementById('confirmPin').value.trim(),cur=document.getElementById('currentPin').value.trim();
+ if(!/^\d{4,8}$/.test(pin)){toast('PIN ৪–৮ সংখ্যা দাও');return}
+ if(pin!==conf){toast('দুই PIN মিলেনি');return}
+ if(await lockHasPin()&&!(await lockVerifyPin(cur))){toast('বর্তমান PIN মিলেনি');return}
+ toast(await lockSetPin(pin));
+ document.getElementById('newPin').value='';document.getElementById('confirmPin').value='';document.getElementById('currentPin').value='';
+ refreshLockStatus();
  };
  var remBtn=document.getElementById('removePinBtn');
  if(remBtn)remBtn.onclick=async function(){
-  var cur=document.getElementById('currentPin').value.trim();
-  toast(await lockRemovePin(cur));refreshLockStatus();
+ var cur=document.getElementById('currentPin').value.trim();
+ toast(await lockRemovePin(cur));refreshLockStatus();
  };
  var testBio=document.getElementById('testBioBtn');
  if(testBio)testBio.onclick=function(){
-  if(window.CTHNative&&CTHNative.biometricStatus)toast(CTHNative.biometricStatus());
-  else toast('বায়োমেট্রিক Android অ্যাপে যাচাই হবে');
+ if(window.CTHNative&&CTHNative.biometricStatus)toast(CTHNative.biometricStatus());
+ else toast('বায়োমেট্রিক Android অ্যাপে যাচাই হবে');
  };
  var den=document.getElementById('setDensity');
  if(den)den.onchange=function(e){settings.density=e.target.value;saveSettings();applySettings()};
@@ -1276,17 +1176,17 @@ function biometricUnlock(){
  var autoSet=document.getElementById('setAutoLock');
  if(autoSet)autoSet.onchange=function(e){settings.autoLock=+e.target.value;saveSettings();applySettings()};
  ['click','keydown','touchstart'].forEach(function(ev){
-  document.addEventListener(ev,function(){lastActivity=Date.now()},{passive:true});
+ document.addEventListener(ev,function(){lastActivity=Date.now()},{passive:true});
  });
  document.addEventListener('visibilitychange',async function(){
-  if(document.hidden){hiddenAt=Date.now();return}
-  var mins=+settings.autoLock||0;
-  if(mins>0&&hiddenAt&&Date.now()-hiddenAt>=mins*60000&&await lockHasPin())lockApp();
-  lastActivity=Date.now();
+ if(document.hidden){hiddenAt=Date.now();return}
+ var mins=+settings.autoLock||0;
+ if(mins>0&&hiddenAt&&Date.now()-hiddenAt>=mins*60000&&await lockHasPin())lockApp();
+ lastActivity=Date.now();
  });
  setInterval(async function(){
-  var mins=+settings.autoLock||0;
-  if(lockUnlocked&&mins>0&&Date.now()-lastActivity>=mins*60000&&await lockHasPin())lockApp();
+ var mins=+settings.autoLock||0;
+ if(lockUnlocked&&mins>0&&Date.now()-lastActivity>=mins*60000&&await lockHasPin())lockApp();
  },15000);
  refreshLockStatus();
  lockHasPin().then(function(has){if(has)lockApp()});
@@ -1297,10 +1197,10 @@ function biometricUnlock(){
 var TERM_CMDS=['pwd','id','ls -la','cd ','cat ','echo ','env','export ','alias','unalias ','history','clear','whoami','uname -a','hostname','date','uptime','ps -A','kill ','df -h','free -m','ip addr','ip route','ping -c 4 8.8.8.8','netstat -tuln','ss -tuln','getprop ','setprop ','pm list packages','pm path ','dumpsys battery','dumpsys wifi','settings get global ','settings put global ','cmd wifi status','svc wifi enable','svc data enable','am start -a android.settings.SETTINGS','logcat -d | tail -50','top -n 1','ls /sdcard','ls /system/bin','which sh','bootkali','nethunter','su','exit','help','ll','cls','home','..','grep ','find /sdcard -maxdepth 2','chmod ','mkdir ','touch ','rm ','cp ','mv ','tar ','gzip ','md5sum ','sha256sum ','base64 ','curl -I https://example.com','wget ','ping ','traceroute ','nslookup '];
 var TERM_ALIAS={ll:'ls -la',cls:'clear',home:'cd ~','..':'cd ..',la:'ls -la',ports:'ss -tuln || netstat -tuln',myip:'ip addr | grep inet',batt:'dumpsys battery | head -20'};
 function termHint(line){
- if(/not found|No such file/i.test(line))return '💡 বাংলা হিন্ট: কমান্ড/ফাইল পাওয়া যায়নি। বানান দেখো; Kali টুল হলে Termux-এ nethunter-এর ভিতরে চালাও।';
- if(/Permission denied/i.test(line))return '💡 বাংলা হিন্ট: অনুমতি নেই। রুট থাকলে su টগল দাও, না হলে এই কাজ নন-রুটে হবে না।';
- if(/Operation not permitted/i.test(line))return '💡 বাংলা হিন্ট: Android এই কাজ আটকে দিয়েছে (SELinux/অনুমতি)।';
- if(/syntax error/i.test(line))return '💡 বাংলা হিন্ট: কমান্ডের গঠনে ভুল। কোটেশন/বন্ধনী মিলিয়ে দেখো।';
+ if(/not found|No such file/i.test(line))return ' বাংলা হিন্ট: কমান্ড/ফাইল পাওয়া যায়নি। বানান দেখো; Kali টুল হলে Termux-এ nethunter-এর ভিতরে চালাও।';
+ if(/Permission denied/i.test(line))return ' বাংলা হিন্ট: অনুমতি নেই। রুট থাকলে su টগল দাও, না হলে এই কাজ নন-রুটে হবে না।';
+ if(/Operation not permitted/i.test(line))return ' বাংলা হিন্ট: Android এই কাজ আটকে দিয়েছে (SELinux/অনুমতি)।';
+ if(/syntax error/i.test(line))return ' বাংলা হিন্ট: কমান্ডের গঠনে ভুল। কোটেশন/বন্ধনী মিলিয়ে দেখো।';
  return '';
 }
 var _origTermData=window.onTerminalData;
@@ -1308,7 +1208,7 @@ window.onTerminalData=function(t){_origTermData(t);String(t).split('\n').forEach
 var _origTermSend=termSend;
 termSend=function(cmd){
  cmd=(cmd||'').trim();
- if(cmd==='help'){termAppend('\n📖 সাহায্য: '+TERM_CMDS.slice(0,28).join(' · ')+'\nAlias: ll, cls, home, .., ports, myip, batt\nKali: Termux-এ nethunter · Full: bootkali\n');var i=document.getElementById('termIn');if(i)i.value='';return}
+ if(cmd==='help'){termAppend('\n সাহায্য: '+TERM_CMDS.slice(0,28).join(' · ')+'\nAlias: ll, cls, home, .., ports, myip, batt\nKali: Termux-এ nethunter · Full: bootkali\n');var i=document.getElementById('termIn');if(i)i.value='';return}
  if(TERM_ALIAS[cmd])cmd=TERM_ALIAS[cmd];
  _origTermSend(cmd);
 };
@@ -1316,20 +1216,20 @@ termSend=function(cmd){
  var input=document.getElementById('termIn'),box=document.getElementById('termSuggest');
  if(!input||!box)return;
  input.addEventListener('input',function(){
-  var v=input.value.trim().toLowerCase();
-  if(v.length<1){box.style.display='none';box.innerHTML='';return}
-  var hits=TERM_CMDS.filter(function(c){return c.toLowerCase().indexOf(v)===0}).slice(0,8);
-  if(!hits.length){box.style.display='none';return}
-  box.innerHTML='';box.style.display='flex';
-  hits.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
-   b.onclick=function(){input.value=c;box.style.display='none';input.focus()};box.appendChild(b)});
+ var v=input.value.trim().toLowerCase();
+ if(v.length<1){box.style.display='none';box.innerHTML='';return}
+ var hits=TERM_CMDS.filter(function(c){return c.toLowerCase().indexOf(v)===0}).slice(0,8);
+ if(!hits.length){box.style.display='none';return}
+ box.innerHTML='';box.style.display='flex';
+ hits.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
+ b.onclick=function(){input.value=c;box.style.display='none';input.focus()};box.appendChild(b)});
  });
  input.addEventListener('keydown',function(e){
-  if(e.key==='Tab'){e.preventDefault();
-   var v=input.value.trim().toLowerCase();
-   var hit=TERM_CMDS.filter(function(c){return c.toLowerCase().indexOf(v)===0})[0];
-   if(hit)input.value=hit;
-  }
+ if(e.key==='Tab'){e.preventDefault();
+ var v=input.value.trim().toLowerCase();
+ var hit=TERM_CMDS.filter(function(c){return c.toLowerCase().indexOf(v)===0})[0];
+ if(hit)input.value=hit;
+ }
  });
 })();
 /* ===== v1.6 native tools ===== */
@@ -1337,8 +1237,8 @@ window.onToolsResult=function(t){['toolsOut','fastOut','secretOut'].forEach(func
 function nat2(key){
  var outId={deviceFull:'toolsOut',netDetails:'toolsOut',publicIp:'toolsOut',speedTest:'toolsOut',clearCache:'fastOut',storageScan:'fastOut',ramClean:'fastOut',appScan:'fastOut'}[key]||'secretOut';
  var e=document.getElementById(outId);
- if(!(window.CTHNative&&CTHNative[key])){if(e)e.textContent='⚠️ এই ফিচার Android অ্যাপে কাজ করবে।';return}
- if(e){e.dataset.waiting='1';e.textContent='⏳ চলছে…'}
+ if(!(window.CTHNative&&CTHNative[key])){if(e)e.textContent=' এই ফিচার Android অ্যাপে কাজ করবে।';return}
+ if(e){e.dataset.waiting='1';e.textContent=' চলছে…'}
  try{var r=CTHNative[key]();if(r&&e)e.textContent=r}catch(err){if(e)e.textContent='Error: '+err}
 }
 function secretCode(btn){
@@ -1356,7 +1256,7 @@ window.onUpdateProgress=function(t){
 function downloadUpdateApk(){
  var url=window._updateApkUrl||'https://github.com/mehebubhasanshimul/cth-kali-nonroot/releases/latest/download/app-debug.apk';
  if(window.CTHNative&&CTHNative.downloadUpdate){
-  try{var o=document.getElementById('updOut');if(o)o.textContent=CTHNative.downloadUpdate(url)}catch(e){toast('Error: '+e)}
+ try{var o=document.getElementById('updOut');if(o)o.textContent=CTHNative.downloadUpdate(url)}catch(e){toast('Error: '+e)}
  }else{openLink(url)}
 }
 
@@ -1367,44 +1267,123 @@ document.addEventListener('dblclick',function(e){e.preventDefault()});
 document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
 function runCmdEl(btn){var box=btn.parentElement;var code=box.querySelector('code.cmd');
  if(!code&&box.parentElement)code=box.parentElement.querySelector('code.cmd');
- if(!code)return toast('✍️');
+ if(!code)return toast('');
  var cmd=code.textContent.trim().split('\n').map(function(x){return x.trim()}).filter(Boolean).join('; ');
  runTermux(cmd);showPage('tools');}
 function ctrlOut(t){var o=document.getElementById('controlOut');if(o)o.textContent=t}
-function needNative(){if(window.CTHNative)return true;ctrlOut('⚠️ ফোন কন্ট্রোল Android অ্যাপে কাজ করবে। APK ইনস্টল করো।');return false}
+function needNative(){if(window.CTHNative)return true;ctrlOut(' ফোন কন্ট্রোল Android অ্যাপে কাজ করবে। APK ইনস্টল করো।');return false}
 var _apps=[];
 function loadApps(){if(!needNative())return;
  try{_apps=JSON.parse(CTHNative.listApps(document.getElementById('appSearch').value.trim()));renderApps();
-  ctrlOut('📱 '+_apps.length+'টি অ্যাপ পাওয়া গেছে। নামে ট্যাপ করলেই খুলবে।');}
- catch(e){ctrlOut('❌ অ্যাপের তালিকা আনা যায়নি: '+e)}}
+ ctrlOut(' '+_apps.length+'টি অ্যাপ পাওয়া গেছে। নামে ট্যাপ করলেই খুলবে।');}
+ catch(e){ctrlOut(' অ্যাপের তালিকা আনা যায়নি: '+e)}}
 function renderApps(){var box=document.getElementById('appList');if(!box)return;
  box.innerHTML=_apps.length?_apps.map(function(a,i){
-  return '<button class="appItem" onclick="launchAppIdx('+i+')"><span class="ai">📱</span><span><b>'+a.label.replace(/</g,'&lt;')+'</b><small>'+a.pkg+'</small></span></button>'}).join('')
-  :'<p class="small">কোনো অ্যাপ মিললো না।</p>'}
+ return '<button class="appItem" onclick="launchAppIdx('+i+')"><span class="ai"></span><span><b>'+a.label.replace(/</g,'&lt;')+'</b><small>'+a.pkg+'</small></span></button>'}).join('')
+ :'<p class="small">কোনো অ্যাপ মিললো না।</p>'}
 function launchAppIdx(i){if(!needNative()||!_apps[i])return;
- try{ctrlOut(CTHNative.launchApp(_apps[i].pkg))}catch(e){ctrlOut('❌ '+e)}}
+ try{ctrlOut(CTHNative.launchApp(_apps[i].pkg))}catch(e){ctrlOut(' '+e)}}
 var _appSearch=document.getElementById('appSearch');
 if(_appSearch)_appSearch.addEventListener('input',function(){if(_apps.length)loadApps()});
-function phonePanel(k){if(!needNative())return;try{ctrlOut(CTHNative.openPanel(k))}catch(e){ctrlOut('❌ '+e)}}
-function phoneVolume(a){if(!needNative())return;try{ctrlOut(CTHNative.volumeControl(a))}catch(e){ctrlOut('❌ '+e)}}
-function phoneFlash(){if(!needNative())return;try{ctrlOut(CTHNative.flashlightToggle())}catch(e){ctrlOut('❌ '+e)}}
+function phonePanel(k){if(!needNative())return;try{ctrlOut(CTHNative.openPanel(k))}catch(e){ctrlOut(' '+e)}}
+function phoneVolume(a){if(!needNative())return;try{ctrlOut(CTHNative.volumeControl(a))}catch(e){ctrlOut(' '+e)}}
+function phoneFlash(){if(!needNative())return;try{ctrlOut(CTHNative.flashlightToggle())}catch(e){ctrlOut(' '+e)}}
 function phonePower(k){if(!needNative())return;
  if(!confirm(k==='reboot'?'ফোন Reboot হবে। নিশ্চিত?':'ফোন বন্ধ (Power Off) হবে। নিশ্চিত?'))return;
- try{ctrlOut(CTHNative.powerAction(k))}catch(e){ctrlOut('❌ '+e)}}
-function hubStatus(){if(!window.CTHNative){ctrlOut('⚠️ ইনস্টল অবস্থা Android অ্যাপে দেখা যাবে।');return}
+ try{ctrlOut(CTHNative.powerAction(k))}catch(e){ctrlOut(' '+e)}}
+function hubStatus(){if(!window.CTHNative){ctrlOut(' ইনস্টল অবস্থা Android অ্যাপে দেখা যাবে।');return}
  try{var j=JSON.parse(CTHNative.connectedStatus());
-  document.querySelectorAll('[data-hub]').forEach(function(el){
-   el.textContent=j[el.dataset.hub]?'✅ ইনস্টল আছে':'⬇️ ইনস্টল নেই — ডাউনলোড পেজ খুলবে';});
-  ctrlOut('🔗 কানেক্টেড অ্যাপসের অবস্থা আপডেট হয়েছে।');}catch(e){ctrlOut('❌ '+e)}}
+ document.querySelectorAll('[data-hub]').forEach(function(el){
+ el.textContent=j[el.dataset.hub]?' ইনস্টল আছে':' ইনস্টল নেই — ডাউনলোড পেজ খুলবে';});
+ ctrlOut(' কানেক্টেড অ্যাপসের অবস্থা আপডেট হয়েছে।');}catch(e){ctrlOut(' '+e)}}
 function openConnected(k){var links={termux:'https://f-droid.org/packages/com.termux/',
  kex:'https://store.nethunter.com/',nethunter:'https://store.nethunter.com/',
  magisk:'https://github.com/topjohnwu/Magisk/releases',shizuku:'https://shizuku.rikka.app/',
  bugjaeger:'https://play.google.com/store/apps/details?id=eu.sisik.hackendebug'};
  if(window.CTHNative&&CTHNative.openConnected){try{var r=CTHNative.openConnected(k);
-   if(r.indexOf('NOT_INSTALLED|')===0){ctrlOut('⬇️ ইনস্টল নেই — অফিসিয়াল ডাউনলোড পেজ খুলছি…');openLink(r.split('|')[1]||links[k]);}
-   else ctrlOut(r);hubStatus();return}catch(e){}}
+ if(r.indexOf('NOT_INSTALLED|')===0){ctrlOut(' ইনস্টল নেই — অফিসিয়াল ডাউনলোড পেজ খুলছি…');openLink(r.split('|')[1]||links[k]);}
+ else ctrlOut(r);hubStatus();return}catch(e){}}
  openLink(links[k]);}
 /* initial page from hash */
 showPage((location.hash||'#home').slice(1));
 refreshNetworkStatus();
+</script><style>
+:root{--accent:#00e676;--accent2:#38bdf8}
+body{background:radial-gradient(900px 520px at 85% -10%,rgba(0,230,118,.30),transparent),radial-gradient(700px 500px at -10% 30%,rgba(56,189,248,.16),transparent),#010a05!important}
+.card{background:linear-gradient(160deg,rgba(3,38,22,.95),rgba(2,16,24,.96))!important;border-color:rgba(0,230,118,.45)!important}
+button{background:linear-gradient(135deg,#00c853,#0091ea)!important;color:#eafff3!important}
+button.ghost{background:transparent!important;border:1px solid #00e676!important;color:#69f0ae!important}
+h2,h3,.brand span{color:#69f0ae!important}
+#topbar,#bottomNav,#tabbar{background:rgba(1,18,10,.96)!important;border-color:rgba(0,230,118,.4)!important}
+nav button.on,#tabbar button.on{color:#00e676!important;background:rgba(0,230,118,.15)!important}
+.ic svg,.bigIcon svg,.fi svg,.hi svg{width:24px;height:24px;stroke:#00e676;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bigIcon svg,.fi svg{width:34px;height:34px}
+.toolMark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;margin-right:9px;font-weight:800;font-size:14px;color:#03170d;background:linear-gradient(135deg,#00e676,#38bdf8);vertical-align:middle;box-shadow:0 0 14px rgba(0,230,118,.45)}
+#aiChat{display:flex;flex-direction:column;gap:9px;max-height:46vh;overflow:auto;padding:6px 2px}
+.aiMsg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.65;font-size:.94em;white-space:pre-wrap;word-break:break-word}
+.aiMsg.me{align-self:flex-end;background:linear-gradient(135deg,#00c853,#0091ea);color:#fff;border-bottom-right-radius:5px}
+.aiMsg.bot{align-self:flex-start;background:rgba(0,230,118,.10);border:1px solid rgba(0,230,118,.4);border-bottom-left-radius:5px}
+.aiMsg code{display:block;background:#010a05;border:1px solid rgba(0,230,118,.4);border-radius:9px;padding:8px;margin:7px 0;color:#69f0ae;font-size:.9em}
+.aiChips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.aiChips button{font-size:.82em;padding:7px 11px;border-radius:999px}
+.aiRow{display:flex;gap:8px}.aiRow input{flex:1;min-width:0}
+.heroScene{border-color:rgba(0,230,118,.5)!important}
+</style><script>
+/* ===== v1.8.0 SVG icons + Local AI ===== */
+var ICONS={
+home:'<path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
+tools:'<path d="M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5L7 19a2 2 0 0 1-3-3l9-9z"/>',
+terminal:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M12 15h5"/>',
+control:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+network:'<path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="18" r="1.4"/>',
+ai:'<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>',
+wifi:'<path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="18" r="1.4"/>',
+bt:'<path d="m7 8 10 8-5 4V4l5 4L7 16"/>',
+root:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>',
+batt:'<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2M9.5 11v2"/>',
+shield:'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+zap:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/>',
+dragon:'<path d="M4 17C7 8 14 4 21 6c-3 2-4 4-4 7-3-3-7-2-8 2 2-1 4 0 5 2-3 0-7 0-10 0z"/>'};
+function svgIcon(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.zap)+'</svg>'}
+document.querySelectorAll('#bottomNav button').forEach(function(b){var ic=b.querySelector('.ic');if(ic)ic.innerHTML=svgIcon(b.dataset.page)});
+var bigMap=['wifi','bt','root','batt'];
+document.querySelectorAll('.bigIcon').forEach(function(e,i){e.innerHTML=svgIcon(bigMap[i]||'zap')});
+document.querySelectorAll('.fi,.hi').forEach(function(e){e.innerHTML=svgIcon('shield')});
+var PAGE_NAMES={home:'হোম',tools:'টুলস',terminal:'টার্মিনাল',control:'ফোন কন্ট্রোল',network:'নেটওয়ার্ক',ai:'AI সহকারী',settings:'সেটিংস'};
+/* Local AI knowledge */
+var AI_KB=[
+[/nmap|স্ক্যান|scan/, 'নিজের নেটওয়ার্কে ডিভাইস দেখতে Kali/Termux-এ চালাও:', 'nmap -sn 192.168.1.0/24'],
+[/kex|ডেস্কটপ|desktop/, 'KeX ডেস্কটপ চালু করতে Termux-এ:', 'nethunter kex &'],
+[/termux.*(চল|সমস্যা|error)|command not found/, 'Termux কমান্ড না চললে: ১) allow-external-apps সেটআপ করো, ২) Termux আপডেট করো, ৩) কমান্ড কপি করে সরাসরি Termux-এ পেস্ট করো।', 'pkg update -y && pkg upgrade -y'],
+[/ip|আইপি/, 'তোমার IP দেখতে:', 'ip a'],
+[/monitor|মনিটর|injection/, 'সৎ কথা: ননরুট ফোনে WiFi monitor mode/injection হবে না — root + NetHunter kernel লাগবে। এই অ্যাপে Network পেজে capability চেক করতে পারো।', ''],
+[/dns|dig/, 'DNS রেকর্ড দেখতে:', 'dig example.com'],
+[/whois/, 'ডোমেইন তথ্য দেখতে:', 'whois example.com'],
+[/port|পোর্ট/, 'নিজের ডিভাইসের খোলা পোর্ট দেখতে:', 'ss -tulpn'],
+[/root|রুট|magisk/, 'Root থাকলে অ্যাপে su টগল ও bootkali চলবে। Root না থাকলে NetHunter Rootless ব্যবহার করো:', 'nethunter'],
+[/install|ইনস্টল|nethunter বসা/, 'NetHunter Rootless বসাতে Termux-এ ধাপে ধাপে:', 'termux-setup-storage'],
+[/update|আপডেট/, 'Kali আপডেট করতে:', 'sudo apt update && sudo apt upgrade -y'],
+[/slow|স্লো|ক্যাশ|cache|ফাস্ট/, 'ফোন ফাস্ট করতে Tools পেজে ক্যাশ পরিষ্কার ও স্টোরেজ বিশ্লেষণ চালাও। ভুয়া RAM booster-এ কাজ হয় না।', ''],
+[/battery|ব্যাটারি|চার্জ/, 'ব্যাটারি তথ্য হোম পেজে লাইভ দেখা যায়। বেশি গরম হলে চার্জার খুলে কিছুক্ষণ বিশ্রাম দাও।', ''],
+[/ollama|মডেল|model/, 'ছোট লোকাল মডেল চালাতে:', 'ollama run qwen2.5:0.5b'],
+[/password|পাসওয়ার্ড|hack|হ্যাক/, 'অন্যের অ্যাকাউন্ট/পাসওয়ার্ড হ্যাক করতে সাহায্য করতে পারি না। নিজের অ্যাকাউন্ট সুরক্ষায় শক্তিশালী পাসওয়ার্ড + 2FA চালু করো।', ''],
+[/sqlmap/, 'sqlmap শুধু নিজের বা লিখিত অনুমতিপ্রাপ্ত ল্যাব সাইটে ব্যবহার করো।', 'sqlmap --help'],
+[/hello|হ্যালো|hi|সালাম/, 'আসসালামু আলাইকুম! আমি CTH লোকাল AI। nmap, KeX, Termux, IP, DNS — যেকোনো টুলের কথা জিজ্ঞেস করো।', '']];
+function aiAdd(txt,me,cmd){var c=document.getElementById('aiChat');if(!c)return;
+ var d=document.createElement('div');d.className='aiMsg '+(me?'me':'bot');d.textContent=txt;
+ if(cmd){var code=document.createElement('code');code.textContent=cmd;d.appendChild(code);
+ var r=document.createElement('div');r.className='row';
+ var b1=document.createElement('button');b1.textContent='কপি';b1.onclick=function(){cpText(cmd)};
+ var b2=document.createElement('button');b2.textContent='Termux-এ চালাও';b2.onclick=function(){runTermux(cmd)};
+ r.appendChild(b1);r.appendChild(b2);d.appendChild(r)}
+ c.appendChild(d);c.scrollTop=c.scrollHeight}
+function aiAsk(q){aiAdd(q,true);var low=q.toLowerCase(),hit=null;
+ for(var i=0;i<AI_KB.length;i++){if(AI_KB[i][0].test(low)){hit=AI_KB[i];break}}
+ setTimeout(function(){if(hit)aiAdd(hit[1],false,hit[2]);
+ else aiAdd('এটা আমার লোকাল জ্ঞানে নেই। টুলের নাম লিখে জিজ্ঞেস করো — যেমন nmap, dns, kex, ip, root, update। বড় উত্তরের জন্য নিচের Ollama মডেল চালাতে পারো।',false,'')},250)}
+function aiSend(){var i=document.getElementById('aiIn'),v=i.value.trim();if(!v)return;i.value='';aiAsk(v)}
+document.getElementById('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter')aiSend()});
+aiAdd('আমি CTH লোকাল AI — অফলাইনে চলি। কোন টুল চালাতে চাও বলো, কমান্ডসহ বলে দেবো।',false,'');
 </script></body></html>

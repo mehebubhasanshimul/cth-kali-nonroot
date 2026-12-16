@@ -2,6 +2,14 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.8.0 — সবুজ neon dragon theme, SVG icons, Local AI
+
+- Dark green + neon green dragon/shield/hacker logo ও theme, নীল accent; adaptive icon একই রঙে।
+- Learn/course/quiz/voice-guide পেজ ও লেখা সরানো — শুধু working tools।
+- সব emoji সরিয়ে inline SVG future icons; টুলে letter-mark আইকন।
+- নতুন AI পেজ: অফলাইন লোকাল সহকারী (কমান্ড/টুল/সমস্যা), কপি ও Termux-এ চালাও বাটন; ঐচ্ছিক Termux Ollama ছোট মডেল।
+- সরাসরি Termux RUN_COMMAND, টার্মিনাল, ফোন কন্ট্রোল, নেটওয়ার্ক, সেটিংস, ইন-অ্যাপ আপডেট আগের মতোই।
+
 ## v1.7.0 — লকড সাইজ, সরাসরি Termux রান, ফোন কন্ট্রোল, কানেক্টেড হাব
 - 📐 **সাইজ লক:** viewport `maximum-scale=1, user-scalable=no`, WebView zoom বন্ধ, pinch/double-tap জুম বন্ধ, ফন্ট/ডেনসিটি সাইজ বদলের অপশন সরানো — লেআউট ছোট/বড় হবে না, পুরো ফোনের প্রস্থ জুড়ে থাকবে।
 - 🗑️ Tools পেজ থেকে পাসওয়ার্ড শক্তি/জেনারেটর, হ্যাশ, AES ও ফাইল-হ্যাশ টুল সরানো হয়েছে।
