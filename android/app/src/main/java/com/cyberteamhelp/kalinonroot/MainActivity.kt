@@ -365,7 +365,7 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "1.9.0"
+  @JavascriptInterface fun appVersion(): String = "2.0.0"
   @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
   @JavascriptInterface fun terminalStop(): String {
    stopTerminalInternal(); pushTerminalState("⏹️ থামানো")

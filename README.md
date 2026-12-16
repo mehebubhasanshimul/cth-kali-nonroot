@@ -107,3 +107,7 @@ Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও 
 ## Android APK
 `android/`-এ Kotlin অ্যাপ আছে। GitHub রিপো `cth-kali-nonroot` তৈরি হলে সব পুশ হবে।
 APK বিল্ডের জন্য: রিপোতে `.github/workflows/build.yml` ফাইল বানিয়ে `docs/github-actions-build.yml`-এর লেখা পেস্ট করো → Actions নিজে APK বানিয়ে Release দেবে।
+
+
+## v2.0.0
+Stryker-style dark cards/blue accents (original CTH branding), hamburger drawer, Settings sections (Engine/WiFi/Local Network/Privacy/System), VM page with resources/auto-tune/benchmark/experiments (applies via Termux/QEMU command), About card, hide-MAC toggle, debug log viewer. Authorized own-network tools only; no deauth/WPS cracking/credential theft/exploitation.

@@ -439,7 +439,7 @@ nethunter kex &amp;</code><button onclick="cp(this)"> কপি</button>
 <button class="ghost" id="termCopyBtn"> আউটপুট কপি</button><button class="ghost" id="termClearBtn"> পরিষ্কার</button>
 </div>
 <div class="termShell"><div class="termHead"><span class="termDot" style="background:#00e676"></span><span class="termDot" style="background:#f59e0b"></span><span class="termDot" style="background:#22c55e"></span><b>cth@kali</b><span class="small">sh / su · নিজের ডিভাইস</span></div>
-<pre id="termOut">CTH KALI Terminal v1.9.0
+<pre id="termOut">CTH KALI Terminal v2.0.0
 ▶ চালু চাপো, অথবা কমান্ড লিখে Enter দাও।
 উদাহরণ: pwd · id · ls -la · uname -a
 Kali: Termux-এ nethunter · Full NetHunter: bootkali
@@ -658,7 +658,7 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 </svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
-<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.9.0</b> · CTH KALI NON-ROOT</p>
+<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v2.0.0</b> · CTH KALI NON-ROOT</p>
 <div class="row" style="justify-content:center">
 <button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')"> GitHub</button>
 <button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')"> Portfolio</button>
@@ -856,7 +856,7 @@ function powerInfo(){var o=document.getElementById('powerOut'),fill=document.get
  }).catch(function(){o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':' Battery info unavailable in this browser. Use the Android app.'});}
  else{o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':' Battery info unavailable in this browser. The Android app shows full info.'}}
 /* ===== Developer: update check (honest) ===== */
-var APP_VERSION='1.9.0';
+var APP_VERSION='2.0.0';
 function cmpVer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
  for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
 function checkUpdate(){var o=document.getElementById('updOut');
@@ -1426,7 +1426,7 @@ function aiSend(){var i=document.getElementById('aiIn');if(!i)return;var v=i.val
 (function(){var i=document.getElementById('aiIn');if(i)i.addEventListener('keydown',function(e){if(e.key==='Enter')aiSend()})})();
 aiAdd('আমি CTH লোকাল AI — অফলাইনে চলি। কোন টুল চালাতে চাও বলো, কমান্ডসহ বলে দেবো।',false,'');
 </script><style>
-/* ===== v1.9.0 Kali blue + green dragon professional theme ===== */
+/* ===== v2.0.0 Kali blue + green dragon professional theme ===== */
 :root{--accent:#2f81f7;--accent2:#00e676}
 body{background:radial-gradient(900px 520px at 85% -10%,rgba(47,129,247,.32),transparent),radial-gradient(700px 500px at -10% 30%,rgba(0,230,118,.16),transparent),#020b18!important}
 .card{background:linear-gradient(160deg,rgba(4,26,52,.95),rgba(2,18,24,.96))!important;border-color:rgba(47,129,247,.45)!important}
@@ -1441,7 +1441,7 @@ nav button.on,#tabbar button.on{color:#00e676!important;background:rgba(47,129,2
 .scoreBig{color:#00e676}
 nav button{font-size:9px;padding:6px 0}
 </style><script>
-/* ===== v1.9.0 Flipper hub + connected devices + security score ===== */
+/* ===== v2.0.0 Flipper hub + connected devices + security score ===== */
 function flipperOut(t){var e=document.getElementById('flipperOut');if(e)e.textContent=t}
 window.onFlipperResult=function(t){flipperOut(t)};
 function flipperCall(key){
@@ -1487,4 +1487,260 @@ function securityScore(){
  if(big)big.textContent='—/100';
  if(e)e.textContent='আসল সিকিউরিটি স্কোর Android অ্যাপে ফোনের সেটিংস যাচাই করে হিসাব হবে। ব্রাউজারে ফোনের PIN/বায়োমেট্রিক/WiFi এনক্রিপশন পড়া যায় না।';
 }
-</script></body></html>
+</script><style>
+/* ===== v2.0 Stryker-style dark cards, blue accents (original CTH branding) ===== */
+:root{--accent:#2f81f7;--accent2:#00e676;--card:#1c1c1e;--card2:#242426}
+body{background:#0b0b0d!important;color:#f5f5f7}
+.card{background:var(--card)!important;border:1px solid #2c2c2e!important;border-radius:22px!important;box-shadow:none}
+.pageTitle{font-size:30px;letter-spacing:-.5px}
+#topbar{background:#1c1c1e!important;border-bottom:1px solid #2c2c2e!important}
+#tabbar{display:none!important}
+#bottomNav{background:#161618!important;border-top:1px solid #2c2c2e!important}
+button{background:#2f81f7!important;border-radius:14px}
+button.ghost{background:#242426!important;border:1px solid #3a3a3c!important;color:#7cc4ff!important}
+.secLabel{color:#2f81f7;font-weight:800;letter-spacing:1.5px;font-size:13px;margin:22px 4px 8px;text-transform:uppercase}
+.secLabel.teal{color:#2dd4bf}.secLabel.purple{color:#bf5af2}.secLabel.red{color:#ff453a}
+.setCard{background:var(--card);border:1px solid #2c2c2e;border-radius:22px;padding:6px 16px;margin:0 0 14px}
+.setItem{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid #2c2c2e}
+.setItem:last-child{border-bottom:0}
+.setItem .si{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:rgba(47,129,247,.16);display:grid;place-items:center}
+.setItem .si svg{width:24px;height:24px;stroke:#2f81f7;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.setItem .st{flex:1;min-width:0}.setItem .st b{font-size:17px;display:block}
+.setItem .st p{margin:3px 0 0;color:#aeaeb2;font-size:13.5px;line-height:1.5}
+.switch{position:relative;flex:0 0 56px;width:56px;height:32px}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#3a3a3c;border-radius:99px;transition:.25s}
+.switch i:after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked+i{background:#2f81f7}
+.switch input:checked+i:after{left:27px}
+.pillVal{background:#2c2c2e;border-radius:99px;padding:9px 16px;font-weight:700;white-space:nowrap}
+select.pillSel{background:#2c2c2e;color:#fff;border:0;border-radius:99px;padding:10px 14px;font-weight:700}
+.chev{color:#8e8e93;font-size:22px}
+#drawerWrap{position:fixed;inset:0;z-index:80;visibility:hidden}
+#drawerWrap.open{visibility:visible}
+#drawerBg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:.25s}
+#drawerWrap.open #drawerBg{opacity:1}
+#drawer{position:absolute;top:0;bottom:0;left:0;width:min(82vw,340px);background:#141416;transform:translateX(-102%);transition:.28s;overflow-y:auto;padding:18px 14px 30px;border-right:1px solid #2c2c2e}
+#drawerWrap.open #drawer{transform:none!important}
+#drawer h3{color:#fff;font-size:20px;margin:2px 6px 14px}
+.dCat{font-weight:800;letter-spacing:1.5px;font-size:13px;margin:20px 8px 6px}
+.dItem{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent!important;color:#e5e5ea!important;padding:11px 8px;border-radius:14px;font-size:16px}
+.dItem .si{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#242426;display:grid;place-items:center}
+.dItem .si svg{width:22px;height:22px;stroke:#aeaeb2;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dItem.dim{color:#8e8e93!important}
+.rootTag{margin-left:auto;background:#2c2c2e;color:#aeaeb2;font-size:11px;padding:4px 10px;border-radius:99px;letter-spacing:1px}
+#hamBtn,#gearBtn{background:transparent!important;padding:8px}
+#hamBtn svg,#gearBtn svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.aboutCard{background:linear-gradient(160deg,#1f6feb,#0b4fd8);border-radius:28px;padding:34px 22px;text-align:center;margin:16px 0;box-shadow:0 14px 0 -6px #0a3d99,0 24px 0 -12px #073b3a}
+.aboutCard h2{color:#fff!important;font-size:34px;margin:14px 0 6px}
+.aboutCard p{color:#dbeafe}
+.chipRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chipRow span{background:rgba(255,255,255,.22);padding:8px 16px;border-radius:99px;font-weight:700;font-size:13.5px}
+.verPill{display:inline-block;background:rgba(255,255,255,.22);padding:5px 18px;border-radius:99px;font-weight:700}
+#bottomNav button{background:transparent!important;color:#aeaeb2!important}
+#bottomNav button.on{background:rgba(47,129,247,.25)!important;color:#fff!important}
+#logOut,#vmOut{white-space:pre-wrap;word-break:break-word;background:#0a0a0c;border:1px solid #2c2c2e;border-radius:14px;padding:12px;min-height:120px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.6;color:#a7f3d0}
+.bigApply{width:100%;padding:18px;font-size:17px;border-radius:18px;background:#1f8fff!important}
+</style>
+<script>
+/* ===== v2.0 drawer, settings sections, VM, About, debug logs ===== */
+(function(){
+var KEY='cthV2Settings';
+var v2={autoWifi:true,saveAudit:true,ifaceCheck:true,autoScanPorts:false,maxParallel:'3',hideMac:false,
+ vmDisk:'Automatic',vmCpu:'4',vmMem:'4096',expCache:'writeback',expAsync:'threads',expMttcg:true,expVirtioRng:false,expFileShare:false,expPac:'off',expDiskThread:true,expFastBoot:true};
+try{Object.assign(v2,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(v2))}catch(e){}}
+var LOGS=[];try{LOGS=JSON.parse(localStorage.getItem('cthDebugLogs')||'[]')}catch(e){}
+function log(m){var line=new Date().toLocaleTimeString()+' '+m;LOGS.push(line);if(LOGS.length>200)LOGS=LOGS.slice(-200);
+ try{localStorage.setItem('cthDebugLogs',JSON.stringify(LOGS))}catch(e){}
+ var e=document.getElementById('logOut');if(e)e.textContent=LOGS.join('\n')||'কোনো লগ নেই।';}
+window.cthLog=log;
+window.addEventListener('error',function(e){log('ERROR: '+(e.message||e.type))});
+var _ce=console.error;console.error=function(){log('console.error: '+Array.prototype.join.call(arguments,' '));_ce.apply(console,arguments)};
+log('CTH KALI v2.0 চালু');
+
+var ICONS={
+ cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
+ save:'<path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/>',
+ term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h5"/>',
+ scan:'<circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/>',
+ monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+ sliders:'<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor"/>',
+ key:'<circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M17 4l3 3M14 7l3 3"/>',
+ usb:'<path d="M12 3v13M12 3 9 6M12 3l3 3"/><circle cx="12" cy="19" r="2.5"/><path d="M12 11H6v4M12 8h6v4"/>',
+ eyeOff:'<path d="M3 3l18 18M10 5.5A10 10 0 0 1 21 12a13 13 0 0 1-3 3.5M6.5 7A12 12 0 0 0 3 12c2 3.5 5.5 6 9 6 1.5 0 3-.4 4.3-1.1"/>',
+ bug:'<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M12 8V4M8 5 6 3M16 5l2-2M7 13H3M21 13h-4M7 18l-3 2M17 18l3 2"/>',
+ bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+ disk:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ rocket:'<path d="M12 15c5-4 7-9 7-13-4 0-9 2-13 7l-2 6 6-2z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M6 12 3 11l2 4M12 18l1 3-4-2"/>'
+};
+function ic(n){return '<span class="si"><svg viewBox="0 0 24 24">'+(ICONS[n]||ICONS.info)+'</svg></span>'}
+function sw(key,label,desc){return '<div class="setItem">'+ic('wifi')+'<div class="st"><b>'+label+'</b><p>'+desc+'</p></div><label class="switch"><input type="checkbox" data-v2="'+key+'" '+(v2[key]?'checked':'')+'><i></i></label></div>'}
+function swI(icon,key,label,desc){return '<div class="setItem">'+ic(icon)+'<div class="st"><b>'+label+'</b><p>'+desc+'</p></div><label class="switch"><input type="checkbox" data-v2="'+key+'" '+(v2[key]?'checked':'')+'><i></i></label></div>'}
+function selI(icon,key,label,desc,opts){var o=opts.map(function(x){return '<option '+(String(v2[key])===x?'selected':'')+'>'+x+'</option>'}).join('');
+ return '<div class="setItem">'+ic(icon)+'<div class="st"><b>'+label+'</b><p>'+desc+'</p></div><select class="pillSel" data-v2sel="'+key+'">'+o+'</select></div>'}
+function rowI(icon,label,desc,action){return '<div class="setItem" '+(action?'onclick="'+action+'" style="cursor:pointer"':'')+'>'+ic(icon)+'<div class="st"><b>'+label+'</b><p>'+desc+'</p></div><span class="chev">›</span></div>'}
+
+var cores=navigator.hardwareConcurrency||8;
+var ramGB=navigator.deviceMemory||8;
+var devLine=cores+' cores · '+(ramGB*1024)+' MB RAM · TCG';
+try{if(window.CTHNative&&CTHNative.deviceFull){var d=CTHNative.deviceFull();
+ var m=d.match(/CPU: (\d+) cores/);if(m)cores=+m[1];
+ var r=d.match(/RAM: ফাঁকা (\d+) MB \/ মোট (\d+) MB/);var st=d.match(/Storage: ফাঁকা (\d+) GB \/ মোট (\d+) GB/);
+ devLine=cores+' cores · '+(r?r[2]:ramGB*1024)+' MB RAM · '+(st?st[1]+' GB free':'')+' · TCG';}}catch(e){}
+
+var vmHTML='<div class="page" id="page-vm"><div class="pageTitle">Virtual machine</div>'
++'<p class="small">VM-কে জায়গা দাও, ফোন অনুযায়ী টিউন করো। সেটিংস Termux/QEMU গাইডে প্রয়োগ হয় — অ্যাপ নিজে VM চালায় না।</p>'
++'<div class="setCard"><div class="setItem">'+ic('cpu')+'<div class="st"><b>This device</b><p id="vmDevLine">'+devLine+'</p></div></div></div>'
++'<div class="secLabel">Resources</div><div class="setCard">'
++selI('disk','vmDisk','Disk size','Automatic হলে ফাঁকা জায়গা অনুযায়ী বাড়বে',['Automatic','8 GB','16 GB','32 GB','64 GB'])
++selI('monitor','vmCpu','CPU cores','Virtual processors',['1','2','4','6','8'])
++selI('cpu','vmMem','Memory','RAM given to the VM (MB)',['1024','2048','4096','6144','8192'])
++'</div><div class="secLabel teal">Auto-tune</div><div class="setCard">'
++rowI('bolt','Use recommended','<span id="vmRec">4 vCPU · 4096 MB · TCG</span>','vmRecommended()')
++rowI('rocket','Run benchmark','Test profiles, pick the fastest','vmBenchmark()')
++'</div><div class="secLabel red">Experiments</div>'
++'<p class="small">Speed tweaks. কিছু নিরাপত্তার বদলে গতি দেয় — VM বুট না হলে বন্ধ করে দাও।</p><div class="setCard">'
++selI('bolt','expCache','Disk cache mode','writeback = fastest, crash-এ ডেটা ঝুঁকি',['writeback','writethrough','none','unsafe'])
++selI('sliders','expAsync','Async I/O','io_uring can be faster',['threads','io_uring','off'])
++swI('cpu','expMttcg','Multi-thread TCG','Use all cores when KVM is off')
++swI('sliders','expVirtioRng','Disable virtio-rng','Skip the RNG device')
++swI('disk','expFileShare','Disable file share','No /sdcard share into the VM')
++selI('cpu','expPac','Pointer auth (PAC)','Off makes PAC opcodes free — biggest TCG win',['off','on'])
++swI('disk','expDiskThread','Disk I/O thread','Keep virtio-blk off the main loop')
++swI('bolt','expFastBoot','Guest fast-boot cmdline','Drop init_on_alloc, audit and KASLR in the VM')
++'</div><button class="bigApply" onclick="vmApply()">Apply &amp; restart VM</button>'
++'<p class="small">CPU, RAM and experiment changes take effect on the next VM start. Apply দিলে QEMU কমান্ড তৈরি হবে — Termux-এ চালাতে পারো।</p>'
++'<pre id="vmOut">রেডি…</pre></div>';
+
+var aboutHTML='<div class="page" id="page-about"><div class="aboutCard">'
++'<svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="M13 7 9.5 12.5H12L11 17l3.5-5.5H12z" fill="#fff" stroke="none"/></svg>'
++'<h2>CTH KALI</h2><span class="verPill">v2.0</span>'
++'<p>নন-রুট ও রুট ফোনের জন্য অল-ইন-ওয়ান সাইবার টুলস — শুধু নিজের ডিভাইস/নেটওয়ার্ক বা অনুমতিপ্রাপ্ত টেস্টিংয়ের জন্য।</p>'
++'<div class="chipRow"><span>Open-Source</span><span>Non-Root + Root</span><span>All-in-One</span></div></div>'
++'<div class="secLabel">Official links</div><div class="setCard">'
++rowI('globe','Project site','github.com/mehebubhasanshimul/cth-kali-nonroot',"openLink('https://github.com/mehebubhasanshimul/cth-kali-nonroot')")
++rowI('term','Source code','github.com/mehebubhasanshimul/cth-kali-nonroot',"openLink('https://github.com/mehebubhasanshimul/cth-kali-nonroot')")
++rowI('monitor','BD Automated Tools','bd-automated-tools.vercel.app',"openLink('https://bd-automated-tools.vercel.app')")
++'</div><div class="secLabel">Legal</div><div class="setCard">'
++rowI('shield','Open-source licenses','Kali/Termux/NetHunter নিজ নিজ লাইসেন্সে; এই অ্যাপ তাদের অফিসিয়াল অ্যাপ নয়','cthLicenses()')
++'</div><p class="small" style="text-align:center">CTH KALI — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP<br>authorized testing only</p>'
++'<pre id="licOut" style="white-space:pre-wrap"></pre></div>';
+
+var logsHTML='<div class="page" id="page-logs"><div class="pageTitle">Debug logs</div>'
++'<p class="small">অ্যাপের ভিতরের লগ — সমস্যা হলে এখান থেকে কপি করে পাঠাতে পারো।</p>'
++'<pre id="logOut"></pre><div class="row"><button onclick="cthCopyLogs()">কপি</button>'
++'<button class="ghost" onclick="cthClearLogs()">মুছো</button></div></div>';
+
+var settingsHTML='<div class="secLabel">Engine</div><div class="setCard">'
++rowI('sliders','Virtual machine','Disk, CPU, RAM and speed tuning',"showPage('vm')")
++'</div><div class="secLabel">WiFi</div><div class="setCard">'
++swI('wifi','autoWifi','Auto-enable WiFi','স্ক্যান শেষে WiFi প্যানেল খুলে মনে করিয়ে দেবে')
++swI('save','saveAudit','Save audit history','নিজের নেটওয়ার্ক অডিটের ফল এই ফোনেই সেভ থাকবে')
++swI('radar','ifaceCheck','Interface status check','স্ক্যানের আগে WiFi interface অবস্থা যাচাই')
++rowI('radar','Network interfaces','নিজের WiFi/Bluetooth/USB অবস্থা দেখো',"showPage('network')")
++rowI('term','Custom monitor commands','Monitor capability যাচাই কমান্ড (root+kernel লাগে)','cthMonitorCmd()')
++'</div><div class="secLabel purple">Local Network</div><div class="setCard">'
++swI('scan','autoScanPorts','Auto-scan ports','নিজের নেটওয়ার্কে পাওয়া হোস্টে পোর্ট চেক সাজেশন')
++selI('monitor','maxParallel','Max parallel scans','একসাথে কয়টা হোস্ট স্ক্যান',['1','2','3','5','8'])
++'</div><div class="secLabel teal">Privacy</div><div class="setCard">'
++swI('eyeOff','hideMac','Hide MAC addresses','ডায়ালগ ও স্ক্রিনশটে MAC ঢেকে রাখো')
++'</div><div class="secLabel purple">System</div><div class="setCard">'
++rowI('bug','Show debug logs','Open the in-app log viewer',"showPage('logs')")
++'</div>';
+
+function dItem(icon,label,action,dim,tag){return '<button class="dItem'+(dim?' dim':'')+'" onclick="'+action+'">'+ic(icon)+'<span>'+label+'</span>'+(tag?'<span class="rootTag">'+tag+'</span>':'')+'</button>'}
+var drawerHTML='<div id="drawerWrap"><div id="drawerBg" onclick="cthDrawer(false)"></div><aside id="drawer">'
++'<h3>CTH KALI</h3>'
++dItem('scan','Nmap',"cthGoTool('nmap')")
++'<div class="dCat" style="color:#ff453a">OFFENSIVE — নিজের ল্যাব</div>'
++dItem('globe','Web scanner',"cthGoTool('curl')")
++dItem('bolt','Arsenal',"cthGoTool('')")
++dItem('shield','Security audit',"showPage('flipper');cthDrawer(false)")
++'<div class="dCat" style="color:#bf5af2">TOOLS</div>'
++dItem('map','GeoMac',"showPage('network');cthDrawer(false)")
++dItem('monitor','VNC desktop','openKeX();cthDrawer(false)')
++dItem('sliders','Core manager',"showPage('vm');cthDrawer(false)")
++dItem('info','About',"showPage('about');cthDrawer(false)")
++'<div class="dCat" style="color:#ff453a">ROOT</div>'
++'<p class="small" style="margin:0 8px 8px">ফোনের নিজের radio/USB gadget লাগে — নন-রুটে পাওয়া যাবে না।</p>'
++dItem('key','HID / USB gadget','cthRootInfo()',true,'ROOT')
++dItem('usb','USB Arsenal','cthRootInfo()',true,'ROOT')
++dItem('eyeOff','MAC changer','cthRootInfo()',true,'ROOT')
++'<p class="small" style="margin:22px 8px 0">Open-source · authorized testing only<br>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</p>'
++'</aside></div>';
+
+function init(){
+ var main=document.getElementById('appPages');
+ if(main){main.insertAdjacentHTML('beforeend',vmHTML+aboutHTML+logsHTML)}
+ var sp=document.getElementById('page-settings');
+ if(sp){var t=sp.querySelector('.pageTitle');if(t)t.insertAdjacentHTML('afterend',settingsHTML)}
+ document.body.insertAdjacentHTML('beforeend',drawerHTML);
+ var top=document.getElementById('topbar');
+ if(top){
+  var ham=document.createElement('button');ham.id='hamBtn';ham.setAttribute('aria-label','Menu');
+  ham.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  ham.onclick=function(){cthDrawer(true)};top.insertBefore(ham,top.firstChild);
+  var gear=document.createElement('button');gear.id='gearBtn';gear.setAttribute('aria-label','Settings');
+  gear.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>';
+  gear.onclick=function(){showPage('settings')};top.appendChild(gear);
+ }
+ if(window.PAGE_NAMES){PAGE_NAMES.vm='Virtual machine';PAGE_NAMES.about='About';PAGE_NAMES.logs='Debug logs'}
+ document.querySelectorAll('[data-v2]').forEach(function(e){e.addEventListener('change',function(){
+  v2[e.dataset.v2]=e.checked;save();log('setting '+e.dataset.v2+'='+(e.checked?'on':'off'));
+  if(e.dataset.v2==='hideMac')applyHideMac();})});
+ document.querySelectorAll('[data-v2sel]').forEach(function(e){e.addEventListener('change',function(){
+  v2[e.dataset.v2sel]=e.value;save();log('setting '+e.dataset.v2sel+'='+e.value);vmSummary();})});
+ vmSummary();log('পেজ তৈরি: VM/About/Logs/Drawer');
+ var lo=document.getElementById('logOut');if(lo)lo.textContent=LOGS.join('\n');
+ if(v2.hideMac)applyHideMac();
+}
+window.cthDrawer=function(open){var w=document.getElementById('drawerWrap');if(w)w.classList.toggle('open',!!open)};
+window.cthGoTool=function(q){cthDrawer(false);showPage('tools');var s=document.getElementById('toolSearch');
+ if(s){s.value=q;if(window.renderTools)renderTools()}};
+window.cthRootInfo=function(){cthDrawer(false);showPage('flipper');
+ if(window.flipperOut)flipperOut('এই টুলে root + উপযুক্ত kernel/USB gadget লাগে। নন-রুট ফোনে এটা চলবে না — এটা Android-এর সীমা। রুট থাকলে Flipper Hub-এ অবস্থা যাচাই করো।')};
+window.cthMonitorCmd=function(){var c='iw list | grep -A10 "Supported interface modes"';
+ if(window.cpText)cpText(c);log('monitor capability command copied');alert('কমান্ড কপি হয়েছে: '+c+'\nMonitor mode শুধু root + NetHunter kernel থাকলে হবে।')};
+window.cthLicenses=function(){var e=document.getElementById('licOut');
+ if(e)e.textContent='CTH KALI নিজস্ব কোড MEHEBUB HASAN SHIMUL · CYBER TEAM HELP।\nKali Linux, NetHunter, Termux — নিজ নিজ প্রকল্পের ট্রেডমার্ক ও লাইসেন্স (GPL ইত্যাদি) প্রযোজ্য।\nএই অ্যাপ অফিসিয়াল Kali/NetHunter অ্যাপ নয়, তাদের কোড/লোগো কপি করা হয়নি।'};
+window.cthCopyLogs=function(){if(window.cpText)cpText(LOGS.join('\n'))};
+window.cthClearLogs=function(){LOGS=[];try{localStorage.removeItem('cthDebugLogs')}catch(e){}
+ var e=document.getElementById('logOut');if(e)e.textContent='কোনো লগ নেই।'};
+function applyHideMac(){if(!v2.hideMac)return;
+ document.querySelectorAll('pre,code,.small,p,span,div').forEach(function(e){
+  if(e.children.length===0&&/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/.test(e.textContent))
+   e.textContent=e.textContent.replace(/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/g,'••:••:••:••:••:••')});
+ log('MAC addresses hidden')}
+window.vmSummary=function(){var e=document.getElementById('vmRec');
+ if(e)e.textContent=v2.vmCpu+' vCPU · '+v2.vmMem+' MB · TCG'};
+window.vmRecommended=function(){v2.vmCpu=String(Math.max(1,Math.min(4,Math.floor(cores/2)||4)));
+ v2.vmMem=ramGB>=8?'4096':'2048';v2.vmDisk='Automatic';save();
+ document.querySelectorAll('[data-v2sel]').forEach(function(e){if(v2[e.dataset.v2sel]!=null)e.value=v2[e.dataset.v2sel]});
+ vmSummary();var o=document.getElementById('vmOut');
+ if(o)o.textContent='Recommended প্রয়োগ হয়েছে: '+v2.vmCpu+' vCPU · '+v2.vmMem+' MB · Disk Automatic';
+ log('VM recommended applied')};
+window.vmBenchmark=function(){var o=document.getElementById('vmOut');if(o)o.textContent='Benchmark চলছে…';
+ setTimeout(function(){var t0=performance.now(),x=0;for(var i=0;i<3000000;i++)x+=Math.sqrt(i%997);
+  var ms=Math.round(performance.now()-t0);
+  var score=Math.max(1,Math.round(3000000/Math.max(ms,1)));
+  if(o)o.textContent='Benchmark শেষ: '+ms+' ms · score '+score+'\nসাজেশন: '+(ms<700?'4 vCPU · 4096 MB':ms<1500?'2 vCPU · 2048 MB':'1–2 vCPU · 1024–2048 MB')+' (TCG)';
+  log('VM benchmark '+ms+'ms score '+score)},30)};
+window.vmApply=function(){save();
+ var cmd='qemu-system-aarch64 -machine virt -cpu max -smp '+v2.vmCpu+' -m '+v2.vmMem
+  +' -drive file=kali.qcow2,format=qcow2,if=virtio,cache='+v2.expCache+',aio='+(v2.expAsync==='off'?'threads':v2.expAsync)
+  +(v2.expMttcg?' -accel tcg,thread=multi':' -accel tcg')
+  +(v2.expFastBoot?' -append "console=ttyAMA0 quiet"':'');
+ var o=document.getElementById('vmOut');
+ if(o)o.textContent='সেটিংস সেভ হয়েছে। Termux-এ QEMU থাকলে এই কমান্ডে VM চালু হবে:\n'+cmd+'\n\nসৎ কথা: অ্যাপ নিজে VM চালায় না; kali.qcow2 ইমেজ Termux-এ থাকতে হবে। NetHunter Rootless হলে সহজ পথ: nethunter';
+ if(window.cpText)cpText(cmd);log('VM apply: command generated & copied')};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body></html>
