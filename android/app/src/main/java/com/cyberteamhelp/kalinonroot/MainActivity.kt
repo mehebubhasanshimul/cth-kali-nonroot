@@ -47,6 +47,15 @@ class MainActivity : AppCompatActivity() {
   web.settings.javaScriptEnabled = true
   web.settings.domStorageEnabled = true
   web.settings.allowFileAccess = true
+  // Size fix: respect <meta viewport width=device-width> so content fills phone width
+  web.settings.useWideViewPort = true
+  web.settings.loadWithOverviewMode = false
+  web.settings.textZoom = 100
+  web.settings.layoutAlgorithm = WebSettings.LayoutAlgorithm.NORMAL
+  web.settings.setSupportZoom(false)
+  web.settings.builtInZoomControls = false
+  web.settings.displayZoomControls = false
+  web.setInitialScale(0)
   web.webViewClient = WebViewClient()
   web.addJavascriptInterface(Bridge(), "CTHNative")
   // Fullscreen immersive mobile app + splash

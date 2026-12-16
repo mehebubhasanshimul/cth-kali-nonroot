@@ -2,6 +2,9 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.6.1 — সাইজ ফিক্স
+- 📐 WebView wide viewport চালু + CSS full-width: কন্টেন্ট বাম দিকে চেপে থাকবে না, পুরো ফোনের প্রস্থ জুড়ে থাকবে।
+
 ## v1.6.0 — Fullscreen অ্যাপ, টার্মিনাল+, ফোন টুলস
 - 📱 Fullscreen immersive (system bar লুকানো, swipe-এ দেখা যায়), portrait lock, splash screen — ওয়েবসাইটের মতো নয়, পুরো মোবাইল অ্যাপের মতো।
 - ⌨️ টার্মিনাল উন্নত: Tab completion + সাজেশন চিপ, alias (ll/cls/ports/myip/batt), env/PS1, কমান্ড চিপ, বাংলা error hint, root su টগল, Termux/nethunter ও bootkali পথ।
