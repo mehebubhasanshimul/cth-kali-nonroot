@@ -24,7 +24,7 @@ import java.util.concurrent.*
 
 class MainActivity : AppCompatActivity() {
  private lateinit var web: WebView
- @Volatile private var terminalProcess: Process? = null
+ @Volatile private var terminalProcess: java.lang.Process? = null
  @Volatile private var terminalWriter: BufferedWriter? = null
  @Volatile private var terminalRoot = false
  private val terminalLock = Any()
@@ -57,14 +57,10 @@ class MainActivity : AppCompatActivity() {
    val proc = terminalProcess
    terminalWriter = null; terminalProcess = null
    if (proc != null) {
-    try {
-     if (Build.VERSION.SDK_INT >= 26) {
-       val descendants = proc.toHandle().descendants().iterator()
-       while (descendants.hasNext()) descendants.next().destroyForcibly()
-      }
-    } catch (_: Exception) {}
     try { proc.destroy() } catch (_: Exception) {}
-    try { if (!proc.waitFor(700, TimeUnit.MILLISECONDS)) proc.destroyForcibly() } catch (_: Exception) {}
+    try {
+     if (!proc.waitFor(700, TimeUnit.MILLISECONDS) && Build.VERSION.SDK_INT >= 26) proc.destroyForcibly()
+    } catch (_: Exception) {}
    }
   }
  }
