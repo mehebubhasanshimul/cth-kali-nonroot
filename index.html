@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CTH Kali Non-Root — MEHEBUB HASAN SHIMUL</title>
+<title>CTH Kali Non-Root — MEHEBUB HASAN SHIMUL</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#03170d">
 <meta name="theme-color" content="#0a0f1e">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#134e4a,transparent),#0a0f1e;color:#e6f4f1;padding-bottom:84px}
@@ -57,6 +57,15 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
 details.lesson{background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin:10px 0}
 details.lesson summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .devCard{text-align:center}.devCard .devName{font-size:1.15em;font-weight:900;letter-spacing:.5px}
+
+/* premium polish v1.4 */
+.card{background:linear-gradient(160deg,rgba(13,42,32,.92),rgba(2,12,20,.94));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);border-radius:20px}
+.card h2{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{transition:transform .15s,box-shadow .15s}button:active{transform:scale(.96)}
+.nativeGrid button,.row button{box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.scoreBig{font-size:44px;font-weight:900;text-align:center}
+#wifiGraph{width:100%;height:90px;background:rgba(0,0,0,.35);border-radius:12px}
+.quizOpt{display:block;width:100%;text-align:left;margin:6px 0}
 </style><style>
 #matrix{position:fixed;inset:0;z-index:-1;opacity:.35}
 .logoWrap{display:flex;justify-content:center;margin:6px}
@@ -232,6 +241,121 @@ nethunter kex &</code><button onclick="cp(this)">📋 কপি</button>
 <p class="small">KeX বন্ধ: NetHunter অ্যাপ → KeX Manager → Stop Server। Chroot বন্ধ: Kali Chroot Manager → Stop। Rootless-এ KeX: <code>nethunter kex &</code> / <code>nethunter kex stop</code> (ইনস্টল ট্যাবে আছে)।</p>
 <p class="small">⚠️ Monitor mode: উপরের চেক শুধু সাপোর্ট আছে কিনা বলে, জোর করে চালু করে না। কার্নেল/ড্রাইভারে না থাকলে রুট দিয়েও হবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে অনুমতি নিয়ে শেখো।</p></section>
 
+
+<section class="card" id="proCard" style="display:block;margin:12px"><h2>🚀 PRO ফিচার (v1.3.0)</h2>
+<p class="small">Termux সংযোগ, টুল ইনস্টলার, নিজের WiFi স্ক্যান, পোর্ট/DNS/WHOIS, ক্রিপ্টো টুল, KeX শর্টকাট, বাংলা ভয়েস গাইড। সব শুধু নিজের ডিভাইস/নেটওয়ার্কে বা অনুমতি নিয়ে।</p>
+
+<h3>⌨️ Termux সংযোগ (অ্যাপ থেকে কমান্ড পাঠাও)</h3>
+<p class="small">একবার সেটআপ: Termux খুলে নিচের কমান্ডটা চালাও, তারপর Termux পুরোপুরি বন্ধ করে আবার খোলো। এরপর ▶ বাটনে কমান্ড সরাসরি Termux-এ যাবে। সেটআপ না থাকলে কমান্ড কপি হয়ে থাকবে — Termux-এ পেস্ট করলেই হবে।</p>
+<code class="cmd">mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties</code><button onclick="cp(this)">📋 কপি</button>
+<div class="row" style="margin-top:8px">
+<button onclick="runTermux('echo CTH Kali connected; whoami')">▶️ সংযোগ টেস্ট</button>
+<button onclick="runTermux('nethunter')">🐉 Kali চালু (nethunter)</button>
+<button onclick="nat('termux')">⌨️ শুধু Termux খোলো</button></div>
+<pre id="termuxOut">রেডি…</pre>
+
+<h3>📦 Kali টুল ইনস্টলার (এক ট্যাপে)</h3>
+<p class="small">আগে Kali-তে ঢোকো (nethunter), তারপর ইনস্টল কমান্ড চালাও। ▶ দিলে Termux-এ যাবে (Kali-র ভিতরে থাকলে সেখানেই চলবে), 📋 দিলে কপি হবে।</p>
+<input type="search" id="instSearch" placeholder="🔍 ইনস্টলার খুঁজো… nmap, python">
+<div id="instList"></div>
+
+<h3>📡 নিজের WiFi নেটওয়ার্ক স্ক্যান</h3>
+<label class="chk"><input type="checkbox" id="ownNet"><span>✅ এটা আমার নিজের WiFi নেটওয়ার্ক (অন্যের নেটওয়ার্ক স্ক্যান করবো না)</span></label>
+<div class="row"><button onclick="netScan()">📡 স্ক্যান করো</button></div>
+
+<h3>🔌 পোর্ট চেক (নিজের ডিভাইস/সার্ভার)</h3>
+<input type="text" id="portHost" placeholder="নিজের IP/ডোমেইন, যেমন 192.168.1.1">
+<input type="text" id="portList" value="22,80,443,8080,5901" placeholder="পোর্ট, কমা দিয়ে">
+<div class="row"><button onclick="portCheck()">🔌 চেক করো</button></div>
+
+<h3>🌐 DNS + 🔎 WHOIS</h3>
+<input type="text" id="dnsHost" placeholder="ডোমেইন, যেমন example.com">
+<div class="row"><button onclick="dnsLookup()">🌐 DNS</button><button onclick="whoisLookup()">🔎 WHOIS</button></div>
+<pre id="netOut">রেডি…</pre>
+
+<h3>🔑 পাসওয়ার্ড জেনারেটর (অফলাইন)</h3>
+<div class="setRow"><span>দৈর্ঘ্য: <b id="pwLenTxt">16</b></span><input type="range" id="pwLen" min="8" max="40" value="16" oninput="document.getElementById('pwLenTxt').textContent=this.value"></div>
+<label class="chk"><input type="checkbox" id="pwSym" checked><span>চিহ্ন (!@#$…) রাখো</span></label>
+<div class="row"><button onclick="genPw()">🎲 বানাও</button></div>
+<code class="cmd" id="genPwOut">—</code><button onclick="cpText(document.getElementById('genPwOut').textContent)">📋 কপি</button>
+
+<h3>🧮 হ্যাশ (MD5 / SHA-1 / SHA-256 / SHA-512)</h3>
+<input type="text" id="hash2In" placeholder="লেখা দাও…">
+<div class="row"><button onclick="doHash2('MD5')">MD5</button><button onclick="doHash2('SHA-1')">SHA-1</button><button onclick="doHash2('SHA-256')">SHA-256</button><button onclick="doHash2('SHA-512')">SHA-512</button></div>
+<code class="cmd" id="hash2Out">—</code><button onclick="cpText(document.getElementById('hash2Out').textContent)">📋 কপি</button>
+<p class="small">MD5/SHA-1 শুধু শেখা/মিলিয়ে দেখার জন্য — পাসওয়ার্ড সংরক্ষণে নিরাপদ নয়।</p>
+
+<h3>🔐 AES এনক্রিপ্ট / ডিক্রিপ্ট (অফলাইন, এই ফোনেই)</h3>
+<input type="password" id="aesPass" placeholder="গোপন পাসওয়ার্ড (মনে রাখো, কোথাও পাঠানো হয় না)">
+<textarea id="aesIn" rows="3" style="width:100%" placeholder="লেখা বা এনক্রিপ্ট করা লেখা…"></textarea>
+<div class="row"><button onclick="aesEnc()">🔒 এনক্রিপ্ট</button><button onclick="aesDec()">🔓 ডিক্রিপ্ট</button></div>
+<code class="cmd" id="aesOut">—</code><button onclick="cpText(document.getElementById('aesOut').textContent)">📋 কপি</button>
+<p class="small">AES-256-GCM + PBKDF2 (WebCrypto)। পাসওয়ার্ড ভুলে গেলে ফেরত পাওয়া যাবে না।</p>
+
+<h3>🔤 Base64 / Hex</h3>
+<textarea id="b64In" rows="2" style="width:100%" placeholder="লেখা…"></textarea>
+<div class="row"><button onclick="b64(true)">Base64 এনকোড</button><button onclick="b64(false)">Base64 ডিকোড</button><button onclick="hex(true)">Hex এনকোড</button><button onclick="hex(false)">Hex ডিকোড</button></div>
+<code class="cmd" id="b64Out">—</code><button onclick="cpText(document.getElementById('b64Out').textContent)">📋 কপি</button>
+
+<h3>🖥️ KeX ডেস্কটপ শর্টকাট</h3>
+<p class="small">১) Termux-এ <code>nethunter kex passwd</code> দিয়ে পাসওয়ার্ড সেট ২) <code>nethunter kex &amp;</code> চালু ৩) KeX অ্যাপে <b>localhost:5901</b> + পাসওয়ার্ড। বন্ধ: <code>nethunter kex stop</code></p>
+<div class="row"><button onclick="openKeX()">🖥️ KeX অ্যাপ খোলো</button>
+<button onclick="runTermux('nethunter kex &')">▶️ KeX সার্ভার চালু</button>
+<button onclick="runTermux('nethunter kex stop')">⏹️ KeX বন্ধ</button></div>
+
+<h3>🔊 বাংলা ভয়েস গাইড</h3>
+<p class="small">ধাপ বেছে ▶ শোনো চাপো। ফোনে বাংলা (bn-BD) ভয়েস থাকলে বাংলায় বলবে; না থাকলে ফোনের ডিফল্ট ভয়েসে পড়বে।</p>
+<select id="voiceStep" style="width:100%"></select>
+<div class="row"><button onclick="speakStep()">▶️ শোনো</button><button onclick="speechSynthesis.cancel()">⏹️ থামাও</button>
+<button onclick="speakAll()">🔊 সব ধাপ শোনো</button></div>
+</section>
+
+
+<section class="card" id="pro2Card" style="display:block;margin:12px"><h2>👑 PREMIUM ফিচার (v1.4.0)</h2>
+
+<h3>🛡️ সিকিউরিটি স্কোর (নিজের ডিভাইস)</h3>
+<div class="scoreBig" id="secScore">—</div>
+<div class="bar"><i id="secBar"></i></div>
+<p class="small" id="secTips"></p>
+<div class="row"><button onclick="secScoreCalc()">🔄 স্কোর হিসাব করো</button></div>
+<p class="small">স্কোর আসে সাইবার সিকিউরিটি চেকলিস্ট + ইনস্টল প্রস্তুতি থেকে — এই ফোনেই হিসাব হয়, কোথাও পাঠানো হয় না।</p>
+
+<h3>📶 WiFi সিগন্যাল মিটার (লাইভ গ্রাফ)</h3>
+<canvas id="wifiGraph" width="640" height="180"></canvas>
+<p class="small" id="wifiSigTxt">Android অ্যাপে আসল সিগন্যাল (dBm) লাইভ দেখাবে।</p>
+<div class="row"><button onclick="wifiMeterStart()">▶️ লাইভ চালু</button><button onclick="wifiMeterStop()">⏹️ বন্ধ</button></div>
+
+<h3>🔳 QR কোড বানাও / স্ক্যান গাইড</h3>
+<input type="text" id="qrIn" placeholder="লিংক/লেখা (গোপন তথ্য দিও না — অনলাইন QR সার্ভিসে যাবে)">
+<div class="row"><button onclick="qrGen()">🔳 QR বানাও</button><button onclick="qrScan()">📷 স্ক্যান (ক্যামেরা)</button></div>
+<div id="qrOut" style="text-align:center;margin-top:8px"></div>
+<p class="small">⚠️ QR স্ক্যানে পাওয়া লিংক খোলার আগে ঠিকানা মিলিয়ে দেখো — অচেনা QR থেকে ফিশিং/প্রতারণা হতে পারে। ব্যাংক/OTP পেজ হলে সঙ্গে সঙ্গে বন্ধ করো।</p>
+
+<h3>📁 ফাইল হ্যাশ যাচাই (SHA-256)</h3>
+<input type="file" id="fileHashIn">
+<input type="text" id="fileHashExp" placeholder="আশা করা SHA-256 (থাকলে মিলিয়ে দেখবে)">
+<div class="row"><button onclick="fileHash()">🧮 হ্যাশ বের করো</button></div>
+<code class="cmd" id="fileHashOut">—</code>
+<p class="small">ডাউনলোড করা ফাইল/ISO আসল কিনা যাচাই করতে অফিসিয়াল সাইটের হ্যাশের সাথে মেলাও। ফাইল কোথাও আপলোড হয় না।</p>
+
+<h3>🎓 Linux কুইজ (লেভেল + পয়েন্ট)</h3>
+<p class="small" id="quizMeta"></p>
+<div id="quizBox"></div>
+<div class="row"><button onclick="quizStart()">▶️ কুইজ শুরু</button></div>
+
+<h3>📚 বাংলা সাইবার কোর্স (ধাপে ধাপে)</h3>
+<details class="lesson"><summary>মডিউল ১: Linux বেসিক</summary><p>pwd (কোথায় আছি), ls (ফাইল তালিকা), cd (ফোল্ডার বদল), cat (ফাইল পড়া), mkdir/touch (বানানো), rm সাবধানে। Kali-তে প্রতিদিন ১০ মিনিট প্র্যাকটিস করো।</p><label class="chk"><input type="checkbox" data-k="course1"><span>✅ শেষ করেছি</span></label></details>
+<details class="lesson"><summary>মডিউল ২: নেটওয়ার্ক বেসিক</summary><p>IP, DNS, পোর্ট কী; ping/dig/curl দিয়ে নিজের নেটওয়ার্ক বোঝা; রাউটার সুরক্ষা WPA2/WPA3, WPS বন্ধ, ডিফল্ট পাসওয়ার্ড বদল।</p><label class="chk"><input type="checkbox" data-k="course2"><span>✅ শেষ করেছি</span></label></details>
+<details class="lesson"><summary>মডিউল ৩: অ্যাকাউন্ট সুরক্ষা</summary><p>আলাদা লম্বা পাসওয়ার্ড, 2FA, OTP কাউকে নয়, ফিশিং চেনা, অফিসিয়াল অ্যাপ থেকে লগইন।</p><label class="chk"><input type="checkbox" data-k="course3"><span>✅ শেষ করেছি</span></label></details>
+<details class="lesson"><summary>মডিউল ৪: Ethical Hacking পথ</summary><p>শুধু নিজের ল্যাব/CTF/লিখিত অনুমতিতে। TryHackMe/HackTheBox-এর ফ্রি রুম, নিজের রাউটার-ফোনে প্র্যাকটিস, রিপোর্ট লেখা শেখো।</p><label class="chk"><input type="checkbox" data-k="course4"><span>✅ শেষ করেছি</span></label></details>
+
+<h3>📴 অফলাইন মোড</h3>
+<p class="small" id="offlineTxt">Android অ্যাপ পুরোপুরি অফলাইনে চলে (সব গাইড/টুল অ্যাপের ভিতরে)। ওয়েব সংস্করণে একবার খুললে Service Worker ক্যাশে রেখে দেয় — ইন্টারনেট ছাড়াও খুলবে।</p>
+
+<h3>🧩 হোম স্ক্রিন উইজেট</h3>
+<p class="small">Android অ্যাপ ইনস্টল থাকলে: হোম স্ক্রিনে লং-প্রেস → Widgets → <b>CTH Kali</b> বেছে নাও। উইজেটে ব্যাটারি % দেখাবে, ট্যাপ করলে অ্যাপ খুলবে।</p>
+</section>
+
 <section class="card" id="powerCard" style="display:block;margin:12px"><h2 data-bn="🔋 পাওয়ার তথ্য (ব্যাটারি)" data-en="🔋 Power info (battery)"></h2>
 <div class="battBar"><i id="battFill"></i></div><div id="powerOut">…</div>
 <div class="row" style="margin-top:10px"><button onclick="powerInfo()">🔄 <span data-bn="আবার দেখো" data-en="Refresh"></span></button></div>
@@ -278,7 +402,7 @@ nethunter kex &</code><button onclick="cp(this)">📋 কপি</button>
 <div class="logoWrap"><svg viewBox="0 0 100 100" style="width:72px;height:72px"><path d="M50 5 L85 20 V50 C85 75 68 88 50 97 C32 88 15 75 15 50 V20Z" fill="#03170d" stroke="#00ff88" stroke-width="3"/><path d="M30 38 Q50 15 70 38 L64 68 Q50 78 36 68Z" fill="#0a2e1a" stroke="#00e5ff"/><circle class="eye" cx="42" cy="48" r="4" fill="#00ff88"/><circle class="eye" cx="58" cy="48" r="4" fill="#00ff88"/><path d="M38 64 Q50 70 62 64" stroke="#ff2d55" stroke-width="3" fill="none"/><text x="50" y="90" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">KALI</text></svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
-<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.2.0</b> · CTH KALI NON-ROOT</p>
+<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.4.0</b> · CTH KALI NON-ROOT</p>
 <div class="row" style="justify-content:center">
 <button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')">🐙 GitHub</button>
 <button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')">🌐 Portfolio</button>
@@ -453,7 +577,9 @@ function powerInfo(){var o=document.getElementById('powerOut'),fill=document.get
   }).catch(function(){o.textContent=lang==='bn'?'⚠️ এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':'⚠️ Battery info unavailable in this browser. Use the Android app.'});}
  else{o.textContent=lang==='bn'?'⚠️ এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':'⚠️ Battery info unavailable in this browser. The Android app shows full info.'}}
 /* ===== Developer: update check (honest) ===== */
-var APP_VERSION='1.2.0';
+var APP_VERSION='1.4.0';
+function cmpVer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
+ for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
 function checkUpdate(){var o=document.getElementById('updOut');
  o.textContent=lang==='bn'?'🔄 GitHub-এ আপডেট দেখছি…':'🔄 Checking GitHub…';
  var ctrl=('AbortController' in window)?new AbortController():null;
@@ -463,7 +589,7 @@ function checkUpdate(){var o=document.getElementById('updOut');
    if(r.status===404){o.textContent=lang==='bn'?'ℹ️ এখনো কোনো রিলিজ প্রকাশ হয়নি (রিপো/রিলিজ তৈরি বাকি)। তোমার সংস্করণ v'+APP_VERSION+' — এটাই সর্বশেষ।':'ℹ️ No release published yet. Your version v'+APP_VERSION+' is the latest.';return null}
    if(!r.ok)throw new Error(r.status);return r.json()})
  .then(function(j){if(!j)return;var tag=(j.tag_name||'').replace(/^v/,'');
-   o.textContent=(tag&&tag!==APP_VERSION)
+   o.textContent=(tag&&cmpVer(tag,APP_VERSION)>0)
     ?((lang==='bn'?'🆕 নতুন সংস্করণ আছে: v':'🆕 New version: v')+tag+'\n'+(j.html_url||''))
     :((lang==='bn'?'✅ তুমি সর্বশেষ সংস্করণেই আছো: v':'✅ You are on the latest: v')+APP_VERSION);})
  .catch(function(){o.textContent=lang==='bn'?'⚠️ আপডেট চেক করা গেল না (ইন্টারনেট নেই বা GitHub পৌঁছানো যাচ্ছে না)। তোমার সংস্করণ v'+APP_VERSION:'⚠️ Could not check (offline or GitHub unreachable). Your version v'+APP_VERSION});}
@@ -486,5 +612,220 @@ function checkUpdate(){var o=document.getElementById('updOut');
  applySettings();powerInfo();
  setInterval(function(){if(!document.hidden)powerInfo()},30000);
 })();
+</script>
+
+<script>
+/* ===== v1.3.0 PRO features ===== */
+function runTermux(cmd){var o=document.getElementById('termuxOut');
+ if(window.CTHNative&&CTHNative.runInTermux){try{o.textContent=CTHNative.runInTermux(cmd);return}catch(e){o.textContent='Error: '+e;return}}
+ cpText(cmd);o.textContent='⚠️ ব্রাউজারে সরাসরি Termux-এ পাঠানো যায় না — কমান্ড কপি করেছি, Termux খুলে পেস্ট করো:\n'+cmd}
+function openKeX(){var o=document.getElementById('termuxOut');
+ if(window.CTHNative&&CTHNative.openKeX){try{o.textContent=CTHNative.openKeX();return}catch(e){}}
+ o.textContent='🖥️ NetHunter KeX অ্যাপ খোলো (F-Droid/Kali Store থেকে ইনস্টল)। আগে Termux-এ: nethunter kex & তারপর localhost:5901 + পাসওয়ার্ড।'}
+window.onNetResult=function(t){document.getElementById('netOut').textContent=t};
+function netScan(){var o=document.getElementById('netOut');
+ if(!document.getElementById('ownNet').checked){o.textContent='⚠️ আগে নিশ্চিত করো এটা তোমার নিজের WiFi — উপরের বাক্সে টিক দাও। অন্যের নেটওয়ার্ক স্ক্যান করা যাবে না।';return}
+ if(window.CTHNative&&CTHNative.networkScan){o.textContent=CTHNative.networkScan();return}
+ o.textContent='⚠️ নেটওয়ার্ক স্ক্যান Android অ্যাপে কাজ করবে। Kali-তে নিজের নেটওয়ার্কে: nmap -sn 192.168.1.0/24'}
+function portCheck(){var o=document.getElementById('netOut'),h=document.getElementById('portHost').value.trim(),pl=document.getElementById('portList').value.trim();
+ if(!h){o.textContent='✍️ নিজের ডিভাইস/সার্ভারের IP বা ডোমেইন দাও।';return}
+ if(window.CTHNative&&CTHNative.portCheck){o.textContent=CTHNative.portCheck(h,pl);return}
+ o.textContent='⚠️ পোর্ট চেক Android অ্যাপে কাজ করবে (ব্রাউজার socket খুলতে পারে না)। Kali-তে: nmap -p '+pl+' '+h}
+function dnsLookup(){var o=document.getElementById('netOut'),h=document.getElementById('dnsHost').value.trim().replace(/^https?:\/\//,'').split('/')[0];
+ if(!h){o.textContent='✍️ ডোমেইন দাও।';return}
+ if(window.CTHNative&&CTHNative.dnsLookup){o.textContent=CTHNative.dnsLookup(h);return}
+ o.textContent='🌐 DNS দেখছি (DoH): '+h+' …';
+ fetch('https://dns.google/resolve?name='+encodeURIComponent(h)+'&type=A').then(r=>r.json()).then(j=>{
+  var a=(j.Answer||[]).map(x=>'• '+x.data+'  (TTL '+x.TTL+')').join('\n');
+  o.textContent='🌐 DNS A: '+h+'\n'+(a||'কোনো A রেকর্ড নেই')+'\nMX/TXT-এর জন্য Kali-তে: dig '+h+' MX';
+ }).catch(()=>{o.textContent='❌ DNS ব্যর্থ (ইন্টারনেট?)। Kali-তে: dig '+h})}
+function whoisLookup(){var o=document.getElementById('netOut'),h=document.getElementById('dnsHost').value.trim();
+ if(!h){o.textContent='✍️ ডোমেইন দাও।';return}
+ if(window.CTHNative&&CTHNative.whoisLookup){o.textContent=CTHNative.whoisLookup(h);return}
+ o.textContent='⚠️ WHOIS socket ব্রাউজারে হয় না। Kali-তে: whois '+h+'\nঅথবা ওয়েব: https://lookup.icann.org/rdap/domain/'+h}
+/* installer */
+const INSTALLERS=[
+['nmap','নিজের নেটওয়ার্ক স্ক্যান','sudo apt install -y nmap'],
+['whois','ডোমেইন তথ্য','sudo apt install -y whois'],
+['dig (dnsutils)','DNS রেকর্ড','sudo apt install -y dnsutils'],
+['curl','ওয়েব হেডার/স্ট্যাটাস','sudo apt install -y curl'],
+['openssl','SSL সার্টিফিকেট যাচাই','sudo apt install -y openssl'],
+['python3 + pip','স্ক্রিপ্টিং শেখা','sudo apt install -y python3 python3-pip'],
+['git','কোড/রিপো','sudo apt install -y git'],
+['net-tools','ifconfig/netstat','sudo apt install -y net-tools'],
+['traceroute','নেটওয়ার্ক রুট','sudo apt install -y traceroute'],
+['sqlmap','শুধু নিজের/ল্যাব সাইটে শেখা','sudo apt install -y sqlmap'],
+['john','নিজের হ্যাশ/CTF শেখা','sudo apt install -y john'],
+['hashcat','নিজের হ্যাশ/CTF (ফোনে ধীর)','sudo apt install -y hashcat'],
+['সব আপডেট','apt update + upgrade','sudo apt update && sudo apt upgrade -y']];
+function renderInst(){var q=(document.getElementById('instSearch').value||'').toLowerCase();
+ document.getElementById('instList').innerHTML=INSTALLERS.filter(t=>(t[0]+t[1]).toLowerCase().includes(q)).map(t=>
+ '<div class="tool"><b>'+t[0]+'</b><p>'+t[1]+'</p><code class="cmd">'+t[2]+'</code>'+
+ '<button onclick="cpText(this.previousElementSibling.textContent)">📋 কপি</button> '+
+ '<button onclick="runTermux(this.parentElement.querySelector(\'code.cmd\').textContent)">▶️ Termux-এ চালাও</button></div>').join('')||'<p>—</p>'}
+document.getElementById('instSearch').oninput=renderInst;renderInst();
+/* password generator */
+function genPw(){var len=+document.getElementById('pwLen').value,sym=document.getElementById('pwSym').checked;
+ var cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'+(sym?'!@#$%^&*()-_=+':'');
+ var a=new Uint32Array(len);crypto.getRandomValues(a);
+ document.getElementById('genPwOut').textContent=[...a].map(x=>cs[x%cs.length]).join('')}
+/* MD5 (pure JS, learning/checksum only) */
+function md5cycle(x,k){var a=x[0],b=x[1],c=x[2],d=x[3];
+ function ff(a,b,c,d,x,s,t){a=(a+((b&c)|(~b&d))+x+t)|0;return ((a<<s)|(a>>>(32-s)))+b|0}
+ function gg(a,b,c,d,x,s,t){a=(a+((b&d)|(c&~d))+x+t)|0;return ((a<<s)|(a>>>(32-s)))+b|0}
+ function hh(a,b,c,d,x,s,t){a=(a+(b^c^d)+x+t)|0;return ((a<<s)|(a>>>(32-s)))+b|0}
+ function ii(a,b,c,d,x,s,t){a=(a+(c^(b|~d))+x+t)|0;return ((a<<s)|(a>>>(32-s)))+b|0}
+ a=ff(a,b,c,d,k[0],7,-680876936);d=ff(d,a,b,c,k[1],12,-389564586);c=ff(c,d,a,b,k[2],17,606105819);b=ff(b,c,d,a,k[3],22,-1044525330);
+ a=ff(a,b,c,d,k[4],7,-176418897);d=ff(d,a,b,c,k[5],12,1200080426);c=ff(c,d,a,b,k[6],17,-1473231341);b=ff(b,c,d,a,k[7],22,-45705983);
+ a=ff(a,b,c,d,k[8],7,1770035416);d=ff(d,a,b,c,k[9],12,-1958414417);c=ff(c,d,a,b,k[10],17,-42063);b=ff(b,c,d,a,k[11],22,-1990404162);
+ a=ff(a,b,c,d,k[12],7,1804603682);d=ff(d,a,b,c,k[13],12,-40341101);c=ff(c,d,a,b,k[14],17,-1502002290);b=ff(b,c,d,a,k[15],22,1236535329);
+ a=gg(a,b,c,d,k[1],5,-165796510);d=gg(d,a,b,c,k[6],9,-1069501632);c=gg(c,d,a,b,k[11],14,643717713);b=gg(b,c,d,a,k[0],20,-373897302);
+ a=gg(a,b,c,d,k[5],5,-701558691);d=gg(d,a,b,c,k[10],9,38016083);c=gg(c,d,a,b,k[15],14,-660478335);b=gg(b,c,d,a,k[4],20,-405537848);
+ a=gg(a,b,c,d,k[9],5,568446438);d=gg(d,a,b,c,k[14],9,-1019803690);c=gg(c,d,a,b,k[3],14,-187363961);b=gg(b,c,d,a,k[8],20,1163531501);
+ a=gg(a,b,c,d,k[13],5,-1444681467);d=gg(d,a,b,c,k[2],9,-51403784);c=gg(c,d,a,b,k[7],14,1735328473);b=gg(b,c,d,a,k[12],20,-1926607734);
+ a=hh(a,b,c,d,k[5],4,-378558);d=hh(d,a,b,c,k[8],11,-2022574463);c=hh(c,d,a,b,k[11],16,1839030562);b=hh(b,c,d,a,k[14],23,-35309556);
+ a=hh(a,b,c,d,k[1],4,-1530992060);d=hh(d,a,b,c,k[4],11,1272893353);c=hh(c,d,a,b,k[7],16,-155497632);b=hh(b,c,d,a,k[10],23,-1094730640);
+ a=hh(a,b,c,d,k[13],4,681279174);d=hh(d,a,b,c,k[0],11,-358537222);c=hh(c,d,a,b,k[3],16,-722521979);b=hh(b,c,d,a,k[6],23,76029189);
+ a=hh(a,b,c,d,k[9],4,-640364487);d=hh(d,a,b,c,k[12],11,-421815835);c=hh(c,d,a,b,k[15],16,530742520);b=hh(b,c,d,a,k[2],23,-995338651);
+ a=ii(a,b,c,d,k[0],6,-198630844);d=ii(d,a,b,c,k[7],10,1126891415);c=ii(c,d,a,b,k[14],15,-1416354905);b=ii(b,c,d,a,k[5],21,-57434055);
+ a=ii(a,b,c,d,k[12],6,1700485571);d=ii(d,a,b,c,k[3],10,-1894986606);c=ii(c,d,a,b,k[10],15,-1051523);b=ii(b,c,d,a,k[1],21,-2054922799);
+ a=ii(a,b,c,d,k[8],6,1873313359);d=ii(d,a,b,c,k[15],10,-30611744);c=ii(c,d,a,b,k[6],15,-1560198380);b=ii(b,c,d,a,k[13],21,1309151649);
+ a=ii(a,b,c,d,k[4],6,-145523070);d=ii(d,a,b,c,k[11],10,-1120210379);c=ii(c,d,a,b,k[2],15,718787259);b=ii(b,c,d,a,k[9],21,-343485551);
+ x[0]=(x[0]+a)|0;x[1]=(x[1]+b)|0;x[2]=(x[2]+c)|0;x[3]=(x[3]+d)|0}
+function md5hex(str){var bytes=new TextEncoder().encode(str),n=bytes.length;
+ var words=[];for(var i=0;i<n;i++)words[i>>2]|=bytes[i]<<((i%4)*8);
+ words[n>>2]|=0x80<<((n%4)*8);
+ var lenWords=((n+8)>>6<<4)+14;words[lenWords]=n*8;
+ var x=[1732584193,-271733879,-1732584194,271733878];
+ for(var j=0;j<words.length;j+=16){var k=[];for(var t=0;t<16;t++)k[t]=words[j+t]|0;md5cycle(x,k)}
+ return x.map(v=>[0,8,16,24].map(sh=>((v>>sh)&255).toString(16).padStart(2,'0')).join('')).join('')}
+async function doHash2(algo){var v=document.getElementById('hash2In').value;if(!v)return toast('✍️');
+ var o=document.getElementById('hash2Out');
+ if(algo==='MD5'){o.textContent=md5hex(v);return}
+ var buf=await crypto.subtle.digest(algo,new TextEncoder().encode(v));
+ o.textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+/* AES-GCM */
+function b64enc(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function b64dec(s){return Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0))}
+async function aesKey(pass,salt){var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aesEnc(){var pass=document.getElementById('aesPass').value,v=document.getElementById('aesIn').value,o=document.getElementById('aesOut');
+ if(!pass||!v){o.textContent='✍️ পাসওয়ার্ড আর লেখা দাও।';return}
+ try{var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var key=await aesKey(pass,salt);
+  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(v));
+  o.textContent=b64enc(salt)+'.'+b64enc(iv)+'.'+b64enc(ct)}catch(e){o.textContent='❌ '+e}}
+async function aesDec(){var pass=document.getElementById('aesPass').value,v=document.getElementById('aesIn').value.trim(),o=document.getElementById('aesOut');
+ if(!pass||!v){o.textContent='✍️ পাসওয়ার্ড আর এনক্রিপ্ট লেখা দাও।';return}
+ try{var parts=v.split('.');if(parts.length!==3)throw new Error('ফরম্যাট ঠিক নয় (salt.iv.cipher)');
+  var key=await aesKey(pass,b64dec(parts[0]));
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(parts[1])},key,b64dec(parts[2]));
+  o.textContent=new TextDecoder().decode(pt)}catch(e){o.textContent='❌ ডিক্রিপ্ট হয়নি — পাসওয়ার্ড ভুল বা লেখা নষ্ট।'}}
+/* base64 / hex */
+function b64(enc){var v=document.getElementById('b64In').value,o=document.getElementById('b64Out');
+ try{o.textContent=enc?b64enc(new TextEncoder().encode(v)):new TextDecoder().decode(b64dec(v))}catch(e){o.textContent='❌ '+e.message}}
+function hex(enc){var v=document.getElementById('b64In').value.trim(),o=document.getElementById('b64Out');
+ try{if(enc)o.textContent=[...new TextEncoder().encode(v)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ else{var clean=v.replace(/\s+/g,'');if(clean.length%2||/[^0-9a-f]/i.test(clean))throw new Error('Hex ঠিক নয়');
+  o.textContent=new TextDecoder().decode(Uint8Array.from(clean.match(/../g).map(h=>parseInt(h,16))))}}catch(e){o.textContent='❌ '+e.message}}
+/* Bangla voice guide */
+const VOICE_STEPS=[
+'ধাপ এক। ফোনে অন্তত চার থেকে ছয় গিগাবাইট ফাঁকা জায়গা রাখো। টারমাক্স অ্যাপটা এফ ড্রয়েড থেকে ইনস্টল করো।',
+'ধাপ দুই। টারমাক্স খুলে স্টোরেজ পারমিশন দাও। তারপর আপডেট করে ডব্লিউ গেট ইনস্টল করো।',
+'ধাপ তিন। নেট হান্টার রুটলেস ইনস্টলার ডাউনলোড করে চালাও। জায়গা কম হলে মিনিমাল বেছে নাও।',
+'ধাপ চার। ইনস্টল শেষ হলে নেট হান্টার লিখে কালিতে ঢোকো। প্রম্পটে কালি দেখালে সফল।',
+'ধাপ পাঁচ। ডেস্কটপ চাইলে কে এক্স পাসওয়ার্ড সেট করে সার্ভার চালাও। তারপর কে এক্স অ্যাপে লোকাল হোস্ট পাঁচ হাজার নয়শো একে কানেক্ট করো।',
+'মনে রাখো। রুট আর বিশেষ কার্নেল ছাড়া ওয়াইফাই মনিটর মোড চলবে না। শুধু নিজের ডিভাইস আর নিজের নেটওয়ার্কে শেখো।'];
+(function(){var sel=document.getElementById('voiceStep');
+ VOICE_STEPS.forEach(function(t,i){var op=document.createElement('option');op.value=i;op.textContent='ধাপ '+(i+1)+': '+t.slice(0,42)+'…';sel.appendChild(op)})})();
+function speakText(t){if(!('speechSynthesis' in window)){toast('⚠️ এই ফোনে ভয়েস নেই');return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.92;
+ var v=speechSynthesis.getVoices().find(x=>/^bn/i.test(x.lang));if(v)u.voice=v;
+ speechSynthesis.speak(u)}
+function speakStep(){speakText(VOICE_STEPS[+document.getElementById('voiceStep').value])}
+function speakAll(){speakText(VOICE_STEPS.join(' '))}
+/* auto update check (max once/day, notify only if newer) */
+(function(){try{var last=+localStorage.getItem('cthKaliUpdChk')||0;
+ if(Date.now()-last<86400000)return;localStorage.setItem('cthKaliUpdChk',Date.now());
+ fetch('https://api.github.com/repos/mehebubhasanshimul/cth-kali-nonroot/releases/latest')
+ .then(r=>r.ok?r.json():null).then(j=>{if(!j)return;var tag=(j.tag_name||'').replace(/^v/,'');
+  if(tag&&cmpVer(tag,APP_VERSION)>0){toast('🆕 নতুন সংস্করণ v'+tag+' আছে');
+   var o=document.getElementById('updOut');if(o)o.textContent='🆕 নতুন সংস্করণ v'+tag+'\n'+(j.html_url||'')}}).catch(()=>{})}catch(e){}})();
+</script>
+
+<script>
+/* ===== v1.4.0 premium ===== */
+function secScoreCalc(){var sec=['sec1','sec2','sec3','sec4','sec5','sec6'];
+ var done=sec.filter(k=>saved[k]).length;
+ var course=['course1','course2','course3','course4'].filter(k=>saved[k]).length;
+ var score=Math.round(done/sec.length*80+course/4*20);
+ document.getElementById('secScore').textContent=score+'/100';
+ var bar=document.getElementById('secBar');bar.style.width=score+'%';
+ bar.style.background=score>=80?'#22c55e':score>=50?'#eab308':'#ef4444';
+ var tips=[];if(!saved.sec1)tips.push('স্ক্রিন লক চালু করো');if(!saved.sec2)tips.push('2FA চালু করো');
+ if(!saved.sec3)tips.push('আলাদা পাসওয়ার্ড ব্যবহার করো');if(!saved.sec6)tips.push('ব্যাকআপ রাখো');
+ document.getElementById('secTips').textContent=score>=80?'🎉 দারুণ! সুরক্ষা ভালো অবস্থায়।':
+  'উন্নতির জায়গা: '+(tips.join(', ')||'কোর্স মডিউল শেষ করো')+' (নিচের সাইবার সিকিউরিটি চেকলিস্টে টিক দিলে স্কোর বাড়বে)'}
+var wifiTimer=0,wifiData=[];
+function wifiMeterStart(){wifiMeterStop();
+ if(!(window.CTHNative&&CTHNative.wifiSignal)){document.getElementById('wifiSigTxt').textContent='⚠️ লাইভ সিগন্যাল Android অ্যাপে পাওয়া যাবে (ব্রাউজারে WiFi dBm পড়া যায় না)।';return}
+ var tick=function(){if(document.hidden)return;try{var j=JSON.parse(CTHNative.wifiSignal());
+  wifiData.push(j.rssi);if(wifiData.length>40)wifiData.shift();
+  var c=document.getElementById('wifiGraph'),x=c.getContext('2d');
+  x.clearRect(0,0,c.width,c.height);x.strokeStyle='#00ff88';x.lineWidth=3;x.beginPath();
+  wifiData.forEach(function(v,i){var px=i/(39)*c.width,py=c.height-((v+100)/70)*c.height;
+   i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  var q=j.rssi>=-50?'চমৎকার':j.rssi>=-65?'ভালো':j.rssi>=-75?'মোটামুটি':'দুর্বল';
+  document.getElementById('wifiSigTxt').textContent='📶 '+(j.ssid||'WiFi')+' · '+j.rssi+' dBm ('+q+') · '+j.linkSpeed+' Mbps · '+j.frequency+' MHz';
+ }catch(e){}};
+ tick();wifiTimer=setInterval(tick,2000)}
+function wifiMeterStop(){if(wifiTimer)clearInterval(wifiTimer);wifiTimer=0}
+function qrGen(){var v=document.getElementById('qrIn').value.trim(),o=document.getElementById('qrOut');
+ if(!v){o.textContent='✍️ লিংক/লেখা দাও।';return}
+ o.innerHTML='<img alt="QR" width="220" height="220" style="background:#fff;padding:8px;border-radius:12px" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(v)+'"><p class="small">ইন্টারনেট লাগবে QR বানাতে। গোপন তথ্য QR-এ দিও না।</p>'}
+function qrScan(){var o=document.getElementById('qrOut');
+ if(window.CTHNative&&CTHNative.openCamera){o.textContent=CTHNative.openCamera();return}
+ o.textContent='📷 ফোনের ক্যামেরা অ্যাপ খুলে QR-এর দিকে ধরো। লিংক খোলার আগে ঠিকানা যাচাই করো।'}
+async function fileHash(){var f=document.getElementById('fileHashIn').files[0],o=document.getElementById('fileHashOut');
+ if(!f){o.textContent='✍️ ফাইল বেছে নাও।';return}
+ o.textContent='⏳ হিসাব হচ্ছে… ('+(f.size/1048576).toFixed(1)+' MB)';
+ try{var buf=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+  var h=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  var exp=document.getElementById('fileHashExp').value.trim().toLowerCase();
+  o.textContent=h+(exp?(exp===h?'\n✅ মিলেছে — ফাইল ঠিক আছে':'\n❌ মেলেনি — ফাইল বদলানো/নষ্ট হতে পারে, অফিসিয়াল জায়গা থেকে আবার নামাও'):'');
+ }catch(e){o.textContent='❌ '+e}}
+const QUIZ=[
+['pwd কমান্ড কী করে?',['ফাইল মোছে','বর্তমান ফোল্ডার দেখায়','পাসওয়ার্ড বদলায়'],1],
+['ls -la মানে?',['লুকানোসহ সব ফাইল বিস্তারিত','শুধু ফোল্ডার','ফাইল কপি'],0],
+['DNS-এর কাজ?',['ডোমেইনকে IP-তে বদলানো','WiFi বাড়ানো','ভাইরাস মোছা'],0],
+['শক্তিশালী পাসওয়ার্ড কোনটা?',['12345678','জন্মতারিখ','লম্বা আলাদা পাসওয়ার্ড + 2FA'],2],
+['nmap দিয়ে নিজের নেটওয়ার্কে কী দেখা যায়?',['অন্যের পাসওয়ার্ড','কোন ডিভাইস/পোর্ট খোলা','ইন্টারনেট ফ্রি'],1],
+['HTTPS-এর S মানে?',['Speed','Secure (এনক্রিপ্টেড)','Server'],1],
+['chmod দিয়ে কী হয়?',['ফাইল পারমিশন বদল','ডাউনলোড','স্ক্রিনশট'],0],
+['ফিশিং চেনার উপায়?',['তাড়াহুড়া + অদ্ভুত লিংক যাচাই','সব লিংকে ক্লিক','OTP দেওয়া'],0],
+['KeX কোন পোর্টে চলে (সাধারণত)?',['5901','80','22'],0],
+['Rootless NetHunter কীভাবে চলে?',['আসল VM','proot container (Termux-এ)','কার্নেল বদলে'],1],
+['SHA-256 হ্যাশের কাজ?',['ফাইল যাচাই (fingerprint)','পাসওয়ার্ড ফেরত','ফাইল ছোট করা'],0],
+['WPS কেন বন্ধ রাখবে?',['ধীর করে','নিরাপত্তা দুর্বলতা','ব্যাটারি খায়'],1]];
+var quizIdx=0,quizPts=+(localStorage.getItem('cthKaliQuizPts')||0);
+function quizMeta(){var lvl=quizPts>=100?'🏆 লেভেল ৩ (Pro)':quizPts>=50?'⭐ লেভেল ২':'🌱 লেভেল ১';
+ document.getElementById('quizMeta').textContent=lvl+' · পয়েন্ট: '+quizPts}
+function quizStart(){quizIdx=0;quizShow()}
+function quizShow(){var box=document.getElementById('quizBox');quizMeta();
+ if(quizIdx>=QUIZ.length){box.innerHTML='<p>🎉 কুইজ শেষ! মোট পয়েন্ট: <b>'+quizPts+'</b></p>';return}
+ var q=QUIZ[quizIdx];
+ box.innerHTML='<p><b>প্রশ্ন '+(quizIdx+1)+'/'+QUIZ.length+':</b> '+q[0]+'</p>'+
+  q[1].map(function(op,i){return '<button class="quizOpt" onclick="quizAns('+i+')">'+op+'</button>'}).join('')}
+function quizAns(i){var q=QUIZ[quizIdx],box=document.getElementById('quizBox');
+ if(i===q[2]){quizPts+=10;localStorage.setItem('cthKaliQuizPts',quizPts);
+  box.innerHTML='<p>✅ ঠিক! +১০ পয়েন্ট</p>'}
+ else box.innerHTML='<p>❌ ভুল। ঠিক উত্তর: <b>'+q[1][q[2]]+'</b></p>';
+ quizMeta();quizIdx++;setTimeout(quizShow,1400)}
+quizMeta();secScoreCalc();
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(function(b){
+ b.addEventListener('change',function(){setTimeout(secScoreCalc,50)})});
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+ navigator.serviceWorker.register('sw.js').then(function(){
+  var o=document.getElementById('offlineTxt');if(o)o.textContent+=' ✅ অফলাইন ক্যাশ চালু হয়েছে।'}).catch(function(){})}
 </script>
 </body></html>

@@ -14,6 +14,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import java.io.File
+import java.net.*
+import java.util.concurrent.*
 
 class MainActivity : AppCompatActivity() {
  private lateinit var web: WebView
@@ -50,6 +52,9 @@ class MainActivity : AppCompatActivity() {
  }
  private fun pushRoot(t: String) = runOnUiThread {
   web.evaluateJavascript("window.onRootResult && window.onRootResult(" + org.json.JSONObject.quote(t) + ")", null)
+ }
+ private fun pushNet(t: String) = runOnUiThread {
+  web.evaluateJavascript("window.onNetResult && window.onNetResult(" + org.json.JSONObject.quote(t) + ")", null)
  }
  private fun need(perms: Array<String>): Boolean {
   val missing = perms.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
@@ -182,6 +187,138 @@ class MainActivity : AppCompatActivity() {
     .put("plugged", plugged)
     .put("technology", i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY) ?: "")
     .toString()
+  }
+
+  @JavascriptInterface fun appVersion(): String = "1.4.0"
+  @JavascriptInterface fun runInTermux(cmd: String): String {
+   val c = cmd.trim()
+   if (c.isEmpty() || c.length > 500 || c.contains("\n")) return "❌ কমান্ড খালি/বেশি বড়/একাধিক লাইন — নিরাপত্তার জন্য এক লাইনের কমান্ড দাও।"
+   // Always copy first: guaranteed fallback if RUN_COMMAND permission is off.
+   try { val cm = getSystemService(ClipboardManager::class.java); cm.setPrimaryClip(ClipData.newPlainText("cmd", c)) } catch (_: Exception) {}
+   if (packageManager.getLaunchIntentForPackage("com.termux") == null)
+    return "❌ Termux ইনস্টল নেই। F-Droid থেকে Termux ইনস্টল করো।\n📋 কমান্ড কপি করে রেখেছি: $c"
+   return try {
+    val i = Intent("com.termux.RUN_COMMAND").apply {
+     setClassName("com.termux", "com.termux.app.RunCommandService")
+     putExtra("com.termux.RUN_COMMAND_PATH", "/data/data/com.termux/files/usr/bin/bash")
+     putExtra("com.termux.RUN_COMMAND_ARGUMENTS", arrayOf("-c", c))
+     putExtra("com.termux.RUN_COMMAND_WORKDIR", "/data/data/com.termux/files/home")
+     putExtra("com.termux.RUN_COMMAND_BACKGROUND", false)
+     putExtra("com.termux.RUN_COMMAND_SESSION_ACTION", "0")
+    }
+    startService(i)
+    "▶️ Termux-এ পাঠালাম: $c\n(📋 কপিও করা আছে। কিছু না হলে নিচের allow-external-apps সেটআপ করো, তারপর আবার চাপো — অথবা Termux খুলে পেস্ট করো।)"
+   } catch (e: Exception) {
+    "⚠️ Termux সরাসরি কমান্ড নেয়নি (${e.javaClass.simpleName})। সাধারণ কারণ: allow-external-apps বন্ধ।\n📋 কমান্ড কপি করা আছে — Termux খুলে পেস্ট করো, অথবা একবার এই সেটআপ করো:\nmkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties\nতারপর Termux পুরোপুরি বন্ধ করে আবার খোলো।"
+   }
+  }
+  @JavascriptInterface fun openKeX(): String {
+   for (pkg in listOf("com.offsec.nethunter.kex", "com.offsec.nethunter")) {
+    val i = packageManager.getLaunchIntentForPackage(pkg)
+    if (i != null) { startActivity(i); return "🖥️ NetHunter KeX খুললাম। আগে Termux-এ চালাও: nethunter kex &\nতারপর KeX-এ localhost:5901 + তোমার KeX পাসওয়ার্ড দিয়ে কানেক্ট করো।" }
+   }
+   return "❌ NetHunter KeX অ্যাপ পাওয়া যায়নি। F-Droid / Kali Store থেকে 'NetHunter KeX' ইনস্টল করো।\nতারপর Termux-এ: nethunter kex passwd (পাসওয়ার্ড সেট) → nethunter kex & → KeX অ্যাপে localhost:5901"
+  }
+  @JavascriptInterface fun networkScan(): String {
+   Thread {
+    try {
+     val wm = applicationContext.getSystemService(WifiManager::class.java)
+     @Suppress("DEPRECATION") val ipInt = wm.connectionInfo.ipAddress
+     if (ipInt == 0) { pushNet("❌ WiFi-তে যুক্ত নেই। নিজের WiFi-তে যুক্ত হয়ে আবার স্ক্যান করো।"); return@Thread }
+     val base = "${ipInt and 255}.${ipInt shr 8 and 255}.${ipInt shr 16 and 255}"
+     val myIp = "$base.${ipInt shr 24 and 255}"
+     pushNet("📡 নিজের নেটওয়ার্ক স্ক্যান চলছে: $base.0/24 (আমার IP $myIp)…")
+     val pool = Executors.newFixedThreadPool(32)
+     val found = ConcurrentLinkedQueue<String>()
+     val latch = CountDownLatch(254)
+     for (h in 1..254) {
+      val ip = "$base.$h"
+      pool.execute {
+       try {
+        val addr = InetAddress.getByName(ip)
+        if (addr.isReachable(450)) {
+         val name = try { addr.canonicalHostName } catch (_: Exception) { ip }
+         found.add(ip + if (name != ip) "  ($name)" else "" + if (ip == myIp) "  ← এই ফোন" else "")
+        }
+       } catch (_: Exception) {} finally { latch.countDown() }
+      }
+     }
+     latch.await(25, TimeUnit.SECONDS); pool.shutdownNow()
+     val arp = try { File("/proc/net/arp").readLines().drop(1).mapNotNull {
+       val f = it.trim().split(Regex("\\s+")); if (f.size >= 4 && f[3] != "00:00:00:00:00:00") f[0] to f[3] else null }.toMap()
+     } catch (_: Exception) { emptyMap() }
+     val sorted = found.sortedBy { it.substringBefore(" ").substringAfterLast(".").toIntOrNull() ?: 0 }
+     pushNet("📡 নিজের WiFi-তে পাওয়া ডিভাইস (${sorted.size}):\n" +
+      if (sorted.isEmpty()) "কিছু পাওয়া যায়নি — রাউটার client isolation চালু থাকতে পারে।"
+      else sorted.joinToString("\n") { ip -> "• $ip" + (arp[ip.substringBefore(" ")]?.let { "  MAC $it" } ?: "") } +
+      "\n\n⚠️ শুধু নিজের নেটওয়ার্ক। অচেনা ডিভাইস দেখলে রাউটার পাসওয়ার্ড বদলাও (WPA2/WPA3, WPS বন্ধ)। MAC সব ফোনে পাওয়া যায় না (Android সীমাবদ্ধতা)।")
+    } catch (e: Exception) { pushNet("❌ স্ক্যান ব্যর্থ: ${e.message}") }
+   }.start()
+   return "📡 স্ক্যান শুরু… ৫-১৫ সেকেন্ড লাগতে পারে"
+  }
+  @JavascriptInterface fun portCheck(host: String, portsCsv: String): String {
+   val h = host.trim()
+   if (!h.matches(Regex("[A-Za-z0-9.\\-]{1,253}"))) return "❌ ঠিকানা ঠিক নয়। শুধু নিজের ডিভাইস/সার্ভারের IP বা ডোমেইন দাও।"
+   val ports = portsCsv.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..65535 }.distinct().take(20)
+   if (ports.isEmpty()) return "❌ পোর্ট দাও, যেমন 22,80,443"
+   Thread {
+    val sb = StringBuilder("🔌 Port check: $h (শুধু নিজের/অনুমতিপ্রাপ্ত হোস্ট)\n")
+    for (port in ports) {
+     val t0 = System.currentTimeMillis()
+     val open = try { Socket().use { it.connect(InetSocketAddress(h, port), 900); true } } catch (_: Exception) { false }
+     sb.append(if (open) "✅ $port খোলা (${System.currentTimeMillis()-t0}ms)\n" else "— $port বন্ধ/সাড়া নেই\n")
+    }
+    sb.append("বন্ধ মানে ফায়ারওয়াল/সার্ভিস বন্ধ থাকতে পারে। অন্যের সিস্টেমে অনুমতি ছাড়া স্ক্যান কোরো না।")
+    pushNet(sb.toString())
+   }.start()
+   return "🔌 চেক চলছে: $h …"
+  }
+  @JavascriptInterface fun dnsLookup(host: String): String {
+   val h = host.trim().removePrefix("https://").removePrefix("http://").substringBefore("/")
+   if (!h.matches(Regex("[A-Za-z0-9.\\-]{1,253}"))) return "❌ ডোমেইন ঠিক নয়।"
+   Thread {
+    try {
+     val all = InetAddress.getAllByName(h)
+     pushNet("🌐 DNS: $h\n" + all.joinToString("\n") { "• ${it.hostAddress}  (${it.canonicalHostName})" } +
+      "\nMX/TXT/NS রেকর্ডের জন্য Kali-তে: dig $h MX")
+    } catch (e: Exception) { pushNet("❌ DNS পাওয়া যায়নি: $h (${e.message})") }
+   }.start()
+   return "🌐 DNS দেখছি: $h …"
+  }
+  @JavascriptInterface fun whoisLookup(domain: String): String {
+   val d = domain.trim().lowercase().removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore("/")
+   if (!d.matches(Regex("[a-z0-9.\\-]{3,253}"))) return "❌ ডোমেইন ঠিক নয়।"
+   Thread {
+    fun query(server: String, q: String): String = Socket().use { s ->
+     s.connect(InetSocketAddress(server, 43), 6000); s.soTimeout = 8000
+     s.getOutputStream().write((q + "\r\n").toByteArray())
+     s.getInputStream().bufferedReader().readText().take(7000)
+    }
+    try {
+     var out = query("whois.iana.org", d)
+     val refer = Regex("(?im)^refer:\\s*(\\S+)").find(out)?.groupValues?.get(1)
+     if (refer != null) { try { out = query(refer, d) } catch (_: Exception) {} }
+     val keep = out.lines().filter { l ->
+      l.matches(Regex("(?i)^(domain|registrar|creation date|created|expiry|registry expiry date|updated date|name server|status|registrant organization|registrant country|refer|organisation|org-name|country):.*"))
+     }.take(30)
+     pushNet("🔎 WHOIS: $d\n" + if (keep.isNotEmpty()) keep.joinToString("\n") else out.take(2500))
+    } catch (e: Exception) { pushNet("❌ WHOIS ব্যর্থ (${e.message})। Kali-তে চালাও: whois $d") }
+   }.start()
+   return "🔎 WHOIS দেখছি: $d …"
+  }
+
+  @JavascriptInterface fun wifiSignal(): String {
+   val wm = applicationContext.getSystemService(WifiManager::class.java)
+   if (!wm.isWifiEnabled) return org.json.JSONObject().put("rssi", -100).put("ssid", "").toString()
+   @Suppress("DEPRECATION") val i = wm.connectionInfo
+   return org.json.JSONObject().put("rssi", i.rssi).put("ssid", i.ssid ?: "")
+    .put("linkSpeed", i.linkSpeed).put("frequency", i.frequency).toString()
+  }
+  @JavascriptInterface fun openCamera(): String {
+   return try {
+    val i = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+    startActivity(i); "📷 ক্যামেরা খুললাম। QR স্ক্যানের জন্য ফোনের ক্যামেরা/QR স্ক্যানার অ্যাপ ব্যবহার করো — লিংক খোলার আগে ঠিকানা যাচাই করো (ফিশিং সতর্কতা)।"
+   } catch (e: Exception) { "❌ ক্যামেরা খোলা যায়নি: ${e.message}" }
   }
   @JavascriptInterface fun copyText(t: String): String {
    val cm = getSystemService(ClipboardManager::class.java)
