@@ -22,6 +22,8 @@ import android.net.ConnectivityManager
 import android.net.Uri
 import android.hardware.SensorManager
 import android.hardware.camera2.CameraManager
+import android.hardware.camera2.CameraCharacteristics
+import android.media.AudioManager
 import androidx.appcompat.app.AppCompatActivity
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
@@ -39,6 +41,7 @@ class MainActivity : AppCompatActivity() {
  @Volatile private var terminalProcess: java.lang.Process? = null
  @Volatile private var terminalWriter: BufferedWriter? = null
  @Volatile private var terminalRoot = false
+ @Volatile private var torchOn = false
  private val terminalLock = Any()
  @SuppressLint("SetJavaScriptEnabled")
  override fun onCreate(b: Bundle?) {
@@ -132,7 +135,7 @@ class MainActivity : AppCompatActivity() {
     env["HOME"] = filesDir.absolutePath
     env["TERM"] = "xterm-256color"
     env["PS1"] = "cth@kali:\\w\\$ "
-    env["CTH_KALI"] = "1.6.0"
+    env["CTH_KALI"] = "1.7.0"
     env["PATH"] = "/system/bin:/system/xbin:/vendor/bin:" + (env["PATH"] ?: "")
     val proc = pb.start()
     terminalProcess = proc
@@ -344,7 +347,7 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "1.6.0"
+  @JavascriptInterface fun appVersion(): String = "1.7.0"
   @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
   @JavascriptInterface fun terminalStop(): String {
    stopTerminalInternal(); pushTerminalState("⏹️ থামানো")
@@ -846,6 +849,122 @@ class MainActivity : AppCompatActivity() {
     } catch (e: Exception) { pushUpdate("❌ ডাউনলোড ব্যর্থ: ${e.message}\nইন্টারনেট দেখে আবার চেষ্টা করো।") }
    }.start()
    return "⬇️ আপডেট ডাউনলোড শুরু…"
+  }
+
+  // ---- v1.7 Phone control (own device, visible, user-tapped only) + connected apps hub ----
+  @JavascriptInterface fun listApps(query: String): String {
+   val q = query.trim().lowercase()
+   val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+   val seen = HashSet<String>(); val rows = mutableListOf<Pair<String,String>>()
+   try {
+    for (ri in packageManager.queryIntentActivities(main, 0)) {
+     val pkg = ri.activityInfo.packageName
+     if (!seen.add(pkg)) continue
+     val label = ri.loadLabel(packageManager).toString()
+     if (q.isEmpty() || label.lowercase().contains(q) || pkg.lowercase().contains(q)) rows.add(label to pkg)
+    }
+   } catch (_: Exception) {}
+   rows.sortBy { it.first.lowercase() }
+   val arr = org.json.JSONArray()
+   for ((label,pkg) in rows.take(150)) arr.put(org.json.JSONObject().put("label",label).put("pkg",pkg))
+   return arr.toString()
+  }
+  @JavascriptInterface fun launchApp(pkg: String): String {
+   if (!pkg.matches(Regex("[A-Za-z0-9_.]+"))) return "❌ প্যাকেজ নাম ঠিক নয়"
+   val i = packageManager.getLaunchIntentForPackage(pkg)
+    ?: return "❌ এই অ্যাপ খোলা যায় না (launcher নেই): $pkg"
+   return try { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); "🚀 খুললাম: $pkg" }
+    catch (e: Exception) { "❌ খোলা যায়নি: ${e.message}" }
+  }
+  @JavascriptInterface fun openPanel(key: String): String {
+   fun panel(action: String, fallback: String, ok: String): String {
+    if (Build.VERSION.SDK_INT >= 29) {
+     try { startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return ok } catch (_: Exception) {}
+    }
+    return openIntent(Intent(fallback), ok, "❌ প্যানেল খোলা গেল না। Settings থেকে যাও।")
+   }
+   return when (key) {
+    "wifi" -> panel(Settings.Panel.ACTION_WIFI, Settings.ACTION_WIFI_SETTINGS, "📶 WiFi প্যানেল খুললাম।")
+    "bluetooth" -> openIntent(Intent(Settings.ACTION_BLUETOOTH_SETTINGS), "🔵 Bluetooth সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Bluetooth।")
+    "airplane" -> openIntent(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS), "✈️ Airplane Mode সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Airplane mode।")
+    "dnd" -> openIntent(Intent("android.settings.ZEN_MODE_SETTINGS"), "🌙 Do Not Disturb সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Sound → Do Not Disturb।")
+    "battery" -> openIntent(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS), "🔋 Battery সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Battery।")
+    "storage" -> openIntent(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS), "💾 Storage সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Storage।")
+    "apps" -> openIntent(Intent(Settings.ACTION_APPLICATION_SETTINGS), "📦 App Manager খুললাম।", "❌ খোলা গেল না। Settings → Apps।")
+    "brightness" -> openIntent(Intent(Settings.ACTION_DISPLAY_SETTINGS), "☀️ Display/Brightness সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Display।")
+    "sound" -> openIntent(Intent(Settings.ACTION_SOUND_SETTINGS), "🔊 Sound সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Sound।")
+    "location" -> openIntent(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), "📍 Location সেটিংস খুললাম।", "❌ খোলা গেল না। Settings → Location।")
+    else -> "❌ অজানা প্যানেল"
+   }
+  }
+  @JavascriptInterface fun volumeControl(action: String): String {
+   return try {
+    val am = getSystemService(AudioManager::class.java)
+    when (action) {
+     "up" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI)
+     "down" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI)
+     "mute" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, AudioManager.FLAG_SHOW_UI)
+     else -> return "❌ অজানা ভলিউম কাজ"
+    }
+    val cur = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+    val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+    val pct = if (max > 0) cur * 100 / max else 0
+    "🔊 মিডিয়া ভলিউম: $pct% ($cur/$max)" + if (am.isStreamMute(AudioManager.STREAM_MUSIC)) " · 🔇 Mute" else ""
+   } catch (e: Exception) { "❌ ভলিউম বদলানো যায়নি: ${e.message}" }
+  }
+  @JavascriptInterface fun flashlightToggle(): String {
+   return try {
+    val cm = getSystemService(CameraManager::class.java)
+    var camId: String? = null
+    for (id in cm.cameraIdList) {
+     val ch = cm.getCameraCharacteristics(id)
+     if (ch.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true) { camId = id; break }
+    }
+    if (camId == null) return "❌ এই ফোনে ফ্ল্যাশলাইট পাওয়া যায়নি।"
+    torchOn = !torchOn
+    cm.setTorchMode(camId, torchOn)
+    if (torchOn) "🔦 ফ্ল্যাশলাইট জ্বলছে। বন্ধ করতে আবার চাপো।" else "🔦 ফ্ল্যাশলাইট বন্ধ।"
+   } catch (e: Exception) { torchOn = false; "❌ ফ্ল্যাশলাইট চালু হয়নি: ${e.message}\nক্যামেরা অন্য অ্যাপে খোলা থাকলে বন্ধ করে চেষ্টা করো।" }
+  }
+  @JavascriptInterface fun powerAction(key: String): String {
+   val cmd = when (key) { "reboot" -> "reboot"; "poweroff" -> "reboot -p"; else -> return "❌ অজানা পাওয়ার কাজ" }
+   if (suPaths().isEmpty()) return "🔒 রুট নেই — অ্যাপ থেকে Reboot/Power Off হবে না। ফোনের পাওয়ার বাটন চেপে ধরো।"
+   Thread { pushTools(runSu(cmd, 10)) }.start()
+   return "⏻ রুট কমান্ড পাঠাচ্ছি: $cmd — Magisk পপআপ এলে Grant দাও।"
+  }
+  private fun connectedPkgs(): Map<String,List<String>> = mapOf(
+   "termux" to listOf("com.termux"),
+   "kex" to listOf("com.offsec.nethunter.kex"),
+   "nethunter" to listOf("com.offsec.nethunter"),
+   "magisk" to listOf("com.topjohnwu.magisk"),
+   "shizuku" to listOf("moe.shizuku.privileged.api"),
+   "bugjaeger" to listOf("eu.sisik.hackendebug")
+  )
+  private fun connectedLinks(): Map<String,String> = mapOf(
+   "termux" to "https://f-droid.org/packages/com.termux/",
+   "kex" to "https://store.nethunter.com/",
+   "nethunter" to "https://store.nethunter.com/",
+   "magisk" to "https://github.com/topjohnwu/Magisk/releases",
+   "shizuku" to "https://shizuku.rikka.app/",
+   "bugjaeger" to "https://play.google.com/store/apps/details?id=eu.sisik.hackendebug"
+  )
+  @JavascriptInterface fun connectedStatus(): String {
+   val o = org.json.JSONObject()
+   for ((k,pkgs) in connectedPkgs()) {
+    o.put(k, pkgs.any { packageManager.getLaunchIntentForPackage(it) != null })
+   }
+   return o.toString()
+  }
+  @JavascriptInterface fun openConnected(key: String): String {
+   val pkgs = connectedPkgs()[key] ?: return "❌ অজানা অ্যাপ"
+   for (pkg in pkgs) {
+    val i = packageManager.getLaunchIntentForPackage(pkg)
+    if (i != null) {
+     return try { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); "🚀 খুললাম: $pkg" }
+      catch (e: Exception) { "❌ খোলা যায়নি: ${e.message}" }
+    }
+   }
+   return "NOT_INSTALLED|" + (connectedLinks()[key] ?: "")
   }
   @JavascriptInterface fun copyText(t: String): String {
    val cm = getSystemService(ClipboardManager::class.java)

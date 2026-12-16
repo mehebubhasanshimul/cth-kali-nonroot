@@ -14,8 +14,10 @@
  <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
  <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-permission android:name="android.permission.FLASHLIGHT"/>
+ <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
- <queries><package android:name="com.termux"/><package android:name="com.offsec.nethunter.kex"/><package android:name="com.offsec.nethunter"/></queries>
+ <queries><package android:name="com.termux"/><package android:name="com.offsec.nethunter.kex"/><package android:name="com.offsec.nethunter"/><package android:name="com.topjohnwu.magisk"/><package android:name="moe.shizuku.privileged.api"/><package android:name="eu.sisik.hackendebug"/><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
  <application android:label="CTH Kali Non-Root" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.CTH" android:usesCleartextTraffic="false">
   <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>

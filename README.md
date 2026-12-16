@@ -2,6 +2,13 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.7.0 — লকড সাইজ, সরাসরি Termux রান, ফোন কন্ট্রোল, কানেক্টেড হাব
+- 📐 **সাইজ লক:** viewport `maximum-scale=1, user-scalable=no`, WebView zoom বন্ধ, pinch/double-tap জুম বন্ধ, ফন্ট/ডেনসিটি সাইজ বদলের অপশন সরানো — লেআউট ছোট/বড় হবে না, পুরো ফোনের প্রস্থ জুড়ে থাকবে।
+- 🗑️ Tools পেজ থেকে পাসওয়ার্ড শক্তি/জেনারেটর, হ্যাশ, AES ও ফাইল-হ্যাশ টুল সরানো হয়েছে।
+- ▶️ **সরাসরি Termux রান:** টুল ক্যাটালগ, কমান্ড লাইব্রেরি, ইনস্টল ধাপ ও টুল ইনস্টলারে "Termux-এ চালাও" বাটন (RUN_COMMAND intent; একবার `allow-external-apps=true` সেটআপ লাগে, না হলে কমান্ড কপি fallback)।
+- 📱 **ফোন কন্ট্রোল পেজ (শুধু নিজের ফোন, চোখের সামনে, অনুমতিতে):** ইনস্টল করা অ্যাপের তালিকা/সার্চ/খোলা, WiFi/Bluetooth/Airplane/DND/Battery/Storage/App Manager/Brightness/Sound/Location সেটিংস প্যানেল, ভলিউম বাড়ানো/কমানো/mute, ফ্ল্যাশলাইট অন/অফ। Reboot/Power Off শুধু রুট থাকলে (Magisk অনুমতি), রুট না থাকলে সৎভাবে জানায়।
+- 🔗 **কানেক্টেড অ্যাপস হাব:** Termux, NetHunter KeX, NetHunter, Magisk, Shizuku, Bugjaeger — ইনস্টল অবস্থা চেক, ইনস্টল থাকলে সরাসরি খোলা, না থাকলে অফিসিয়াল ডাউনলোড পেজ।
+
 ## v1.6.1 — সাইজ ফিক্স
 - 📐 WebView wide viewport চালু + CSS full-width: কন্টেন্ট বাম দিকে চেপে থাকবে না, পুরো ফোনের প্রস্থ জুড়ে থাকবে।
 
