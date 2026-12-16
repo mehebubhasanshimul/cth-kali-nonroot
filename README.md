@@ -2,6 +2,15 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.9.0 — পেজ বাগ ফিক্স, Kali blue থিম, Flipper Hub, কানেক্টেড ডিভাইস
+- 🐛 **Settings/AI/Network পেজ না খোলার মূল কারণ ফিক্স:** Control পেজের `</div>` বন্ধ ছিল না, তাই Network/AI/Settings পেজ তিনটা Control পেজের ভিতরে আটকে ছিল — Control বন্ধ থাকলেই ওগুলো অদৃশ্য থাকত। এখন সব পেজ আলাদা sibling, সব খোলে।
+- 🐛 আরও ফিক্স: সরানো `voiceStep` element-এ unguarded কোড script থামিয়ে দিত; `wifiTimer/wifiData` declare করা ছিল না (WiFi মিটার বাটনে error); PAGE_NAMES-এ পুরনো `learn` নামের বদলে `ai`; native callback-গুলোতে null-guard; `appVersion` পুরনো 1.7.0 থেকে ঠিক করা।
+- 🎨 **Kali blue + green dragon থিম:** গভীর নীল ব্যাকগ্রাউন্ড, Kali blue accent, সবুজ ড্রাগন accent — NetHunter-ধাঁচের পেশাদার লুক, নিজস্ব ডিজাইন (অফিসিয়াল অ্যাসেট কপি নয়)।
+- 🐬 **Flipper Hub পেজ (নিজস্ব ডিজাইন, Flipper Zero-এর কপি নয়):** NFC অবস্থা + নিজের ট্যাগ পড়া (UID/NDEF, NfcAdapter reader mode), IR blaster যাচাই (ConsumerIrManager), BLE স্ক্যান ৮ সেকেন্ড (নিজের ডিভাইস, নাম/RSSI), USB/OTG ডিভাইস তালিকা (UsbManager, VID/PID), GPIO/125kHz RFID/Sub-GHz সৎ সীমা — ফোনে নেই, বাইরের হার্ডওয়্যার লাগবে। অন্যের কার্ড ক্লোন/BadUSB আক্রমণ নেই।
+- 🔗 **কানেক্টেড ডিভাইস (Network পেজ):** WiFi নেটওয়ার্ক, Bluetooth paired তালিকা, USB/OTG, NFC/IR অবস্থা এক জায়গায়।
+- 🛡️ **সিকিউরিটি স্কোর /100 (আসল যাচাই):** PIN লক, বায়োমেট্রিক, WiFi WPA2/WPA3, Bluetooth, Developer Options, অজানা ইনস্টল অনুমতি, সিকিউরিটি প্যাচ, root অবস্থা। পোর্ট/DNS/WHOIS/নেটওয়ার্ক স্ক্যান/অ্যাপ স্ক্যান আগের মতোই।
+- ✅ টেস্ট: headless Chromium 412px-এ ৮ পেজের screenshot, mock native bridge দিয়ে ২৫২ বাটন ক্লিক — 0 JS exception; ব্রাউজার fallback-এ ২৫০ বাটন — 0 exception। আসল ফোনে NFC/IR/BLE হার্ডওয়্যার টেস্ট বাকি (ফোনে থাকলে তবেই চলবে)।
+
 ## v1.8.0 — সবুজ neon dragon theme, SVG icons, Local AI
 
 - Dark green + neon green dragon/shield/hacker logo ও theme, নীল accent; adaptive icon একই রঙে।

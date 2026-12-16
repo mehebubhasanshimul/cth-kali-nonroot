@@ -4,6 +4,14 @@ import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
+import android.bluetooth.le.ScanCallback
+import android.bluetooth.le.ScanResult
+import android.hardware.ConsumerIrManager
+import android.hardware.usb.UsbManager
+import android.nfc.NfcAdapter
+import android.nfc.Tag
+import android.nfc.NdefMessage
+import android.nfc.tech.Ndef
 import android.content.*
 import android.content.pm.PackageManager
 import android.net.wifi.WifiManager
@@ -42,6 +50,8 @@ class MainActivity : AppCompatActivity() {
  @Volatile private var terminalWriter: BufferedWriter? = null
  @Volatile private var terminalRoot = false
  @Volatile private var torchOn = false
+ @Volatile private var nfcReading = false
+ @Volatile private var bleScanning = false
  private val terminalLock = Any()
  @SuppressLint("SetJavaScriptEnabled")
  override fun onCreate(b: Bundle?) {
@@ -67,7 +77,7 @@ class MainActivity : AppCompatActivity() {
   val splash = TextView(this).apply {
    text = "🐉\nCTH KALI\nMEHEBUB HASAN SHIMUL · CYBER TEAM HELP"
    gravity = Gravity.CENTER; textSize = 26f; setTextColor(Color.WHITE)
-   setBackgroundColor(Color.rgb(7, 4, 8))
+   setBackgroundColor(Color.rgb(2, 11, 24))
   }
   frame.addView(splash, FrameLayout.LayoutParams(-1, -1))
   setContentView(frame)
@@ -98,6 +108,10 @@ class MainActivity : AppCompatActivity() {
  }
  override fun onWindowFocusChanged(hasFocus: Boolean) { super.onWindowFocusChanged(hasFocus); if (hasFocus) hideSystemBars() }
  override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
+ override fun onPause() {
+  super.onPause()
+  if (nfcReading) { try { NfcAdapter.getDefaultAdapter(this)?.disableReaderMode(this) } catch (_: Exception) {}; nfcReading = false }
+ }
  override fun onDestroy() { stopTerminalInternal(); super.onDestroy() }
  // ---- Real in-app terminal: persistent Android sh, or su when rooted ----
  private fun pushTerminal(t: String) = runOnUiThread {
@@ -135,7 +149,7 @@ class MainActivity : AppCompatActivity() {
     env["HOME"] = filesDir.absolutePath
     env["TERM"] = "xterm-256color"
     env["PS1"] = "cth@kali:\\w\\$ "
-    env["CTH_KALI"] = "1.7.0"
+    env["CTH_KALI"] = "1.9.0"
     env["PATH"] = "/system/bin:/system/xbin:/vendor/bin:" + (env["PATH"] ?: "")
     val proc = pb.start()
     terminalProcess = proc
@@ -213,6 +227,10 @@ class MainActivity : AppCompatActivity() {
  }
  private fun pushNet(t: String) = runOnUiThread {
   web.evaluateJavascript("window.onNetResult && window.onNetResult(" + org.json.JSONObject.quote(t) + ")", null)
+ }
+ private fun pushFlipper(t: String) = runOnUiThread {
+  if (::web.isInitialized) web.evaluateJavascript(
+   "window.onFlipperResult && window.onFlipperResult(" + org.json.JSONObject.quote(t) + ")", null)
  }
  private fun need(perms: Array<String>): Boolean {
   val missing = perms.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
@@ -347,7 +365,7 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "1.7.0"
+  @JavascriptInterface fun appVersion(): String = "1.9.0"
   @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
   @JavascriptInterface fun terminalStop(): String {
    stopTerminalInternal(); pushTerminalState("⏹️ থামানো")
@@ -965,6 +983,219 @@ class MainActivity : AppCompatActivity() {
     }
    }
    return "NOT_INSTALLED|" + (connectedLinks()[key] ?: "")
+  }
+
+  // ---- v1.9 Flipper hub: real phone hardware status (own devices only, honest limits) ----
+  private fun nfcAdapter(): NfcAdapter? = try { NfcAdapter.getDefaultAdapter(this@MainActivity) } catch (_: Exception) { null }
+  private fun nfcStateText(): String {
+   val a = nfcAdapter() ?: return "NFC হার্ডওয়্যার এই ফোনে নেই"
+   return if (a.isEnabled) "NFC আছে ও চালু" else "NFC আছে কিন্তু বন্ধ (Settings → NFC চালু করো)"
+  }
+  private fun irManager(): ConsumerIrManager? =
+   try { getSystemService(ConsumerIrManager::class.java) } catch (_: Exception) { null }
+  private fun irStateText(): String {
+   val ir = irManager() ?: return "IR সার্ভিস পাওয়া যায়নি"
+   return try {
+    if (ir.hasIrEmitter()) {
+     val freq = try { ir.carrierFrequencies?.joinToString { "${it.minFrequency/1000}-${it.maxFrequency/1000}kHz" } ?: "" } catch (_: Exception) { "" }
+     "IR blaster আছে" + if (freq.isNotEmpty()) " ($freq)" else ""
+    } else "IR blaster এই ফোনে নেই"
+   } catch (_: Exception) { "IR অবস্থা পড়া যায়নি" }
+  }
+  private fun usbDeviceLines(): List<String> {
+   return try {
+    val um = getSystemService(UsbManager::class.java) ?: return emptyList()
+    um.deviceList.values.map { d ->
+     val name = try { d.productName ?: d.deviceName } catch (_: Exception) { d.deviceName }
+     val maker = try { d.manufacturerName ?: "" } catch (_: Exception) { "" }
+     "$name${if (maker.isNotEmpty()) " ($maker)" else ""} · VID ${"%04x".format(d.vendorId)} PID ${"%04x".format(d.productId)}" +
+      if (um.hasPermission(d)) " · অনুমতি আছে" else " · অনুমতি নেই"
+    }
+   } catch (_: Exception) { emptyList() }
+  }
+  @JavascriptInterface fun nfcStatus(): String =
+   "NFC: ${nfcStateText()}\n\nনিজের NFC কার্ড/ট্যাগের UID ও NDEF তথ্য পড়া যায়। 125kHz RFID (পুরনো অ্যাক্সেস কার্ড) ফোনের NFC দিয়ে পড়া যায় না — আলাদা হার্ডওয়্যার লাগে। অন্যের কার্ড ক্লোন করা যাবে না।"
+  @JavascriptInterface fun nfcReadGuide(): String {
+   val a = nfcAdapter() ?: return "NFC হার্ডওয়্যার এই ফোনে নেই — ট্যাগ পড়া যাবে না।"
+   if (!a.isEnabled) return "NFC বন্ধ আছে। Settings → Connected devices → NFC চালু করে আবার চাপো।"
+   runOnUiThread {
+    try {
+     nfcReading = true
+     a.enableReaderMode(this@MainActivity, { tag: Tag ->
+      val uid = tag.id.joinToString(":") { "%02X".format(it) }
+      val techs = tag.techList.joinToString(", ") { it.substringAfterLast('.') }
+      var ndefText = ""
+      try {
+       val ndef = Ndef.get(tag)
+       if (ndef != null) {
+        ndef.connect()
+        val msg: NdefMessage? = ndef.ndefMessage
+        if (msg != null) {
+         ndefText = msg.records.mapNotNull { r ->
+          try {
+           val payload = r.payload
+           if (payload.isNotEmpty() && r.type.contentEquals("T".toByteArray())) {
+            val langLen = payload[0].toInt() and 0x3F
+            String(payload, 1 + langLen, payload.size - 1 - langLen, Charsets.UTF_8)
+           } else if (payload.isNotEmpty() && r.type.contentEquals("U".toByteArray())) {
+            String(payload, 1, payload.size - 1, Charsets.UTF_8)
+           } else null
+          } catch (_: Exception) { null }
+         }.joinToString("\n")
+        }
+        ndef.close()
+       }
+      } catch (_: Exception) {}
+      pushFlipper("NFC ট্যাগ পড়া হয়েছে (নিজের ট্যাগ)\nUID: $uid\nTech: $techs" +
+       if (ndefText.isNotEmpty()) "\nNDEF: $ndefText" else "\nNDEF লেখা পাওয়া যায়নি (খালি বা অন্য ফরম্যাট)।")
+     }, NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or
+        NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V or
+        NfcAdapter.FLAG_READER_NFC_BARCODE, null)
+     pushFlipper("NFC রিডার চালু — নিজের ট্যাগ/কার্ড ফোনের পেছনে ধরো (৩০ সেকেন্ড অপেক্ষা করবে)…")
+     Thread { Thread.sleep(30000); if (nfcReading) {
+      runOnUiThread { try { a.disableReaderMode(this@MainActivity) } catch (_: Exception) {} }
+      nfcReading = false
+     } }.start()
+    } catch (e: Exception) { nfcReading = false; pushFlipper("NFC রিডার চালু হয়নি: ${e.message}") }
+   }
+   return "NFC রিডার চালু করছি…"
+  }
+  @JavascriptInterface fun irStatus(): String =
+   "Infrared: ${irStateText()}\n\nIR থাকলে নিজের TV/AC রিমোট হিসেবে ব্যবহার করা যায়। না থাকলে সফটওয়্যার দিয়ে IR বানানো যায় না — USB IR blaster আলাদা হার্ডওয়্যার।"
+  @JavascriptInterface fun irGuide(): String {
+   val ir = irManager()
+   return if (ir != null && try { ir.hasIrEmitter() } catch (_: Exception) { false })
+    "IR blaster আছে। নিজের TV/AC-এর জন্য ফোনের বিল্ট-ইন রিমোট অ্যাপ (Mi Remote ইত্যাদি) বা Play Store-এর বিশ্বস্ত IR রিমোট অ্যাপ ব্যবহার করো — ব্র্যান্ড বেছে কোড মেলাও। অন্যের ডিভাইসে অনুমতি ছাড়া সিগন্যাল পাঠিও না।"
+   else "এই ফোনে IR blaster নেই, তাই রিমোট হিসেবে চলবে না। বিকল্প: WiFi-যুক্ত স্মার্ট TV/AC হলে তাদের অফিসিয়াল অ্যাপ, অথবা USB IR blaster হার্ডওয়্যার।"
+  }
+  @JavascriptInterface fun usbList(): String {
+   val lines = usbDeviceLines()
+   return if (lines.isEmpty())
+    "USB/OTG: কোনো ডিভাইস যুক্ত নেই।\nOTG কেবলে পেনড্রাইভ/কীবোর্ড/WiFi অ্যাডাপ্টার লাগিয়ে আবার চাপো। BadUSB/HID আক্রমণ ফোন থেকে হবে না — শুধু নিজের ডিভাইস চেনা যাবে।"
+   else "USB/OTG ডিভাইস (${lines.size}):\n" + lines.joinToString("\n") { "• $it" } +
+    "\n\nঅচেনা USB ডিভাইস লাগিও না — ক্ষতিকর ডিভাইস ফোনের ক্ষতি করতে পারে।"
+  }
+  @JavascriptInterface fun gpioGuide(): String =
+   "GPIO: ফোনে GPIO পিন নেই — সৎ কথা।\n\nGPIO, Sub-GHz, 125kHz RFID, iButton এগুলো Flipper Zero / ESP32 / Raspberry Pi-এর কাজ। ফোন দিয়ে নিয়ন্ত্রণ করতে চাইলে:\n১) ESP32/Pi USB-OTG বা Bluetooth দিয়ে যুক্ত করো\n২) সিরিয়াল টার্মিনাল অ্যাপে কমান্ড পাঠাও\n৩) নিজের ল্যাবেই পরীক্ষা করো, অন্যের ডিভাইসে নয়।"
+  @JavascriptInterface fun bleScan(): String {
+   if (Build.VERSION.SDK_INT >= 31 && need(arrayOf(Manifest.permission.BLUETOOTH_SCAN)))
+    return "Bluetooth স্ক্যান অনুমতি দাও, তারপর আবার BLE স্ক্যান চাপো।"
+   if (Build.VERSION.SDK_INT < 31 && need(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)))
+    return "Location অনুমতি দাও (পুরনো Android-এ BLE স্ক্যানে লাগে), তারপর আবার চাপো।"
+   val bm = getSystemService(BluetoothManager::class.java); val ad: BluetoothAdapter? = bm?.adapter
+   if (ad == null) return "Bluetooth এই ফোনে নেই।"
+   if (!ad.isEnabled) return "Bluetooth বন্ধ আছে। চালু করে আবার স্ক্যান চাপো।"
+   val scanner = try { ad.bluetoothLeScanner } catch (_: Exception) { null }
+    ?: return "BLE স্ক্যানার পাওয়া যায়নি (Bluetooth চালু আছে তো?)"
+   if (bleScanning) return "BLE স্ক্যান ইতিমধ্যে চলছে…"
+   bleScanning = true
+   val found = ConcurrentHashMap<String, String>()
+   val callback = object : ScanCallback() {
+    override fun onScanResult(callbackType: Int, result: ScanResult) {
+     try {
+      val name = try { result.device.name } catch (_: Exception) { null }
+       ?: result.scanRecord?.deviceName ?: "(নাম নেই)"
+      found[result.device.address] = "$name · ${result.device.address} · ${result.rssi} dBm"
+     } catch (_: Exception) {}
+    }
+    override fun onScanFailed(errorCode: Int) {
+     bleScanning = false
+     pushFlipper("BLE স্ক্যান ব্যর্থ (code $errorCode)। Bluetooth চালু ও অনুমতি আছে কিনা দেখো।")
+    }
+   }
+   return try {
+    @Suppress("MissingPermission") scanner.startScan(callback)
+    Thread {
+     Thread.sleep(8000)
+     try { @Suppress("MissingPermission") scanner.stopScan(callback) } catch (_: Exception) {}
+     bleScanning = false
+     val rows = found.values.sorted()
+     pushFlipper(if (rows.isEmpty()) "BLE স্ক্যান শেষ: কাছের কোনো BLE ডিভাইস পাওয়া যায়নি। নিজের হেডফোন/ব্যান্ড চালু করে আবার চেষ্টা করো।"
+      else "কাছের BLE ডিভাইস (${rows.size}):\n" + rows.joinToString("\n") { "• $it" } +
+       "\n\nশুধু নিজের ডিভাইস চেনার জন্য। অন্যের ডিভাইসে সংযোগ/আক্রমণ করা যাবে না।")
+    }.start()
+    "BLE স্ক্যান চলছে (৮ সেকেন্ড)… নিজের ডিভাইস চালু রাখো"
+   } catch (e: Exception) { bleScanning = false; "BLE স্ক্যান শুরু হয়নি: ${e.message}" }
+  }
+  @JavascriptInterface fun connectedDevices(): String {
+   val wm = applicationContext.getSystemService(WifiManager::class.java)
+   @Suppress("DEPRECATION") val info = try { wm.connectionInfo } catch (_: Exception) { null }
+   val wifi = if (!wm.isWifiEnabled) "WiFi বন্ধ"
+    else if (info != null && info.networkId != -1) "${(info.ssid ?: "WiFi").trim('"')} · ${info.rssi} dBm · ${info.linkSpeed} Mbps"
+    else "WiFi চালু, কোনো নেটওয়ার্কে যুক্ত নয়"
+   val bm = getSystemService(BluetoothManager::class.java); val ad: BluetoothAdapter? = bm?.adapter
+   val paired = mutableListOf<String>()
+   var btText = "Bluetooth নেই"
+   if (ad != null) {
+    if (!ad.isEnabled) btText = "Bluetooth বন্ধ"
+    else {
+     val canRead = Build.VERSION.SDK_INT < 31 ||
+      ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+     if (canRead) {
+      try { @Suppress("MissingPermission") ad.bondedDevices.forEach { paired.add("${it.name ?: "(নাম নেই)"} · ${it.address}") } } catch (_: Exception) {}
+      btText = "Bluetooth চালু · Paired ${paired.size}টি"
+     } else btText = "Bluetooth চালু · Paired তালিকার অনুমতি নেই (Network পেজে Paired বাটনে অনুমতি দাও)"
+    }
+   }
+   return org.json.JSONObject()
+    .put("wifi", wifi)
+    .put("bluetooth", btText)
+    .put("paired", org.json.JSONArray(paired))
+    .put("usb", org.json.JSONArray(usbDeviceLines()))
+    .put("nfc", nfcStateText())
+    .put("ir", irStateText())
+    .toString()
+  }
+  @JavascriptInterface fun flipperStatus(): String {
+   val bm = getSystemService(BluetoothManager::class.java); val ad: BluetoothAdapter? = bm?.adapter
+   val usb = usbDeviceLines()
+   return "CTH Flipper Hub — হার্ডওয়্যার অবস্থা\n" +
+    "• NFC: ${nfcStateText()}\n" +
+    "• IR Blaster: ${irStateText()}\n" +
+    "• Bluetooth/BLE: " + when { ad == null -> "নেই"; ad.isEnabled -> "চালু (BLE স্ক্যান করা যাবে)"; else -> "বন্ধ" } + "\n" +
+    "• USB/OTG: " + if (usb.isEmpty()) "কোনো ডিভাইস যুক্ত নেই" else "${usb.size}টি যুক্ত" + "\n" +
+    "• GPIO: ফোনে নেই (বাইরের বোর্ড লাগবে)\n" +
+    "• 125kHz RFID / Sub-GHz: ফোনে নেই (আলাদা হার্ডওয়্যার লাগবে)\n\n" +
+    "যা আছে তা আসলেই চলবে, যা নেই তা সৎভাবে বলা হলো। শুধু নিজের ডিভাইস/কার্ড/নেটওয়ার্কে ব্যবহার করো।"
+  }
+  @JavascriptInterface fun securityScore(): String {
+   var score = 0; val items = mutableListOf<String>()
+   fun add(ok: Boolean, pts: Int, label: String) {
+    if (ok) score += pts
+    items.add((if (ok) "✅" else "⚠️") + " $label (+${if (ok) pts else 0}/$pts)")
+   }
+   add(hasPin(), 20, "অ্যাপ PIN লক")
+   add(biometricStatus() == "পাওয়া যাচ্ছে ✅", 15, "বায়োমেট্রিক সেটআপ")
+   val wm = applicationContext.getSystemService(WifiManager::class.java)
+   @Suppress("DEPRECATION") val info = try { wm.connectionInfo } catch (_: Exception) { null }
+   var wifiSecure = false; var wifiLabel = "WiFi এনক্রিপশন (WPA2/WPA3)"
+   if (wm.isWifiEnabled && info != null && info.networkId != -1) {
+    try {
+     @Suppress("MissingPermission") val match = wm.scanResults.firstOrNull { it.BSSID == info.bssid }
+     val caps = match?.capabilities ?: ""
+     wifiSecure = caps.contains("WPA2") || caps.contains("WPA3") || caps.contains("SAE")
+     wifiLabel = "WiFi এনক্রিপশন: " + when {
+      caps.contains("WPA3") || caps.contains("SAE") -> "WPA3 (সেরা)"
+      caps.contains("WPA2") -> "WPA2 (ভালো)"
+      caps.isEmpty() -> "যাচাই হয়নি (Location অনুমতি/স্ক্যান লাগতে পারে)"
+      else -> "দুর্বল/খোলা — রাউটারে WPA2/WPA3 চালু করো"
+     }
+    } catch (_: Exception) { wifiLabel = "WiFi এনক্রিপশন যাচাই হয়নি" }
+   } else { wifiSecure = true; wifiLabel = "WiFi বন্ধ/যুক্ত নয় (ঝুঁকি কম)" }
+   add(wifiSecure, 15, wifiLabel)
+   val bm = getSystemService(BluetoothManager::class.java); val ad: BluetoothAdapter? = bm?.adapter
+   add(ad == null || !ad.isEnabled, 10, "Bluetooth বন্ধ রাখা (ব্যবহার না হলে)")
+   val devOn = try { Settings.Global.getInt(contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1 } catch (_: Exception) { false }
+   add(!devOn, 10, "Developer Options বন্ধ")
+   add(!canInstallApk(), 10, "অজানা অ্যাপ ইনস্টল অনুমতি বন্ধ (এই অ্যাপের জন্য)")
+   val patch = Build.VERSION.SECURITY_PATCH ?: ""
+   val patchOk = try {
+    val fmt = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+    val d = fmt.parse(patch); d != null && (System.currentTimeMillis() - d.time) < 400L * 24 * 3600 * 1000
+   } catch (_: Exception) { false }
+   add(patchOk, 10, "সিকিউরিটি প্যাচ হালনাগাদ ($patch)")
+   add(suPaths().isEmpty(), 10, "Root নেই (আক্রমণের ঝুঁকি কম)")
+   return org.json.JSONObject().put("score", score).put("items", org.json.JSONArray(items)).toString()
   }
   @JavascriptInterface fun copyText(t: String): String {
    val cm = getSystemService(ClipboardManager::class.java)
