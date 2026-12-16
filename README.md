@@ -2,6 +2,16 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.5.0 — আসল টার্মিনাল, আলাদা পেজ, লক, NetHunter-ধাঁচের ডিজাইন
+- ⌨️ **আসল ইন-অ্যাপ টার্মিনাল (Android):** persistent Android `sh` shell; রুটেড ফোনে টগল দিয়ে `su` shell। আউটপুট streaming, ইতিহাস (⬆️/⬇️), clear, copy, stop, `cd`/`pwd` অবস্থা ও exit code। ধ্বংসাত্মক কমান্ডে নিশ্চিতকরণ; পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়ার কমান্ড ব্লক।
+- সৎ সীমা: Android shell সীমিত। Kali কমান্ডের জন্য Termux-এ NetHunter Rootless (`nethunter`) অথবা Full NetHunter থাকলে root shell-এ `bootkali` লাগবে। ব্রাউজারে আসল shell চলে না।
+- 🧭 **আলাদা পেজ:** Home, Tools, Terminal, Network, Learn, Settings — উপরে ট্যাব বার ও নিচে bottom navigation; এক লম্বা পেজ নয়।
+- 🔒 **অ্যাপ লক:** ৪–৮ সংখ্যার PIN set/change/remove, salt-সহ SHA-256 হ্যাশ (Android private storage), বায়োমেট্রিক আনলক (সাপোর্ট/সেটআপ থাকলে), ১/৫/১৫/৩০ মিনিট auto-lock।
+- 🎨 নিজস্ব কালো-ক্রিমসন NetHunter-ধাঁচের পেশাদার ডিজাইন (অফিসিয়াল অ্যাসেট কপি নয়); থিম, নিজের accent রঙ, অ্যানিমেশন, ফন্ট ও density customize।
+- 📶🔵 WiFi/Bluetooth আইকন স্ট্যাটাস কার্ড (Home ও Network), root/battery স্ট্যাটাস।
+- 🐉 NetHunter ফিচার সেকশন: Rootless, Full/root, KeX, টুল ক্যাটাগরি ও wireless সীমা।
+- “100% powerful” দাবি করা হয়নি: monitor mode/injection/BadUSB উপযুক্ত root + NetHunter kernel ছাড়া হবে না।
+
 ## v1.4.0 — PREMIUM ফিচার
 - 🛡️ সিকিউরিটি স্কোর /100 (চেকলিস্ট+কোর্স থেকে, অফলাইন হিসাব)
 - 📶 WiFi সিগন্যাল মিটার লাইভ গ্রাফ (Android native dBm; ব্রাউজারে সৎভাবে অনুপলব্ধ)
@@ -42,7 +52,7 @@ Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও 
 - স্টোরেজ/RAM চেকলিস্ট (localStorage-এ অগ্রগতি সেভ)
 - KeX ডেস্কটপ চালু/বন্ধ/পাসওয়ার্ড কমান্ড
 - টুল ক্যাটালগ: nmap (নিজের নেটওয়ার্ক), whois, dig, curl, openssl, hash — শুধু defensive/অনুমতিপ্রাপ্ত ব্যবহার
-- কমান্ড লাইব্রেরি সার্চ/কপি, প্র্যাকটিস টার্মিনাল সিমুলেটর (আসল কমান্ড চলে না)
+- কমান্ড লাইব্রেরি সার্চ/কপি, আসল Android টার্মিনাল + প্র্যাকটিস সিমুলেটর
 - অফলাইন পাসওয়ার্ড শক্তি + SHA হ্যাশ টুল
 - সমস্যা সমাধান, সৎ সীমা, আইনি সতর্কতা
 - বাংলা/English টগল, মোবাইল-ফার্স্ট

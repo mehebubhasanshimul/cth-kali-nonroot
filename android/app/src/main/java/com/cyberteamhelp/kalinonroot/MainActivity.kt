@@ -11,14 +11,23 @@ import android.os.*
 import android.webkit.*
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import java.io.File
+import android.util.Base64
+import java.io.*
+import java.security.MessageDigest
+import java.security.SecureRandom
 import java.net.*
 import java.util.concurrent.*
 
 class MainActivity : AppCompatActivity() {
  private lateinit var web: WebView
+ @Volatile private var terminalProcess: Process? = null
+ @Volatile private var terminalWriter: BufferedWriter? = null
+ @Volatile private var terminalRoot = false
+ private val terminalLock = Any()
  @SuppressLint("SetJavaScriptEnabled")
  override fun onCreate(b: Bundle?) {
   super.onCreate(b)
@@ -32,6 +41,97 @@ class MainActivity : AppCompatActivity() {
   web.loadUrl("file:///android_asset/index.html")
  }
  override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
+ override fun onDestroy() { stopTerminalInternal(); super.onDestroy() }
+ // ---- Real in-app terminal: persistent Android sh, or su when rooted ----
+ private fun pushTerminal(t: String) = runOnUiThread {
+  if (::web.isInitialized) web.evaluateJavascript(
+   "window.onTerminalData && window.onTerminalData(" + org.json.JSONObject.quote(t) + ")", null)
+ }
+ private fun pushTerminalState(t: String) = runOnUiThread {
+  if (::web.isInitialized) web.evaluateJavascript(
+   "window.onTerminalState && window.onTerminalState(" + org.json.JSONObject.quote(t) + ")", null)
+ }
+ private fun stopTerminalInternal() {
+  synchronized(terminalLock) {
+   try { terminalWriter?.close() } catch (_: Exception) {}
+   val proc = terminalProcess
+   terminalWriter = null; terminalProcess = null
+   if (proc != null) {
+    try {
+     if (Build.VERSION.SDK_INT >= 26) proc.toHandle().descendants().forEach { it.destroyForcibly() }
+    } catch (_: Exception) {}
+    try { proc.destroy() } catch (_: Exception) {}
+    try { if (!proc.waitFor(700, TimeUnit.MILLISECONDS)) proc.destroyForcibly() } catch (_: Exception) {}
+   }
+  }
+ }
+ private fun startTerminalInternal(root: Boolean): String {
+  synchronized(terminalLock) {
+   val alive = terminalProcess?.isAlive == true
+   if (alive && terminalRoot == root && terminalWriter != null) return "✅ টার্মিনাল আগেই চালু আছে (${if (root) "su" else "sh"})"
+   stopTerminalInternal()
+   terminalRoot = root
+   return try {
+    val pb = if (root) ProcessBuilder("su") else ProcessBuilder("/system/bin/sh")
+    pb.directory(filesDir)
+    pb.redirectErrorStream(true)
+    val env = pb.environment()
+    env["HOME"] = filesDir.absolutePath
+    env["TERM"] = "xterm-256color"
+    env["PATH"] = "/system/bin:/system/xbin:/vendor/bin:" + (env["PATH"] ?: "")
+    val proc = pb.start()
+    terminalProcess = proc
+    terminalWriter = BufferedWriter(OutputStreamWriter(proc.outputStream, Charsets.UTF_8))
+    Thread {
+     try {
+      val input = proc.inputStream
+      val buf = ByteArray(4096)
+      while (true) {
+       val n = input.read(buf)
+       if (n < 0) break
+       if (n > 0) pushTerminal(String(buf, 0, n, Charsets.UTF_8))
+      }
+     } catch (_: Exception) {
+     } finally {
+      if (terminalProcess === proc) {
+       terminalProcess = null; terminalWriter = null
+       pushTerminalState("⏹️ টার্মিনাল বন্ধ")
+       pushTerminal("\n[terminal exited]\n")
+      }
+     }
+    }.apply { isDaemon = true; start() }
+    // Show starting directory through the same completion marker the UI parses.
+    terminalWriter?.apply {
+     write("echo __CTH_DONE__:\$?:\$PWD\n"); flush()
+    }
+    if (root) "🔐 Root shell (su) চালু — Magisk অনুমতি লাগতে পারে। Full NetHunter থাকলে: bootkali"
+    else "✅ Android shell (sh) চালু। Kali কমান্ডের জন্য Termux-এ nethunter ব্যবহার করো।"
+   } catch (e: Exception) {
+    terminalProcess = null; terminalWriter = null
+    if (root) "❌ su shell চালু হয়নি: ${e.message}\nফোন রুট করা না থাকলে Non-Root (sh) মোড ব্যবহার করো।"
+    else "❌ shell চালু হয়নি: ${e.message}"
+   }
+  }
+ }
+ private fun terminalBlocked(cmd: String): Boolean {
+  val c = cmd.lowercase()
+  return listOf("accounts.db", "keystore", "shared_prefs", "cookies", "login data").any { c.contains(it) } ||
+   Regex("""cat\s+[^|;]*shadow""").containsMatchIn(c) ||
+   Regex("""/data/data/\S*(password|token|cookie)""").containsMatchIn(c)
+ }
+ private fun terminalDanger(cmd: String): Boolean {
+  val c = cmd.lowercase()
+  return Regex("""(^|[;&|]\s*)(rm|dd|mkfs(\.\w+)?|reboot|shutdown|poweroff|halt|killall|chmod\s+-r|chown\s+-r|setenforce\s+0)\b""").containsMatchIn(c) ||
+   Regex(""">\s*/dev/(sd|mmc|block)""").containsMatchIn(c) || c.contains(":(){")
+ }
+ private fun pinPrefs() = getSharedPreferences("cth_lock", Context.MODE_PRIVATE)
+ private fun hashPin(saltB64: String, pin: String): String {
+  val salt = Base64.decode(saltB64, Base64.NO_WRAP)
+  val digest = MessageDigest.getInstance("SHA-256")
+  digest.update(salt)
+  val out = digest.digest(pin.toByteArray(Charsets.UTF_8))
+  return Base64.encodeToString(out, Base64.NO_WRAP)
+ }
  private fun push(t: String) = runOnUiThread {
   web.evaluateJavascript("window.onNative && window.onNative(" + org.json.JSONObject.quote(t) + ")", null)
  }
@@ -189,7 +289,131 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "1.4.0"
+  @JavascriptInterface fun appVersion(): String = "1.5.0"
+  @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
+  @JavascriptInterface fun terminalStop(): String {
+   stopTerminalInternal(); pushTerminalState("⏹️ থামানো")
+   return "⏹️ টার্মিনাল থামানো হয়েছে"
+  }
+  @JavascriptInterface fun terminalSend(command: String, root: Boolean, confirmed: Boolean): String {
+   val cmd = command.trim()
+   if (cmd.isEmpty()) return "❌ খালি কমান্ড"
+   if (cmd.length > 2000) return "❌ কমান্ড বেশি বড়"
+   if (terminalBlocked(cmd)) return "⛔ ব্লক: অন্যের পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়া যাবে না।"
+   if (terminalDanger(cmd) && !confirmed) return "NEED_CONFIRM: ধ্বংসাত্মক কমান্ডে নিশ্চিতকরণ লাগবে"
+   val started = startTerminalInternal(root)
+   synchronized(terminalLock) {
+    val writer = terminalWriter ?: return started
+    return try {
+     writer.write(cmd)
+     writer.write("\n")
+     writer.write("echo __CTH_DONE__:\$?:\$PWD\n")
+     writer.flush()
+     ""
+    } catch (e: Exception) {
+     "❌ কমান্ড পাঠানো যায়নি: ${e.message}"
+    }
+   }
+  }
+  @JavascriptInterface fun hasPin(): Boolean =
+   pinPrefs().contains("pin_hash") && pinPrefs().contains("pin_salt")
+  @JavascriptInterface fun setPin(pin: String): String {
+   if (!pin.matches(Regex("\\d{4,8}"))) return "❌ PIN ৪–৮ সংখ্যা হতে হবে"
+   val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
+   val saltB64 = Base64.encodeToString(salt, Base64.NO_WRAP)
+   pinPrefs().edit()
+    .putString("pin_salt", saltB64)
+    .putString("pin_hash", hashPin(saltB64, pin))
+    .apply()
+   return "✅ PIN সেট হয়েছে (salt-সহ SHA-256 হ্যাশ private storage-এ)"
+  }
+  @JavascriptInterface fun verifyPin(pin: String): Boolean {
+   val prefs = pinPrefs()
+   val salt = prefs.getString("pin_salt", null) ?: return false
+   val expected = prefs.getString("pin_hash", null) ?: return false
+   return try {
+    MessageDigest.isEqual(
+     Base64.decode(expected, Base64.NO_WRAP),
+     Base64.decode(hashPin(salt, pin), Base64.NO_WRAP))
+   } catch (_: Exception) { false }
+  }
+  @JavascriptInterface fun removePin(pin: String): String {
+   if (!verifyPin(pin)) return "❌ বর্তমান PIN মিলেনি"
+   pinPrefs().edit().remove("pin_hash").remove("pin_salt").apply()
+   return "✅ PIN মুছে ফেলা হয়েছে"
+  }
+  @JavascriptInterface fun biometricStatus(): String {
+   return when (BiometricManager.from(this@MainActivity)
+    .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)) {
+    BiometricManager.BIOMETRIC_SUCCESS -> "পাওয়া যাচ্ছে ✅"
+    BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> "এই ফোনে বায়োমেট্রিক হার্ডওয়্যার নেই"
+    BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> "বায়োমেট্রিক এখন অনুপলব্ধ"
+    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> "ফোনে ফিঙ্গারপ্রিন্ট/ফেস সেটআপ করা নেই"
+    else -> "বায়োমেট্রিক ব্যবহার করা যাচ্ছে না"
+   }
+  }
+  @JavascriptInterface fun biometricUnlock(): String {
+   val status = BiometricManager.from(this@MainActivity)
+    .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+   if (status != BiometricManager.BIOMETRIC_SUCCESS) return "⚠️ বায়োমেট্রিক: ${biometricStatus()}। PIN দাও।"
+   runOnUiThread {
+    val prompt = BiometricPrompt(
+     this@MainActivity,
+     ContextCompat.getMainExecutor(this@MainActivity),
+     object : BiometricPrompt.AuthenticationCallback() {
+      override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+       web.evaluateJavascript(
+        "window.onBiometricResult && window.onBiometricResult(true," +
+         org.json.JSONObject.quote("✅ বায়োমেট্রিক আনলক হয়েছে") + ")", null)
+      }
+      override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+       web.evaluateJavascript(
+        "window.onBiometricResult && window.onBiometricResult(false," +
+         org.json.JSONObject.quote("⚠️ বায়োমেট্রিক ব্যর্থ: $errString") + ")", null)
+      }
+      override fun onAuthenticationFailed() {
+       web.evaluateJavascript(
+        "window.onBiometricResult && window.onBiometricResult(false," +
+         org.json.JSONObject.quote("❌ বায়োমেট্রিক মিলেনি, আবার চেষ্টা করো বা PIN দাও") + ")", null)
+      }
+     })
+    val info = BiometricPrompt.PromptInfo.Builder()
+     .setTitle("CTH KALI আনলক")
+     .setSubtitle("ফিঙ্গারপ্রিন্ট বা ফেস দিয়ে আনলক করো")
+     .setNegativeButtonText("PIN ব্যবহার করবো")
+     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+     .build()
+    prompt.authenticate(info)
+   }
+   return "👆 বায়োমেট্রিক যাচাই খুলছি…"
+  }
+  @JavascriptInterface fun networkStatus(): String {
+   val wm = applicationContext.getSystemService(WifiManager::class.java)
+   @Suppress("DEPRECATION") val info = try { wm.connectionInfo } catch (_: Exception) { null }
+   val ipInt = info?.ipAddress ?: 0
+   val ip = "${ipInt and 255}.${ipInt shr 8 and 255}.${ipInt shr 16 and 255}.${ipInt shr 24 and 255}"
+   val bm = getSystemService(BluetoothManager::class.java)
+   val adapter: BluetoothAdapter? = bm?.adapter
+   val paired = try {
+    if (adapter?.isEnabled == true &&
+     (Build.VERSION.SDK_INT < 31 ||
+      ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.BLUETOOTH_CONNECT) ==
+       PackageManager.PERMISSION_GRANTED)) adapter.bondedDevices.size else 0
+   } catch (_: Exception) { 0 }
+   val batt = try { org.json.JSONObject(batteryInfo()) } catch (_: Exception) { org.json.JSONObject() }
+   return org.json.JSONObject()
+    .put("wifiEnabled", wm.isWifiEnabled)
+    .put("ssid", (info?.ssid ?: "").trim('"'))
+    .put("rssi", info?.rssi ?: -100)
+    .put("ip", if (ipInt == 0) "—" else ip)
+    .put("bluetoothAvailable", adapter != null)
+    .put("bluetoothEnabled", adapter?.isEnabled == true)
+    .put("pairedCount", paired)
+    .put("rootLikely", suPaths().isNotEmpty() || Build.TAGS?.contains("test-keys") == true)
+    .put("batteryPercent", batt.optInt("percent", -1))
+    .put("charging", batt.optBoolean("charging", false))
+    .toString()
+  }
   @JavascriptInterface fun runInTermux(cmd: String): String {
    val c = cmd.trim()
    if (c.isEmpty() || c.length > 500 || c.contains("\n")) return "❌ কমান্ড খালি/বেশি বড়/একাধিক লাইন — নিরাপত্তার জন্য এক লাইনের কমান্ড দাও।"
