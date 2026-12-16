@@ -10,6 +10,7 @@ Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও 
 - 🎨 নিজস্ব কালো-ক্রিমসন NetHunter-ধাঁচের পেশাদার ডিজাইন (অফিসিয়াল অ্যাসেট কপি নয়); থিম, নিজের accent রঙ, অ্যানিমেশন, ফন্ট ও density customize।
 - 📶🔵 WiFi/Bluetooth আইকন স্ট্যাটাস কার্ড (Home ও Network), root/battery স্ট্যাটাস।
 - 🐉 NetHunter ফিচার সেকশন: Rootless, Full/root, KeX, টুল ক্যাটাগরি ও wireless সীমা।
+- 🎨 প্রফেশনাল লোগো: shield + ড্রাগন ডানা + হুডেড হ্যাকার + terminal prompt (Android adaptive vector + অ্যাপের ভিতরে অ্যানিমেটেড SVG)। হোমে live hacker cartoon: টাইপিং হ্যাকার, ল্যাপটপ কোড, Tux, ড্রাগন, ম্যাট্রিক্স, গ্লিচ ও লাইভ টার্মিনাল; পারফরম্যান্সের জন্য অ্যানিমেশন অন/অফ টগল।
 - “100% powerful” দাবি করা হয়নি: monitor mode/injection/BadUSB উপযুক্ত root + NetHunter kernel ছাড়া হবে না।
 
 ## v1.4.0 — PREMIUM ফিচার

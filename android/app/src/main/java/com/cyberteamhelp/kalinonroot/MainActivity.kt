@@ -11,8 +11,8 @@ import android.os.*
 import android.webkit.*
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricPrompt
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import android.util.Base64
@@ -58,7 +58,10 @@ class MainActivity : AppCompatActivity() {
    terminalWriter = null; terminalProcess = null
    if (proc != null) {
     try {
-     if (Build.VERSION.SDK_INT >= 26) proc.toHandle().descendants().forEach { it.destroyForcibly() }
+     if (Build.VERSION.SDK_INT >= 26) {
+       val descendants = proc.toHandle().descendants().iterator()
+       while (descendants.hasNext()) descendants.next().destroyForcibly()
+      }
     } catch (_: Exception) {}
     try { proc.destroy() } catch (_: Exception) {}
     try { if (!proc.waitFor(700, TimeUnit.MILLISECONDS)) proc.destroyForcibly() } catch (_: Exception) {}
@@ -343,8 +346,15 @@ class MainActivity : AppCompatActivity() {
    return "✅ PIN মুছে ফেলা হয়েছে"
   }
   @JavascriptInterface fun biometricStatus(): String {
-   return when (BiometricManager.from(this@MainActivity)
-    .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)) {
+   if (Build.VERSION.SDK_INT < 28) return "Android 9+ লাগবে"
+   val manager = getSystemService(BiometricManager::class.java)
+    ?: return "বায়োমেট্রিক সার্ভিস পাওয়া যায়নি"
+   val result = if (Build.VERSION.SDK_INT >= 30) {
+    manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+   } else {
+    @Suppress("DEPRECATION") manager.canAuthenticate()
+   }
+   return when (result) {
     BiometricManager.BIOMETRIC_SUCCESS -> "পাওয়া যাচ্ছে ✅"
     BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> "এই ফোনে বায়োমেট্রিক হার্ডওয়্যার নেই"
     BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> "বায়োমেট্রিক এখন অনুপলব্ধ"
@@ -353,13 +363,26 @@ class MainActivity : AppCompatActivity() {
    }
   }
   @JavascriptInterface fun biometricUnlock(): String {
-   val status = BiometricManager.from(this@MainActivity)
-    .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
-   if (status != BiometricManager.BIOMETRIC_SUCCESS) return "⚠️ বায়োমেট্রিক: ${biometricStatus()}। PIN দাও।"
+   if (Build.VERSION.SDK_INT < 28) return "⚠️ বায়োমেট্রিকের জন্য Android 9+ লাগবে। PIN দাও।"
+   if (biometricStatus() != "পাওয়া যাচ্ছে ✅") return "⚠️ বায়োমেট্রিক: ${biometricStatus()}। PIN দাও।"
    runOnUiThread {
-    val prompt = BiometricPrompt(
-     this@MainActivity,
-     ContextCompat.getMainExecutor(this@MainActivity),
+    val prompt = BiometricPrompt.Builder(this@MainActivity)
+     .setTitle("CTH KALI আনলক")
+     .setSubtitle("ফিঙ্গারপ্রিন্ট বা ফেস দিয়ে আনলক করো")
+     .setNegativeButton("PIN ব্যবহার করবো", mainExecutor) { _, _ ->
+      web.evaluateJavascript(
+       "window.onBiometricResult && window.onBiometricResult(false," +
+        org.json.JSONObject.quote("PIN দিয়ে আনলক করো") + ")", null)
+     }
+     .apply {
+      if (Build.VERSION.SDK_INT >= 30) {
+       setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
+      }
+     }
+     .build()
+    prompt.authenticate(
+     CancellationSignal(),
+     mainExecutor,
      object : BiometricPrompt.AuthenticationCallback() {
       override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
        web.evaluateJavascript(
@@ -377,13 +400,6 @@ class MainActivity : AppCompatActivity() {
          org.json.JSONObject.quote("❌ বায়োমেট্রিক মিলেনি, আবার চেষ্টা করো বা PIN দাও") + ")", null)
       }
      })
-    val info = BiometricPrompt.PromptInfo.Builder()
-     .setTitle("CTH KALI আনলক")
-     .setSubtitle("ফিঙ্গারপ্রিন্ট বা ফেস দিয়ে আনলক করো")
-     .setNegativeButtonText("PIN ব্যবহার করবো")
-     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK)
-     .build()
-    prompt.authenticate(info)
    }
    return "👆 বায়োমেট্রিক যাচাই খুলছি…"
   }

@@ -137,6 +137,38 @@ input[type=color]{width:54px;height:38px;border:1px solid var(--accent);border-r
 select,input[type=number]{background:#020617;color:#fff;border:1px solid var(--accent);border-radius:10px;padding:9px}
 .pageTitle{margin:16px 2px 4px;font-size:24px;font-weight:900}
 .pageSub{color:#b6c2cf;margin:0 2px 10px;font-size:.92em}
+</style><style>
+/* professional logo + live hacker hero animation */
+.cthLogo{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(255,51,85,.55)) drop-shadow(0 0 10px rgba(34,211,238,.35));animation:logoFloat 3.2s ease-in-out infinite}
+.cthLogo.miniLogo{width:42px;height:42px;animation:none}
+.devCard .cthLogo{width:92px;height:92px}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+.logoEye{animation:logoBlink 3.4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes logoBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.logoWing{transform-box:fill-box;animation:wingFlap 1.8s ease-in-out infinite}
+.leftWing{transform-origin:100% 80%}.rightWing{transform-origin:0 80%;animation-delay:.15s}
+@keyframes wingFlap{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-2px)}}
+.circuitLine{animation:circuitDash 1.2s linear infinite}
+@keyframes circuitDash{to{stroke-dashoffset:-16}}
+.heroScene{display:block;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:22px;background:radial-gradient(520px 260px at 50% 0%,rgba(255,51,85,.28),transparent),linear-gradient(160deg,#16040a,#020617);padding:14px;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.heroScene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px);pointer-events:none;animation:scanMove 7s linear infinite}
+@keyframes scanMove{to{background-position:0 90px}}
+.heroSvg{width:100%;height:auto;display:block}
+.heroHacker{animation:hackerBob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes hackerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.typeArmL{animation:typeL .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:90% 10%}
+.typeArmR{animation:typeR .38s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:10% 10%}
+@keyframes typeL{from{transform:rotate(0)}to{transform:rotate(-7deg) translateY(2px)}}
+@keyframes typeR{from{transform:rotate(0)}to{transform:rotate(7deg) translateY(2px)}}
+.codeLine{stroke-dasharray:7 6;animation:codeDash 1s linear infinite}
+@keyframes codeDash{to{stroke-dashoffset:-26}}
+.heroDragon{animation:dragonFly 3s ease-in-out infinite;transform-box:fill-box}
+@keyframes dragonFly{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(-12px,-12px) rotate(4deg)}}
+.heroTux{animation:waddle 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+.heroRing{animation:ringPulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ringPulse{0%{transform:scale(.75);opacity:.75}100%{transform:scale(1.25);opacity:0}}
+.heroCaption{position:relative;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+body.no-anim .cthLogo,body.no-anim .heroScene:before,body.no-anim .heroSvg *{animation:none!important}
 </style></head><body><canvas id="matrix"></canvas><div id="lockOverlay" aria-modal="true" role="dialog">
 <div class="lockBox"><div class="lockIcon">🐉🔒</div><h2>CTH KALI</h2>
 <p class="small" data-bn="অ্যাপ লক করা আছে। PIN দাও অথবা বায়োমেট্রিক ব্যবহার করো।" data-en="App is locked. Enter PIN or use biometrics."></p>
@@ -144,17 +176,71 @@ select,input[type=number]{background:#020617;color:#fff;border:1px solid var(--a
 <button id="unlockBtn" data-bn="🔓 আনলক" data-en="🔓 Unlock">🔓 আনলক</button>
 <button id="bioUnlockBtn" class="ghost" data-bn="👆 বায়োমেট্রিক আনলক" data-en="👆 Biometric unlock">👆 বায়োমেট্রিক আনলক</button>
 <p class="small" id="lockMsg"></p></div></div><div id="topbar">
-<svg class="miniLogo" viewbox="0 0 100 100" aria-hidden="true"><path d="M50 5 L85 20 V50 C85 75 68 88 50 97 C32 88 15 75 15 50 V20Z" fill="#16040a" stroke="#ff3355" stroke-width="4"></path><circle cx="40" cy="47" r="5" fill="#22d3ee"></circle><circle cx="60" cy="47" r="5" fill="#22d3ee"></circle><path d="M36 66 Q50 74 64 66" stroke="#ff3355" stroke-width="4" fill="none"></path><text x="50" y="90" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">CTH</text></svg>
-<div><div class="brand">CTH <span>KALI</span></div><div class="pageName" id="pageName">🏠 হোম</div></div>
+<svg class="cthLogo miniLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
+<path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
+<path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
+<ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
+<path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
+</svg><div><div class="brand">CTH <span>KALI</span></div><div class="pageName" id="pageName">🏠 হোম</div></div>
 <div class="spacer"></div><button class="ghost" id="lockNowBtn" title="Lock">🔒</button>
-<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn="🏠 হোম" data-en="🏠 Home">🏠 হোম</span></button><button data-page="tools" role="tab"><span data-bn="🛠️ টুলস" data-en="🛠️ Tools">🛠️ টুলস</span></button><button data-page="terminal" role="tab"><span data-bn="⌨️ টার্মিনাল" data-en="⌨️ Terminal">⌨️ টার্মিনাল</span></button><button data-page="network" role="tab"><span data-bn="📡 নেটওয়ার্ক" data-en="📡 Network">📡 নেটওয়ার্ক</span></button><button data-page="learn" role="tab"><span data-bn="🎓 শেখা" data-en="🎓 Learn">🎓 শেখা</span></button><button data-page="settings" role="tab"><span data-bn="⚙️ সেটিংস" data-en="⚙️ Settings">⚙️ সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle">🏠 <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg viewbox="0 0 100 100"><path d="M50 5 L85 20 V50 C85 75 68 88 50 97 C32 88 15 75 15 50 V20Z" fill="#03170d" stroke="#00ff88" stroke-width="3"></path><path d="M30 38 Q50 15 70 38 L64 68 Q50 78 36 68Z" fill="#0a2e1a" stroke="#00e5ff"></path><circle class="eye" cx="42" cy="48" r="4" fill="#00ff88"></circle><circle class="eye" cx="58" cy="48" r="4" fill="#00ff88"></circle><path d="M38 64 Q50 70 62 64" stroke="#ff2d55" stroke-width="3" fill="none"></path><text x="50" y="90" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">KALI</text></svg></div>
+<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn="🏠 হোম" data-en="🏠 Home">🏠 হোম</span></button><button data-page="tools" role="tab"><span data-bn="🛠️ টুলস" data-en="🛠️ Tools">🛠️ টুলস</span></button><button data-page="terminal" role="tab"><span data-bn="⌨️ টার্মিনাল" data-en="⌨️ Terminal">⌨️ টার্মিনাল</span></button><button data-page="network" role="tab"><span data-bn="📡 নেটওয়ার্ক" data-en="📡 Network">📡 নেটওয়ার্ক</span></button><button data-page="learn" role="tab"><span data-bn="🎓 শেখা" data-en="🎓 Learn">🎓 শেখা</span></button><button data-page="settings" role="tab"><span data-bn="⚙️ সেটিংস" data-en="⚙️ Settings">⚙️ সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle">🏠 <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
+<path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
+<path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
+<ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
+<path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
+</svg></div>
 <header><div class="mascots"><svg class="penguin" viewbox="0 0 64 76" aria-label="Linux penguin"><ellipse cx="32" cy="42" rx="22" ry="30" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"></ellipse><ellipse cx="32" cy="50" rx="13" ry="20" fill="#f8fafc"></ellipse><circle cx="25" cy="28" r="3.4" fill="#fff"></circle><circle cx="39" cy="28" r="3.4" fill="#fff"></circle><circle cx="25" cy="28" r="1.6" fill="#0f172a"></circle><circle cx="39" cy="28" r="1.6" fill="#0f172a"></circle><path d="M27 34 L37 34 L32 40Z" fill="#f59e0b"></path><path d="M11 42 Q2 52 10 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M53 42 Q62 52 54 60" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round"></path><ellipse cx="23" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse><ellipse cx="41" cy="73" rx="8" ry="3" fill="#f59e0b"></ellipse></svg><div class="dragonFly">🐉</div></div><div class="title glitch">CTH <span>KALI</span> NON-ROOT</div>
 <div class="sub">Kali NetHunter — নন-রুট ও রুট, দুই ফোনেই Kali Linux<br>MEHEBUB HASAN SHIMUL · CYBER TEAM HELP</div>
 <div class="row" style="justify-content:center;margin-top:10px"></div><div id="bootTerm" aria-hidden="true"></div></header>
 
 <div class="warn" data-bn="⚠️ সৎ কথা: এটা অফিসিয়াল Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; পদ্ধতি (Termux-এর ভিতরে)। রুট/কার্নেল ছাড়া WiFi monitor mode, packet injection, BadUSB চলবে না। শুধু নিজের ডিভাইস/নেটওয়ার্কে, অনুমতি নিয়ে শেখার জন্য ব্যবহার করো। অন্যের সিস্টেমে অনুমতি ছাড়া টেস্ট করা অপরাধ।" data-en="⚠️ Honest note: this is the official Kali NetHunter &lt;b&gt;Rootless&lt;/b&gt; method (inside Termux). Without root/kernel, WiFi monitor mode, packet injection and BadUSB will not work. Use only on your own devices/networks with permission. Testing others' systems without permission is a crime."></div>
 
-<section class="card pageCard"><h2>📡 লাইভ স্ট্যাটাস</h2>
+<section class="heroScene" aria-label="Live hacker animation">
+<svg class="heroSvg" viewbox="0 0 380 230" role="img" aria-label="Animated hooded hacker cartoon with Tux and dragon">
+<defs><lineargradient id="heroGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<circle class="heroRing" cx="190" cy="112" r="78" fill="none" stroke="#ff3355" stroke-width="2"></circle>
+<circle cx="190" cy="112" r="86" fill="none" stroke="#22d3ee" stroke-opacity=".25" stroke-dasharray="5 8"></circle>
+<g font-family="monospace" font-size="11" fill="#22d3ee" opacity=".75">
+<text x="18" y="34">0101 KALI</text><text x="292" y="42">root@cth:~#</text><text x="24" y="196">nethunter</text><text x="292" y="198">bootkali</text></g>
+<g class="heroTux"><ellipse cx="62" cy="150" rx="27" ry="38" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"></ellipse><ellipse cx="62" cy="160" rx="16" ry="25" fill="#f8fafc"></ellipse><circle cx="53" cy="132" r="3" fill="#fff"></circle><circle cx="71" cy="132" r="3" fill="#fff"></circle><path d="M55 140 L69 140 L62 148Z" fill="#f59e0b"></path><ellipse cx="50" cy="190" rx="10" ry="4" fill="#f59e0b"></ellipse><ellipse cx="74" cy="190" rx="10" ry="4" fill="#f59e0b"></ellipse></g>
+<g class="heroDragon"><text x="306" y="112" font-size="58">🐉</text></g>
+<g class="heroHacker">
+<path d="M132 112 C132 58 156 34 190 34 C224 34 248 58 248 112 L238 158 C218 172 162 172 142 158Z" fill="#111827" stroke="url(#heroGlow)" stroke-width="3"></path>
+<path d="M150 110 C150 76 166 58 190 58 C214 58 230 76 230 110 C230 140 214 156 190 156 C166 156 150 140 150 110Z" fill="#020617"></path>
+<ellipse class="logoEye" cx="174" cy="106" rx="7" ry="4" fill="#22d3ee"></ellipse><ellipse class="logoEye" cx="206" cy="106" rx="7" ry="4" fill="#ff3355"></ellipse>
+<path d="M168 132 Q190 143 212 132" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"></path>
+<path class="typeArmL" d="M148 150 C128 164 122 178 130 190 L158 178Z" fill="#1f2937" stroke="#ff3355"></path>
+<path class="typeArmR" d="M232 150 C252 164 258 178 250 190 L222 178Z" fill="#1f2937" stroke="#22d3ee"></path>
+</g>
+<g><rect x="132" y="168" width="116" height="42" rx="8" fill="#020617" stroke="#22d3ee" stroke-width="2"></rect>
+<path class="codeLine" d="M144 182 H224 M144 194 H204" stroke="#7CFC9A" stroke-width="4" stroke-linecap="round"></path>
+<path d="M122 212 H258 L246 224 H134Z" fill="#1f2937" stroke="#ff3355"></path></g>
+</svg>
+<div class="heroCaption"><div><b>🐉 LIVE HACKER MODE</b><div class="small">হুডেড হ্যাকার কার্টুন · লাইভ টার্মিনাল টাইপিং · ম্যাট্রিক্স · গ্লিচ · Tux ও ড্রাগন</div></div>
+<button class="ghost" id="heroAnimToggle">✨ অ্যানিমেশন অন/অফ</button></div>
+</section><section class="card pageCard"><h2>📡 লাইভ স্ট্যাটাস</h2>
 <div class="statusGrid">
 <div class="statusCard"><div class="bigIcon">📶</div><b>WiFi</b><div class="st" id="homeWifiStatus">চেক করা হয়নি</div></div>
 <div class="statusCard"><div class="bigIcon">🔵</div><b>Bluetooth</b><div class="st" id="homeBtStatus">চেক করা হয়নি</div></div>
@@ -479,10 +565,10 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 <div class="card"><h2 data-bn="🚫 নন-রুটে যা হবে না (সৎ সীমা)" data-en="🚫 What non-root cannot do"></h2>
 <ul>
 <li data-bn="WiFi monitor mode / packet injection — বিশেষ কার্নেল+ড্রাইভার লাগে" data-en="WiFi monitor mode / packet injection — needs special kernel+driver">
-<li data-bn="BadUSB / HID আক্রমণ — রুট+কার্নেল লাগে" data-en="BadUSB / HID attacks — needs root+kernel">
-<li data-bn="বাইরের WiFi অ্যাডাপ্টার দিয়ে মনিটর মোড — ফোনে ড্রাইভার নেই" data-en="External WiFi adapter monitor mode — no driver on phone">
-<li data-bn="সিস্টেম-স্তরের কাজ — Termux স্যান্ডবক্সের ভিতরেই সীমাবদ্ধ" data-en="System-level tasks — limited to Termux sandbox">
-</ul>
+</li><li data-bn="BadUSB / HID আক্রমণ — রুট+কার্নেল লাগে" data-en="BadUSB / HID attacks — needs root+kernel">
+</li><li data-bn="বাইরের WiFi অ্যাডাপ্টার দিয়ে মনিটর মোড — ফোনে ড্রাইভার নেই" data-en="External WiFi adapter monitor mode — no driver on phone">
+</li><li data-bn="সিস্টেম-স্তরের কাজ — Termux স্যান্ডবক্সের ভিতরেই সীমাবদ্ধ" data-en="System-level tasks — limited to Termux sandbox">
+</li></ul>
 <p data-bn="✅ যা হবে: Kali টুল শেখা, নিজের নেটওয়ার্ক স্ক্যান, DNS/WHOIS, হ্যাশ, স্ক্রিপ্টিং, KeX ডেস্কটপ, CTF অনুশীলন।" data-en="✅ What works: learning Kali tools, scanning your own network, DNS/WHOIS, hashing, scripting, KeX desktop, CTF practice."></p></div>
 <div class="card"><h2 data-bn="⚖️ নিরাপত্তা ও আইন" data-en="⚖️ Safety &amp; law"></h2>
 <p data-bn="শুধু নিজের ডিভাইস, নিজের নেটওয়ার্ক, বা লিখিত অনুমতি আছে এমন সিস্টেমে টেস্ট করো। অনুমতি ছাড়া অন্যের সিস্টেমে ঢোকা/স্ক্যান করা বাংলাদেশের আইনে অপরাধ হতে পারে। শেখার জন্য নিজের রাউটার, নিজের ফোন, CTF ল্যাব ব্যবহার করো।" data-en="Test only your own devices, your own network, or systems with written permission. Unauthorized access/scanning can be a crime under Bangladesh law. Learn on your own router, phone, and CTF labs."></p>
@@ -512,7 +598,23 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 <button class="ghost" onclick="resetSettings()">↩️ <span data-bn="সেটিংস রিসেট" data-en="Reset settings"></span></button></div></section>
 
 <section class="card devCard pageCard"><h2 data-bn="👨‍💻 ডেভেলপার" data-en="👨‍💻 Developer"></h2>
-<div class="logoWrap"><svg viewbox="0 0 100 100" style="width:72px;height:72px"><path d="M50 5 L85 20 V50 C85 75 68 88 50 97 C32 88 15 75 15 50 V20Z" fill="#03170d" stroke="#00ff88" stroke-width="3"></path><path d="M30 38 Q50 15 70 38 L64 68 Q50 78 36 68Z" fill="#0a2e1a" stroke="#00e5ff"></path><circle class="eye" cx="42" cy="48" r="4" fill="#00ff88"></circle><circle class="eye" cx="58" cy="48" r="4" fill="#00ff88"></circle><path d="M38 64 Q50 70 62 64" stroke="#ff2d55" stroke-width="3" fill="none"></path><text x="50" y="90" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">KALI</text></svg></div>
+<div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
+<defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
+<lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3355"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
+<path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
+<path d="M60 13 L95 26 V57 C95 79 81 94 60 104 C39 94 25 79 25 57 V26Z" fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1.5"></path>
+<path class="logoWing leftWing" d="M35 48 C20 38 12 40 7 31 C18 31 24 25 27 17 C31 29 36 35 42 40Z" fill="#7f1d2d" stroke="#ff3355"></path>
+<path class="logoWing rightWing" d="M85 48 C100 38 108 40 113 31 C102 31 96 25 93 17 C89 29 84 35 78 40Z" fill="#164e63" stroke="#22d3ee"></path>
+<path d="M34 58 C34 34 45 22 60 22 C75 22 86 34 86 58 L80 82 C70 90 50 90 40 82Z" fill="#111827" stroke="#e5e7eb" stroke-opacity=".55" stroke-width="2"></path>
+<path d="M42 57 C42 42 50 33 60 33 C70 33 78 42 78 57 C78 72 70 81 60 81 C50 81 42 72 42 57Z" fill="#020617"></path>
+<ellipse class="logoEye" cx="52" cy="56" rx="4.5" ry="3" fill="#22d3ee"></ellipse>
+<ellipse class="logoEye" cx="68" cy="56" rx="4.5" ry="3" fill="#ff3355"></ellipse>
+<path d="M48 70 Q60 76 72 70" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M38 88 L50 96 H70 L82 88 L76 101 H44Z" fill="#1f2937" stroke="#22d3ee" stroke-opacity=".6"></path>
+<path d="M48 94 l5 4 -5 4 M58 102 h10" fill="none" stroke="#7CFC9A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="31" cy="72" r="2.4" fill="#22d3ee"></circle><circle cx="89" cy="72" r="2.4" fill="#ff3355"></circle>
+<path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
+</svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
 <p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v1.5.0</b> · CTH KALI NON-ROOT</p>
@@ -1181,4 +1283,14 @@ function biometricUnlock(){
 /* initial page from hash */
 showPage((location.hash||'#home').slice(1));
 refreshNetworkStatus();
+</script><script>
+/* hero animation performance toggle (shares settings.anim) */
+(function(){
+ var b=document.getElementById('heroAnimToggle');
+ function label(){if(b)b.textContent=settings.anim?'⏸️ অ্যানিমেশন বন্ধ':'▶️ অ্যানিমেশন চালু'}
+ if(b)b.onclick=function(){settings.anim=!settings.anim;saveSettings();applySettings();label()};
+ label();
+ var setAnim=document.getElementById('setAnim');
+ if(setAnim)setAnim.addEventListener('change',label);
+})();
 </script></body></html>
