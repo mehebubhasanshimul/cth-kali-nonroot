@@ -10,6 +10,18 @@ import android.net.wifi.WifiManager
 import android.os.*
 import android.webkit.*
 import android.widget.Toast
+import android.widget.FrameLayout
+import android.widget.TextView
+import android.graphics.Color
+import android.view.Gravity
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
+import android.provider.Settings
+import android.net.ConnectivityManager
+import android.net.Uri
+import android.hardware.SensorManager
+import android.hardware.camera2.CameraManager
 import androidx.appcompat.app.AppCompatActivity
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
@@ -37,9 +49,42 @@ class MainActivity : AppCompatActivity() {
   web.settings.allowFileAccess = true
   web.webViewClient = WebViewClient()
   web.addJavascriptInterface(Bridge(), "CTHNative")
-  setContentView(web)
+  // Fullscreen immersive mobile app + splash
+  val frame = FrameLayout(this)
+  frame.addView(web, FrameLayout.LayoutParams(-1, -1))
+  val splash = TextView(this).apply {
+   text = "🐉\nCTH KALI\nMEHEBUB HASAN SHIMUL · CYBER TEAM HELP"
+   gravity = Gravity.CENTER; textSize = 26f; setTextColor(Color.WHITE)
+   setBackgroundColor(Color.rgb(7, 4, 8))
+  }
+  frame.addView(splash, FrameLayout.LayoutParams(-1, -1))
+  setContentView(frame)
+  hideSystemBars()
+  web.webViewClient = object : WebViewClient() {
+   override fun onPageFinished(view: WebView?, url: String?) {
+    splash.animate().alpha(0f).setDuration(450).withEndAction { frame.removeView(splash) }.start()
+    hideSystemBars()
+   }
+  }
   web.loadUrl("file:///android_asset/index.html")
  }
+ private fun hideSystemBars() {
+  try {
+   if (Build.VERSION.SDK_INT >= 30) {
+    window.setDecorFitsSystemWindows(false)
+    window.insetsController?.let {
+     it.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
+     it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
+   } else {
+    @Suppress("DEPRECATION")
+    window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+     or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+     or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
+   }
+  } catch (_: Exception) {}
+ }
+ override fun onWindowFocusChanged(hasFocus: Boolean) { super.onWindowFocusChanged(hasFocus); if (hasFocus) hideSystemBars() }
  override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
  override fun onDestroy() { stopTerminalInternal(); super.onDestroy() }
  // ---- Real in-app terminal: persistent Android sh, or su when rooted ----
@@ -77,6 +122,8 @@ class MainActivity : AppCompatActivity() {
     val env = pb.environment()
     env["HOME"] = filesDir.absolutePath
     env["TERM"] = "xterm-256color"
+    env["PS1"] = "cth@kali:\\w\\$ "
+    env["CTH_KALI"] = "1.6.0"
     env["PATH"] = "/system/bin:/system/xbin:/vendor/bin:" + (env["PATH"] ?: "")
     val proc = pb.start()
     terminalProcess = proc
@@ -101,7 +148,7 @@ class MainActivity : AppCompatActivity() {
     }.apply { isDaemon = true; start() }
     // Show starting directory through the same completion marker the UI parses.
     terminalWriter?.apply {
-     write("echo __CTH_DONE__:\$?:\$PWD\n"); flush()
+     write("alias ll='ls -la'; alias cls='clear'; alias ports='ss -tuln 2>/dev/null || netstat -tuln'; alias myip='ip addr | grep inet'; alias batt='dumpsys battery | head -20'\n"); write("echo __CTH_DONE__:\$?:\$PWD\n"); flush()
     }
     if (root) "🔐 Root shell (su) চালু — Magisk অনুমতি লাগতে পারে। Full NetHunter থাকলে: bootkali"
     else "✅ Android shell (sh) চালু। Kali কমান্ডের জন্য Termux-এ nethunter ব্যবহার করো।"
@@ -288,7 +335,7 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "1.5.0"
+  @JavascriptInterface fun appVersion(): String = "1.6.0"
   @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
   @JavascriptInterface fun terminalStop(): String {
    stopTerminalInternal(); pushTerminalState("⏹️ থামানো")
@@ -555,6 +602,241 @@ class MainActivity : AppCompatActivity() {
     val i = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
     startActivity(i); "📷 ক্যামেরা খুললাম। QR স্ক্যানের জন্য ফোনের ক্যামেরা/QR স্ক্যানার অ্যাপ ব্যবহার করো — লিংক খোলার আগে ঠিকানা যাচাই করো (ফিশিং সতর্কতা)।"
    } catch (e: Exception) { "❌ ক্যামেরা খোলা যায়নি: ${e.message}" }
+  }
+
+  private fun pushTools(t: String) = runOnUiThread {
+   web.evaluateJavascript("window.onToolsResult && window.onToolsResult(" + org.json.JSONObject.quote(t) + ")", null)
+  }
+  @JavascriptInterface fun deviceFull(): String {
+   val am = getSystemService(ActivityManager::class.java); val mi = ActivityManager.MemoryInfo(); am.getMemoryInfo(mi)
+   val st = StatFs(Environment.getDataDirectory().path)
+   val dm = resources.displayMetrics
+   val sensors = try { getSystemService(SensorManager::class.java).getSensorList(android.hardware.Sensor.TYPE_ALL) } catch (_: Exception) { emptyList() }
+   val cams = try { getSystemService(CameraManager::class.java).cameraIdList } catch (_: Exception) { emptyArray<String>() }
+   val batt = try { org.json.JSONObject(batteryInfo()) } catch (_: Exception) { org.json.JSONObject() }
+   return "📱 ${Build.MANUFACTURER} ${Build.BRAND} ${Build.MODEL} (${Build.DEVICE})\n" +
+    "Android ${Build.VERSION.RELEASE} · API ${Build.VERSION.SDK_INT} · Security patch ${Build.VERSION.SECURITY_PATCH}\n" +
+    "CPU: ${Runtime.getRuntime().availableProcessors()} cores · ${Build.SUPPORTED_ABIS.joinToString()} · ${Build.HARDWARE}\n" +
+    "RAM: ফাঁকা ${mi.availMem/1048576} MB / মোট ${mi.totalMem/1048576} MB\n" +
+    "Storage: ফাঁকা ${st.availableBytes/1073741824} GB / মোট ${st.totalBytes/1073741824} GB\n" +
+    "Display: ${dm.widthPixels}×${dm.heightPixels} · ${dm.densityDpi} dpi\n" +
+    "Sensors (${sensors.size}): " + sensors.take(14).joinToString(", ") { it.name } + "\n" +
+    "Camera: ${cams.size}টি (${cams.joinToString()})\n" +
+    "Battery: ${batt.optInt("percent",-1)}% · ${batt.optDouble("temperature",0.0)}°C · ${batt.optDouble("voltage",0.0)}V · Health ${batt.optString("health")}\n" +
+    "Kernel: ${System.getProperty("os.version")}\nFingerprint: ${Build.FINGERPRINT}"
+  }
+  @JavascriptInterface fun netDetails(): String {
+   val wm = applicationContext.getSystemService(WifiManager::class.java)
+   @Suppress("DEPRECATION") val dhcp = try { wm.dhcpInfo } catch (_: Exception) { null }
+   fun ipStr(v: Int) = "${v and 255}.${v shr 8 and 255}.${v shr 16 and 255}.${v shr 24 and 255}"
+   val cm = getSystemService(ConnectivityManager::class.java)
+   val lp = try { cm.getLinkProperties(cm.activeNetwork) } catch (_: Exception) { null }
+   val dns = lp?.dnsServers?.joinToString { it.hostAddress ?: "" } ?: ""
+   val addrs = lp?.linkAddresses?.joinToString { it.toString() } ?: ""
+   @Suppress("DEPRECATION") val info = try { wm.connectionInfo } catch (_: Exception) { null }
+   return "📶 SSID: ${info?.ssid ?: "—"}\nLocal IP: ${if (dhcp!=null) ipStr(dhcp.ipAddress) else "—"}\n" +
+    "Gateway: ${if (dhcp!=null) ipStr(dhcp.gateway) else "—"}\nNetmask: ${if (dhcp!=null) ipStr(dhcp.netmask) else "—"}\n" +
+    "DNS: ${if (dns.isNotEmpty()) dns else if (dhcp!=null) ipStr(dhcp.dns1)+", "+ipStr(dhcp.dns2) else "—"}\n" +
+    "Addresses: $addrs\nSignal: ${info?.rssi ?: -100} dBm · Link ${info?.linkSpeed ?: 0} Mbps · ${info?.frequency ?: 0} MHz\nBSSID: ${info?.bssid ?: "—"}"
+  }
+  @JavascriptInterface fun publicIp(): String {
+   Thread {
+    val out = try {
+     val c = URL("https://api.ipify.org").openConnection() as HttpURLConnection
+     c.connectTimeout = 6000; c.readTimeout = 6000
+     "🌍 Public IP: " + c.inputStream.bufferedReader().readText().trim() + "\n(এটা তোমার ইন্টারনেট সংযোগের বাইরের ঠিকানা)"
+    } catch (e: Exception) { "❌ Public IP পাওয়া যায়নি (ইন্টারনেট আছে তো?): ${e.message}" }
+    pushTools(out)
+   }.start()
+   return "🌍 Public IP দেখছি…"
+  }
+  @JavascriptInterface fun speedTest(): String {
+   Thread {
+    val out = try {
+     val bytes = 5000000
+     val c = URL("https://speed.cloudflare.com/__down?bytes=$bytes").openConnection() as HttpURLConnection
+     c.connectTimeout = 8000; c.readTimeout = 20000
+     val t0 = System.currentTimeMillis(); var total = 0L
+     c.inputStream.use { input -> val buf = ByteArray(65536); while (true) { val n = input.read(buf); if (n < 0) break; total += n } }
+     val sec = (System.currentTimeMillis() - t0) / 1000.0
+     val mbps = if (sec > 0) total * 8.0 / sec / 1000000.0 else 0.0
+     "🚀 ডাউনলোড স্পিড: ${String.format("%.1f", mbps)} Mbps\n(${total/1048576} MB, ${String.format("%.1f", sec)} সেকেন্ড, Cloudflare টেস্ট ফাইল)\nআপলোড/পিংসহ পুরো টেস্ট: fast.com"
+    } catch (e: Exception) { "❌ স্পিড টেস্ট ব্যর্থ: ${e.message}\nfast.com বাটনে পুরো টেস্ট করো।" }
+    pushTools(out)
+   }.start()
+   return "🚀 স্পিড টেস্ট চলছে (৫ MB ডাউনলোড)…"
+  }
+  private fun dirSize(f: File, depth: Int = 0): Long {
+   if (depth > 4) return 0
+   return try {
+    if (f.isFile) f.length() else f.listFiles()?.sumOf { dirSize(it, depth + 1) } ?: 0
+   } catch (_: Exception) { 0 }
+  }
+  @JavascriptInterface fun clearCache(): String {
+   var freed = 0L
+   listOf(cacheDir, externalCacheDir).filterNotNull().forEach { d ->
+    freed += dirSize(d)
+    try { d.deleteRecursively(); d.mkdirs() } catch (_: Exception) {}
+   }
+   return "🧹 নিজের অ্যাপের ক্যাশ পরিষ্কার: ${freed/1048576} MB মুক্ত হলো।\nঅন্য অ্যাপের ক্যাশ Android অনুমতি ছাড়া মোছা যায় না — Settings → Apps → অ্যাপ → Storage → Clear cache।"
+  }
+  @JavascriptInterface fun storageScan(): String {
+   Thread {
+    val base = Environment.getExternalStorageDirectory()
+    val names = listOf("Download","DCIM","Pictures","Movies","Music","Documents","Android/media","WhatsApp","Telegram")
+    val rows = names.map { n -> n to dirSize(File(base, n)) }.filter { it.second > 0 }.sortedByDescending { it.second }
+    val st = StatFs(Environment.getDataDirectory().path)
+    pushTools("💾 স্টোরেজ: ফাঁকা ${st.availableBytes/1073741824} GB / মোট ${st.totalBytes/1073741824} GB\n" +
+     if (rows.isEmpty()) "বড় ফোল্ডার পড়া যায়নি (অনুমতি/ফোনের সীমা)। Settings → Storage দেখো।"
+     else rows.joinToString("\n") { "• ${it.first}: ${it.second/1048576} MB" } +
+     "\n\nবড় ফাইল মুছতে ফাইল ম্যানেজারে ওই ফোল্ডার খোলো। জরুরি ফাইল আগে ব্যাকআপ নাও।")
+   }.start()
+   return "💾 স্টোরেজ বিশ্লেষণ চলছে…"
+  }
+  @JavascriptInterface fun ramClean(): String {
+   val am = getSystemService(ActivityManager::class.java)
+   fun avail(): Long { val mi = ActivityManager.MemoryInfo(); am.getMemoryInfo(mi); return mi.availMem / 1048576 }
+   val before = avail()
+   try { am.killBackgroundProcesses(packageName) } catch (_: Exception) {}
+   System.gc()
+   val after = avail()
+   return "🧠 RAM: আগে ফাঁকা $before MB → এখন $after MB\nসৎ কথা: Android নিজেই RAM সামলায়; অন্য অ্যাপ জোর করে বন্ধ করলে ব্যাটারি বেশি খরচ হয়। আসল ফাস্ট মেথড নিচে লেখা আছে।"
+  }
+  @JavascriptInterface fun appScan(): String {
+   Thread {
+    try {
+     val pm = packageManager
+     val apps = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+     val dangerous = listOf("android.permission.READ_SMS","android.permission.RECEIVE_SMS","android.permission.READ_CONTACTS",
+      "android.permission.RECORD_AUDIO","android.permission.CAMERA","android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.SYSTEM_ALERT_WINDOW","android.permission.BIND_ACCESSIBILITY_SERVICE","android.permission.REQUEST_INSTALL_PACKAGES")
+     data class Row(val label: String, val pkg: String, val score: Int, val why: String)
+     val rows = mutableListOf<Row>()
+     for (p in apps) {
+      if ((p.applicationInfo?.flags ?: 0) and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) continue
+      val perms = (p.requestedPermissions ?: emptyArray()).toList()
+      val hits = dangerous.filter { perms.contains(it) }
+      val installer = try {
+       if (Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(p.packageName).installingPackageName
+       else @Suppress("DEPRECATION") pm.getInstallerPackageName(p.packageName)
+      } catch (_: Exception) { null }
+      val sideload = installer == null || installer == "com.android.packageinstaller" || installer.contains("chrome")
+      var score = hits.size * 2 + if (sideload) 3 else 0
+      if (perms.contains("android.permission.BIND_ACCESSIBILITY_SERVICE")) score += 4
+      if (score >= 5) {
+       val label = try { pm.getApplicationLabel(p.applicationInfo!!).toString() } catch (_: Exception) { p.packageName }
+       rows.add(Row(label, p.packageName, score,
+        (if (sideload) "Play Store-এর বাইরে থেকে ইনস্টল; " else "") + "সংবেদনশীল অনুমতি ${hits.size}টি"))
+      }
+     }
+     rows.sortByDescending { it.score }
+     pushTools("🛡️ অ্যাপ স্ক্যান: ${apps.size}টি অ্যাপ দেখলাম, সন্দেহজনক চিহ্ন ${rows.size}টিতে\n" +
+      if (rows.isEmpty()) "✅ বড় সন্দেহজনক চিহ্ন পাইনি। তবু Play Protect স্ক্যান চালাও।"
+      else rows.take(15).joinToString("\n") { "⚠️ ${it.label} (${it.pkg})\n   ${it.why}" } +
+      "\n\n⚠️ এটা ভাইরাস নিশ্চিত করে না — শুধু সন্দেহের চিহ্ন। অচেনা অ্যাপ হলে আনইনস্টল করো, তারপর Play Store → Play Protect → Scan চালাও।")
+    } catch (e: Exception) { pushTools("❌ স্ক্যান ব্যর্থ: ${e.message}") }
+   }.start()
+   return "🛡️ ইনস্টল করা অ্যাপ স্ক্যান চলছে…"
+  }
+  private fun openIntent(i: Intent, ok: String, fail: String): String =
+   try { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); ok } catch (e: Exception) { fail }
+  @JavascriptInterface fun openDev(): String = openIntent(
+   Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS),
+   "👨‍💻 Developer Options খুললাম। না থাকলে About phone → Build number-এ ৭ বার ট্যাপ করো।",
+   "❌ Developer Options সরাসরি খোলা গেল না। Settings → About phone → Build number ৭ বার ট্যাপ → Developer options।")
+  @JavascriptInterface fun openAbout(): String = openIntent(
+   Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), "📱 About Phone খুললাম। Build number-এ ৭ বার ট্যাপে Developer Options চালু হয়।",
+   "❌ About Phone খোলা গেল না। Settings থেকে যাও।")
+  @JavascriptInterface fun openBatteryOpt(): String = openIntent(
+   Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+   "🔋 Battery Optimization খুললাম। Termux/NetHunter-কে Don't optimize দিলে ব্যাকগ্রাউন্ডে বন্ধ হবে না।",
+   "❌ খোলা গেল না। Settings → Battery → Battery optimization।")
+  @JavascriptInterface fun openAutostart(): String {
+   val comps = listOf(
+    ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
+    ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"),
+    ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"))
+   for (c in comps) {
+    try { startActivity(Intent().setComponent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return "🚀 Autostart সেটিংস খুললাম। Termux-এর Autostart চালু রাখো।" } catch (_: Exception) {}
+   }
+   return "ℹ️ এই ফোনে সরাসরি Autostart পেজ পাইনি। MIUI: Settings → Apps → Permissions → Autostart। অন্য ফোনে Settings-এ 'autostart' খুঁজো।"
+  }
+  @JavascriptInterface fun openSecurity(): String = openIntent(
+   Intent(Settings.ACTION_SECURITY_SETTINGS), "🛡️ Security Settings খুললাম।", "❌ খোলা গেল না। Settings → Security।")
+  @JavascriptInterface fun openAccessibility(): String = openIntent(
+   Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+   "♿ Accessibility খুললাম। ⚠️ অচেনা অ্যাপকে Accessibility অনুমতি দিও না — এটা সবচেয়ে শক্তিশালী অনুমতিগুলোর একটি।",
+   "❌ খোলা গেল না। Settings → Accessibility।")
+  @JavascriptInterface fun dialCode(code: String): String {
+   val c = code.trim()
+   if (!c.matches(Regex("[*#0-9]{3,20}"))) return "❌ কোড ঠিক নয়"
+   return openIntent(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(c))),
+    "📞 ডায়ালারে কোড বসালাম: $c (কিছু কোড ডায়ালার থেকে সরাসরি টাইপ করতে হয়)",
+    "📋 কোড কপি করা আছে, ডায়ালারে নিজে বসাও: $c")
+  }
+
+  private fun pushUpdate(t: String) = runOnUiThread {
+   web.evaluateJavascript("window.onUpdateProgress && window.onUpdateProgress(" + org.json.JSONObject.quote(t) + ")", null)
+  }
+  @JavascriptInterface fun canInstallApk(): Boolean =
+   Build.VERSION.SDK_INT < 26 || packageManager.canRequestPackageInstalls()
+  @JavascriptInterface fun openInstallPermission(): String = openIntent(
+   Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")),
+   "⚙️ 'Install unknown apps' অনুমতি পেজ খুললাম। CTH KALI-এর জন্য Allow দাও, তারপর ফিরে এসে আবার ডাউনলোড চাপো।",
+   "❌ অনুমতি পেজ খোলা গেল না। Settings → Apps → CTH KALI → Install unknown apps → Allow।")
+  @JavascriptInterface fun downloadUpdate(url: String): String {
+   val u = url.trim()
+   // Only this project's GitHub release APK
+   if (!u.startsWith("https://github.com/mehebubhasanshimul/cth-kali-nonroot/releases/download/") || !u.endsWith(".apk"))
+    return "❌ নিরাপত্তা: শুধু অফিসিয়াল GitHub রিলিজের APK ডাউনলোড হবে।"
+   Thread {
+    try {
+     pushUpdate("⬇️ ডাউনলোড শুরু…")
+     val dir = File(cacheDir, "updates").apply { mkdirs() }
+     val outFile = File(dir, "cth-kali-update.apk")
+     var conn = URL(u).openConnection() as HttpURLConnection
+     conn.instanceFollowRedirects = true; conn.connectTimeout = 10000; conn.readTimeout = 30000
+     conn.setRequestProperty("User-Agent", "CTH-KALI-Updater")
+     if (conn.responseCode in 300..399) {
+      val loc = conn.getHeaderField("Location") ?: throw Exception("redirect ঠিকানা নেই")
+      conn.disconnect()
+      conn = URL(loc).openConnection() as HttpURLConnection
+      conn.connectTimeout = 10000; conn.readTimeout = 30000
+     }
+     if (conn.responseCode != 200) throw Exception("HTTP ${conn.responseCode}")
+     val total = conn.contentLengthLong
+     var done = 0L; var lastPct = -1
+     conn.inputStream.use { input ->
+      FileOutputStream(outFile).use { out ->
+       val buf = ByteArray(65536)
+       while (true) {
+        val n = input.read(buf); if (n < 0) break
+        out.write(buf, 0, n); done += n
+        if (total > 0) {
+         val pct = (done * 100 / total).toInt()
+         if (pct != lastPct && pct % 2 == 0) { lastPct = pct; pushUpdate("⬇️ ডাউনলোড হচ্ছে… $pct% (${done/1048576}/${total/1048576} MB)") }
+        }
+       }
+      }
+     }
+     if (done < 100000) throw Exception("ফাইল অসম্পূর্ণ (${done} bytes)")
+     pushUpdate("✅ ডাউনলোড শেষ (${done/1048576} MB)। ইনস্টল খুলছি…")
+     runOnUiThread {
+      try {
+       if (!canInstallApk()) { pushUpdate(openInstallPermission()); return@runOnUiThread }
+       val uri = androidx.core.content.FileProvider.getUriForFile(
+        this@MainActivity, "com.cyberteamhelp.kalinonroot.fileprovider", outFile)
+       val intent = Intent(Intent.ACTION_VIEW).apply {
+        setDataAndType(uri, "application/vnd.android.package-archive")
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+       }
+       startActivity(intent)
+       pushUpdate("📦 ইনস্টলার খুলেছে — Install/Update চাপো। পুরনো অ্যাপের উপরেই আপডেট হবে, ডেটা থাকবে।")
+      } catch (e: Exception) { pushUpdate("❌ ইনস্টলার খোলা যায়নি: ${e.message}") }
+     }
+    } catch (e: Exception) { pushUpdate("❌ ডাউনলোড ব্যর্থ: ${e.message}\nইন্টারনেট দেখে আবার চেষ্টা করো।") }
+   }.start()
+   return "⬇️ আপডেট ডাউনলোড শুরু…"
   }
   @JavascriptInterface fun copyText(t: String): String {
    val cm = getSystemService(ClipboardManager::class.java)

@@ -2,6 +2,16 @@
 
 Kali NetHunter গাইড অ্যাপ — নন-রুট (Rootless) ও রুট, দুই ফোনের জন্যই — MEHEBUB HASAN SHIMUL · CYBER TEAM HELP
 
+## v1.6.0 — Fullscreen অ্যাপ, টার্মিনাল+, ফোন টুলস
+- 📱 Fullscreen immersive (system bar লুকানো, swipe-এ দেখা যায়), portrait lock, splash screen — ওয়েবসাইটের মতো নয়, পুরো মোবাইল অ্যাপের মতো।
+- ⌨️ টার্মিনাল উন্নত: Tab completion + সাজেশন চিপ, alias (ll/cls/ports/myip/batt), env/PS1, কমান্ড চিপ, বাংলা error hint, root su টগল, Termux/nethunter ও bootkali পথ।
+- 📱 পুরো ডিভাইস তথ্য (CPU/RAM/storage/display/sensors/camera/battery), 🌐 Local/Public IP, Gateway/DNS, 🚀 স্পিড টেস্ট।
+- 🔓 গোপন সেটিংস: Developer Options/About/Battery Optimization/Autostart (MIUI)/Security/Accessibility সরাসরি খোলা, গোপন কোড কপি+ডায়ালার, Engineer Mode ও Super Permission (Magisk/Shizuku/ADB) গাইড — শুধু নিজের ফোন, সতর্কতাসহ।
+- ⚡ ফোন ফাস্ট: নিজের অ্যাপ ক্যাশ পরিষ্কার, স্টোরেজ বিশ্লেষণ, RAM অবস্থা — ভুয়া booster দাবি নেই; আসল মেথড (animation scale, autostart, debloat সতর্কতা) গাইড।
+- 🛡️ ভাইরাস/সন্দেহজনক অ্যাপ স্ক্যান: ইনস্টল করা অ্যাপের অনুমতি ও ইনস্টল উৎস যাচাই — ভাইরাস নিশ্চিত/মোছার ভুয়া দাবি নেই, Play Protect গাইড।
+- ✨ অ্যানিমেশন সবসময় অটো চলবে (অন/অফ বাটন সরানো হয়েছে)।
+- 🔄 **ইন-অ্যাপ আপডেট:** GitHub রিলিজ চেক → নতুন সংস্করণ থাকলে অ্যাপের ভিতরেই APK ডাউনলোড (progress %) → ইনস্টলার খোলে। প্রথমবার 'Install unknown apps' অনুমতি লাগবে (সেটিংস পেজ সরাসরি খোলে)। শুধু অফিসিয়াল রিলিজ APK।
+
 ## v1.5.0 — আসল টার্মিনাল, আলাদা পেজ, লক, NetHunter-ধাঁচের ডিজাইন
 - ⌨️ **আসল ইন-অ্যাপ টার্মিনাল (Android):** persistent Android `sh` shell; রুটেড ফোনে টগল দিয়ে `su` shell। আউটপুট streaming, ইতিহাস (⬆️/⬇️), clear, copy, stop, `cd`/`pwd` অবস্থা ও exit code। ধ্বংসাত্মক কমান্ডে নিশ্চিতকরণ; পাসওয়ার্ড/কুকি/কীস্টোর/অ্যাকাউন্ট ডেটা পড়ার কমান্ড ব্লক।
 - সৎ সীমা: Android shell সীমিত। Kali কমান্ডের জন্য Termux-এ NetHunter Rootless (`nethunter`) অথবা Full NetHunter থাকলে root shell-এ `bootkali` লাগবে। ব্রাউজারে আসল shell চলে না।
