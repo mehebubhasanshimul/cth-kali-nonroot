@@ -225,7 +225,7 @@ nav button{font-size:9.5px;padding:6px 1px}nav .ic{font-size:18px}
 <path class="circuitLine" d="M31 72 H40 M80 72 H89" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="4 4"></path>
 </svg><div><div class="brand">CTH <span>KALI</span></div><div class="pageName" id="pageName"> হোম</div></div>
 <div class="spacer"></div><button class="ghost" id="lockNowBtn" title="Lock"></button>
-<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn=" হোম" data-en=" Home"> হোম</span></button><button data-page="tools" role="tab"><span data-bn=" টুলস" data-en=" Tools"> টুলস</span></button><button data-page="terminal" role="tab"><span data-bn=" টার্মিনাল" data-en=" Terminal"> টার্মিনাল</span></button><button data-page="control" role="tab"><span data-bn=" কন্ট্রোল" data-en=" Control"> কন্ট্রোল</span></button><button data-page="network" role="tab"><span data-bn=" নেটওয়ার্ক" data-en=" Network"> নেটওয়ার্ক</span></button><button data-page="ai" role="tab"><span data-bn="AI সহকারী" data-en="AI Assistant">AI সহকারী</span></button><button data-page="flipper" role="tab"><span data-bn=" ফ্লিপার" data-en=" Flipper"> ফ্লিপার</span></button><button data-page="settings" role="tab"><span data-bn=" সেটিংস" data-en=" Settings"> সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle"> <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
+<button class="ghost" id="langBtn">EN</button></div><div id="tabbar" role="tablist"><button data-page="home" role="tab"><span data-bn=" হোম" data-en=" Home"> হোম</span></button><button data-page="tools" role="tab"><span data-bn=" টুলস" data-en=" Tools"> টুলস</span></button><button data-page="terminal" role="tab"><span data-bn=" টার্মিনাল" data-en=" Terminal"> টার্মিনাল</span></button><button data-page="control" role="tab"><span data-bn=" কন্ট্রোল" data-en=" Control"> কন্ট্রোল</span></button><button data-page="network" role="tab"><span data-bn=" নেটওয়ার্ক" data-en=" Network"> নেটওয়ার্ক</span></button><button data-page="ai" role="tab"><span data-bn="AI সহকারী" data-en="AI Assistant">AI সহকারী</span></button><button data-page="flash" role="tab"><span>⚡ Flashing</span></button><button data-page="flipper" role="tab"><span data-bn=" ফ্লিপার" data-en=" Flipper"> ফ্লিপার</span></button><button data-page="settings" role="tab"><span data-bn=" সেটিংস" data-en=" Settings"> সেটিংস</span></button></div><main id="appPages"><div class="page" id="page-home"><div class="pageTitle"> <span data-bn="হোম" data-en="Home">হোম</span></div><div class="logoWrap"><svg class="cthLogo" viewbox="0 0 120 120" role="img" aria-label="CTH Kali professional logo">
 <defs><lineargradient id="cthShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022c22"></stop><stop offset=".55" stop-color="#070408"></stop><stop offset="1" stop-color="#03141c"></stop></lineargradient>
 <lineargradient id="cthEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e676"></stop><stop offset="1" stop-color="#22d3ee"></stop></lineargradient></defs>
 <path d="M60 4 L104 20 V58 C104 86 86 104 60 116 C34 104 16 86 16 58 V20Z" fill="url(#cthShield)" stroke="url(#cthEdge)" stroke-width="4"></path>
@@ -288,6 +288,7 @@ nav button{font-size:9.5px;padding:6px 1px}nav .ic{font-size:18px}
 <button onclick="nat('termux')"><br>Termux</button>
 <button onclick="openKeX()"><br>KeX</button>
 </div></section>
+<section class="card pageCard"><h2>⚡ Android Flashing Tool</h2><p class="small">USB OTG + Shizuku, ADB/Fastboot, ROM/GSI/Root helper — শুধু নিজের unlocked ডিভাইসে।</p><button onclick="showPage('flash')">Flashing Tool খোলো</button></section>
 <section class="card pageCard"><h2> NetHunter ফিচার</h2>
 <p class="small">সব টুল শুধু নিজের ডিভাইস/নেটওয়ার্ক বা লিখিত অনুমতিপ্রাপ্ত ল্যাবে।</p>
 <div class="featureGrid">
@@ -439,7 +440,7 @@ nethunter kex &amp;</code><button onclick="cp(this)"> কপি</button>
 <button class="ghost" id="termCopyBtn"> আউটপুট কপি</button><button class="ghost" id="termClearBtn"> পরিষ্কার</button>
 </div>
 <div class="termShell"><div class="termHead"><span class="termDot" style="background:#00e676"></span><span class="termDot" style="background:#f59e0b"></span><span class="termDot" style="background:#22c55e"></span><b>cth@kali</b><span class="small">sh / su · নিজের ডিভাইস</span></div>
-<pre id="termOut">CTH KALI Terminal v2.0.0
+<pre id="termOut">CTH KALI Terminal v2.1.0
 ▶ চালু চাপো, অথবা কমান্ড লিখে Enter দাও।
 উদাহরণ: pwd · id · ls -la · uname -a
 Kali: Termux-এ nethunter · Full NetHunter: bootkali
@@ -617,7 +618,38 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 <div class="row"><button onclick="cpText('pkg install ollama -y')">কপি</button><button onclick="runTermux('pkg install ollama -y')">Termux-এ চালাও</button></div>
 <code class="cmd">ollama run qwen2.5:0.5b</code>
 <div class="row"><button onclick="cpText('ollama run qwen2.5:0.5b')">কপি</button><button onclick="runTermux('ollama run qwen2.5:0.5b')">Termux-এ চালাও</button></div>
-</section></div><div class="page" id="page-settings"><div class="pageTitle"> <span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></div><section class="card pageCard"><h2> কাস্টমাইজ</h2>
+</section></div>
+<div class="page" id="page-flash"><div class="pageTitle">⚡ Android Flashing Tool</div>
+<p class="pageSub">Non-root host phone · USB OTG / Shizuku · শুধু নিজের ডিভাইস, unlocked bootloader। Unlock/ARB/EDL bypass নেই।</p>
+<section class="card pageCard"><h2>সংযোগ যাচাই</h2>
+<div class="row"><button onclick="flashCall('flashUsbStatus')">USB ডিভাইস</button><button class="ghost" onclick="flashCall('flashUsbRequest')">USB অনুমতি</button>
+<button onclick="flashCall('flashShizukuStatus')">Shizuku অবস্থা</button><button class="ghost" onclick="flashCall('flashShizukuRequest')">Shizuku অনুমতি</button>
+<button onclick="flashCall('flashBinaryStatus')">adb/fastboot চেক</button></div></section>
+<section class="card pageCard"><h2>ব্র্যান্ড প্রোফাইল ও নিরাপত্তা</h2>
+<select id="flashBrand" onchange="flashProfile()" style="width:100%;padding:12px;border-radius:12px">
+<option>Xiaomi / Redmi / POCO</option><option>Realme</option><option>OPPO</option><option>Nothing</option><option>OnePlus</option><option>Generic AOSP</option></select>
+<p class="small" id="flashProfileTxt"></p>
+<label class="chk"><input type="checkbox" id="flashOwn"><span>এটা আমার নিজের ডিভাইস, bootloader অফিসিয়ালভাবে unlocked, ব্যাকআপ নিয়েছি</span></label>
+<label class="chk"><input type="checkbox" id="flashFileOk"><span>ফাইল এই মডেলেরই (codename মিলেছে), ARB/ভার্সন যাচাই করেছি</span></label>
+<input id="flashConfirm" placeholder="ফ্ল্যাশ করতে FLASH লিখো" style="width:100%;padding:12px;border-radius:12px;margin-top:8px"></section>
+<section class="card pageCard"><h2>ROM / Root / GSI কমান্ড বানাও</h2>
+<select id="flashMode" style="width:100%;padding:12px;border-radius:12px">
+<option value="devices">ADB devices চেক</option><option value="fastbootDevices">Fastboot devices চেক</option>
+<option value="sideload">Recovery ROM sideload (.zip)</option><option value="boot">boot.img ফ্ল্যাশ (Magisk/KernelSU/APatch patched)</option>
+<option value="initboot">init_boot.img ফ্ল্যাশ (patched)</option><option value="gsi">GSI system.img ফ্ল্যাশ</option>
+<option value="vbmeta">vbmeta verification বন্ধ (GSI-এর জন্য, ঝুঁকি)</option><option value="format">userdata format (সব ডেটা মুছবে)</option>
+<option value="arb">Xiaomi ARB তথ্য চেক</option><option value="edl">Fastboot থেকে EDL reboot (ডিভাইস সাপোর্ট করলে)</option></select>
+<input id="flashFile" placeholder="ফাইলের পথ/নাম, যেমন /sdcard/Download/boot.img" style="width:100%;padding:12px;border-radius:12px;margin-top:8px">
+<div class="row" style="margin-top:10px"><button onclick="flashBuild()">কমান্ড বানাও</button><button class="ghost" onclick="flashCopy()">কপি করো</button>
+<button onclick="flashRun()">▶ চালাও</button></div>
+<p class="small">Root helper: আগে Magisk/KernelSU/APatch অ্যাপে নিজের boot/init_boot patch করো, তারপর patched ফাইল ফ্ল্যাশ করো। Payload extractor: Termux-এ payload-dumper-go দিয়ে payload.bin থেকে boot/init_boot বের করো।</p></section>
+<section class="card pageCard"><h2>Fastboot স্ক্রিপ্ট (.sh/.bat) পার্সার</h2>
+<input type="file" id="flashScriptFile" accept=".sh,.bat,.txt" onchange="flashScript(this)">
+<textarea id="flashScriptTxt" rows="5" placeholder="অথবা স্ক্রিপ্ট এখানে বসাও" style="width:100%;border-radius:12px;padding:10px"></textarea>
+<button onclick="flashParse()">স্ক্রিপ্ট যাচাই করো</button></section>
+<section class="card pageCard"><h2>লাইভ কনসোল</h2><pre id="flashOut" style="min-height:180px;max-height:320px;overflow:auto">Flashing Tool রেডি। আগে USB/Shizuku/adb-fastboot চেক করো।</pre></section>
+</div>
+<div class="page" id="page-settings"><div class="pageTitle"> <span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></div><section class="card pageCard"><h2> কাস্টমাইজ</h2>
 <div class="setRow"><span> নিজের অ্যাকসেন্ট রঙ</span><span class="row"><input type="color" id="setAccent" value="#00e676"><button class="ghost" id="clearAccent">থিমের রঙ</button></span></div>
 <p class="small">থিম, ভাষা ও শব্দ নিচের মূল সেটিংসে আছে। সাইজ লক করা — ছোট/বড় হবে না, জুম হবে না। অ্যানিমেশন সবসময় অটো চলবে।</p></section>
 <section class="card pageCard"><h2> অ্যাপ লক</h2>
@@ -658,7 +690,7 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 </svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
-<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v2.0.0</b> · CTH KALI NON-ROOT</p>
+<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v2.1.0</b> · CTH KALI NON-ROOT</p>
 <div class="row" style="justify-content:center">
 <button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')"> GitHub</button>
 <button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')"> Portfolio</button>
@@ -695,7 +727,7 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 <button class="ghost" onclick="showPage('network')">নেটওয়ার্ক টুলস</button></div></section>
 </div></main><footer>CTH KALI NON-ROOT · MEHEBUB HASAN SHIMUL · CYBER TEAM HELP<br><span data-bn="শেখার জন্য, অনুমতি নিয়ে ব্যবহার করো" data-en="For learning, use with permission"></span></footer>
 
-<nav id="bottomNav" aria-label="Main"><button data-page="home"><span class="ic"></span><span data-bn="হোম" data-en="Home">হোম</span></button><button data-page="tools"><span class="ic"></span><span data-bn="টুলস" data-en="Tools">টুলস</span></button><button data-page="terminal"><span class="ic"></span><span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></button><button data-page="control"><span class="ic"></span><span data-bn="কন্ট্রোল" data-en="Control">কন্ট্রোল</span></button><button data-page="network"><span class="ic"></span><span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></button><button data-page="ai"><span class="ic"></span><span data-bn="AI" data-en="AI">AI</span></button><button data-page="flipper"><span class="ic"></span><span data-bn="ফ্লিপার" data-en="Flipper">ফ্লিপার</span></button><button data-page="settings"><span class="ic"></span><span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button></nav><script>
+<nav id="bottomNav" aria-label="Main"><button data-page="home"><span class="ic"></span><span data-bn="হোম" data-en="Home">হোম</span></button><button data-page="tools"><span class="ic"></span><span data-bn="টুলস" data-en="Tools">টুলস</span></button><button data-page="terminal"><span class="ic"></span><span data-bn="টার্মিনাল" data-en="Terminal">টার্মিনাল</span></button><button data-page="control"><span class="ic"></span><span data-bn="কন্ট্রোল" data-en="Control">কন্ট্রোল</span></button><button data-page="network"><span class="ic"></span><span data-bn="নেটওয়ার্ক" data-en="Network">নেটওয়ার্ক</span></button><button data-page="ai"><span class="ic"></span><span data-bn="AI" data-en="AI">AI</span></button><button data-page="flash"><span class="ic">⚡</span><span>Flash</span></button><button data-page="flipper"><span class="ic"></span><span data-bn="ফ্লিপার" data-en="Flipper">ফ্লিপার</span></button><button data-page="settings"><span class="ic"></span><span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button></nav><script>
 /* ===== Linux animated background engine (settings-aware, low-end friendly) ===== */
 var SETTINGS_KEY='cthKaliSettings';
 var lowEnd=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
@@ -856,7 +888,7 @@ function powerInfo(){var o=document.getElementById('powerOut'),fill=document.get
  }).catch(function(){o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':' Battery info unavailable in this browser. Use the Android app.'});}
  else{o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':' Battery info unavailable in this browser. The Android app shows full info.'}}
 /* ===== Developer: update check (honest) ===== */
-var APP_VERSION='2.0.0';
+var APP_VERSION='2.1.0';
 function cmpVer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
  for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
 function checkUpdate(){var o=document.getElementById('updOut');
@@ -997,7 +1029,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
 </script>
 <script>
 /* ===== v1.8.0 page router ===== */
-var PAGE_NAMES={home:' হোম',tools:' টুলস',terminal:' টার্মিনাল',control:' ফোন কন্ট্রোল',network:' নেটওয়ার্ক',ai:'AI সহকারী',flipper:' ফ্লিপার হাব',settings:' সেটিংস'};
+var PAGE_NAMES={home:' হোম',tools:' টুলস',terminal:' টার্মিনাল',control:' ফোন কন্ট্রোল',network:' নেটওয়ার্ক',ai:'AI সহকারী',flipper:' ফ্লিপার হাব',flash:'⚡ Flashing Tool',settings:' সেটিংস'};
 function showPage(name){
  if(!PAGE_NAMES[name])name='home';
  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='page-'+name)});
@@ -1390,7 +1422,7 @@ document.querySelectorAll('#bottomNav button').forEach(function(b){var ic=b.quer
 var bigMap=['wifi','bt','root','batt'];
 document.querySelectorAll('.bigIcon').forEach(function(e,i){e.innerHTML=svgIcon(bigMap[i]||'zap')});
 document.querySelectorAll('.fi,.hi').forEach(function(e){e.innerHTML=svgIcon('shield')});
-var PAGE_NAMES={home:'হোম',tools:'টুলস',terminal:'টার্মিনাল',control:'ফোন কন্ট্রোল',network:'নেটওয়ার্ক',ai:'AI সহকারী',flipper:'ফ্লিপার হাব',settings:'সেটিংস'};
+var PAGE_NAMES={home:'হোম',tools:'টুলস',terminal:'টার্মিনাল',control:'ফোন কন্ট্রোল',network:'নেটওয়ার্ক',ai:'AI সহকারী',flipper:'ফ্লিপার হাব',flash:'⚡ Flashing Tool',settings:'সেটিংস'};
 /* Local AI knowledge */
 var AI_KB=[
 [/nmap|স্ক্যান|scan/, 'নিজের নেটওয়ার্কে ডিভাইস দেখতে Kali/Termux-এ চালাও:', 'nmap -sn 192.168.1.0/24'],
@@ -1426,7 +1458,7 @@ function aiSend(){var i=document.getElementById('aiIn');if(!i)return;var v=i.val
 (function(){var i=document.getElementById('aiIn');if(i)i.addEventListener('keydown',function(e){if(e.key==='Enter')aiSend()})})();
 aiAdd('আমি CTH লোকাল AI — অফলাইনে চলি। কোন টুল চালাতে চাও বলো, কমান্ডসহ বলে দেবো।',false,'');
 </script><style>
-/* ===== v2.0.0 Kali blue + green dragon professional theme ===== */
+/* ===== v2.1.0 Kali blue + green dragon professional theme ===== */
 :root{--accent:#2f81f7;--accent2:#00e676}
 body{background:radial-gradient(900px 520px at 85% -10%,rgba(47,129,247,.32),transparent),radial-gradient(700px 500px at -10% 30%,rgba(0,230,118,.16),transparent),#020b18!important}
 .card{background:linear-gradient(160deg,rgba(4,26,52,.95),rgba(2,18,24,.96))!important;border-color:rgba(47,129,247,.45)!important}
@@ -1441,7 +1473,7 @@ nav button.on,#tabbar button.on{color:#00e676!important;background:rgba(47,129,2
 .scoreBig{color:#00e676}
 nav button{font-size:9px;padding:6px 0}
 </style><script>
-/* ===== v2.0.0 Flipper hub + connected devices + security score ===== */
+/* ===== v2.1.0 Flipper hub + connected devices + security score ===== */
 function flipperOut(t){var e=document.getElementById('flipperOut');if(e)e.textContent=t}
 window.onFlipperResult=function(t){flipperOut(t)};
 function flipperCall(key){
@@ -1742,5 +1774,40 @@ window.vmApply=function(){save();
  if(window.cpText)cpText(cmd);log('VM apply: command generated & copied')};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+</script>
+
+<script>
+/* ===== v2.1.0 Android Flashing Tool ===== */
+function flashLog(t){var o=document.getElementById('flashOut');if(o){o.textContent+= "\n"+t;o.scrollTop=o.scrollHeight}}
+window.onFlashData=function(t){flashLog(t)};
+function flashCall(fn){var o=document.getElementById('flashOut');
+ if(window.CTHNative&&CTHNative[fn]){o.textContent=CTHNative[fn]()}
+ else o.textContent='এই ফিচার Android অ্যাপে চলবে (USB Host/Shizuku)। ব্রাউজারে শুধু কমান্ড বানানো যাবে।'}
+var FLASH_PROFILES={
+ 'Xiaomi / Redmi / POCO':'Xiaomi: codename + ARB যাচাই বাধ্যতামূলক। HyperOS/MIUI-তে init_boot আলাদা থাকতে পারে। Fastboot ROM .tgz খুলে flash_all স্ক্রিপ্ট পার্স করো; flash_all_lock চালিও না (bootloader lock হয়ে যাবে)।',
+ 'Realme':'Realme: bootloader unlock অফিসিয়াল পদ্ধতিতে, vbmeta/verity সাবধান। সঠিক মডেলের OFP/ROM ছাড়া ফ্ল্যাশ নয়।',
+ 'OPPO':'OPPO: অনেক মডেলে fastboot সীমিত। অফিসিয়াল টুল/রিকভারি পদ্ধতি আগে যাচাই করো।',
+ 'Nothing':'Nothing: fastboot/fastbootd দুটোই লাগতে পারে। স্লট (a/b) যাচাই করে ফ্ল্যাশ করো।',
+ 'OnePlus':'OnePlus: MSM/EDL auth bypass নেই। Fastboot ROM ও স্লট যাচাই করো।',
+ 'Generic AOSP':'AOSP/GSI: Treble সাপোর্ট, dynamic partition ও vbmeta যাচাই করো। GSI ফ্ল্যাশে userdata format লাগতে পারে।'};
+function flashProfile(){var b=document.getElementById('flashBrand').value;document.getElementById('flashProfileTxt').textContent=FLASH_PROFILES[b]||''}
+function flashCmd(){var m=document.getElementById('flashMode').value,f=(document.getElementById('flashFile').value||'').trim();
+ var map={devices:'adb devices',fastbootDevices:'fastboot devices',sideload:'adb sideload '+(f||'rom.zip'),
+ boot:'fastboot flash boot '+(f||'boot.img'),initboot:'fastboot flash init_boot '+(f||'init_boot.img'),
+ gsi:'fastboot flash system '+(f||'system.img'),vbmeta:'fastboot --disable-verity --disable-verification flash vbmeta '+(f||'vbmeta.img'),
+ format:'fastboot -w',arb:'fastboot getvar anti',edl:'fastboot oem edl'};return map[m]||''}
+function flashBuild(){var c=flashCmd();document.getElementById('flashOut').textContent='$ '+c+"\n\nসতর্কতা: নিজের unlocked ডিভাইস + সঠিক মডেলের ফাইল ছাড়া চালিও না। GSI/vbmeta/format-এ ডেটা মুছতে/বুটলুপ হতে পারে।";return c}
+function flashCopy(){var c=flashBuild();if(navigator.clipboard)navigator.clipboard.writeText(c);flashLog('কপি হয়েছে: '+c)}
+function flashRun(){var c=flashCmd();
+ var ok=document.getElementById('flashOwn').checked&&document.getElementById('flashFileOk').checked&&document.getElementById('flashConfirm').value.trim()==='FLASH';
+ var safe=/devices|getvar/.test(c);
+ if(!safe&&!ok){flashLog('⛔ আগে দুইটা চেকবক্স টিক দাও আর FLASH লিখো।');return}
+ if(window.CTHNative&&CTHNative.flashRun){flashLog(CTHNative.flashRun(c,ok))}
+ else flashLog('ব্রাউজারে চালানো যাবে না। Termux-এ চালাও:\npkg install android-tools\n'+c)}
+function flashParse(){var t=document.getElementById('flashScriptTxt').value;
+ if(window.CTHNative&&CTHNative.flashParseScript){document.getElementById('flashOut').textContent=CTHNative.flashParseScript(t)}
+ else{var lines=t.split(/\n/).filter(function(l){return /^\s*(fastboot|adb)\s/.test(l)});document.getElementById('flashOut').textContent=lines.length+'টি কমান্ড:\n'+lines.join('\n')}}
+function flashScript(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('flashScriptTxt').value=r.result;flashParse()};r.readAsText(f)}
+document.addEventListener('DOMContentLoaded',function(){try{flashProfile()}catch(e){}});
 </script>
 </body></html>

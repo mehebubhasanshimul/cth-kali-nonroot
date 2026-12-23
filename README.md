@@ -111,3 +111,11 @@ APK বিল্ডের জন্য: রিপোতে `.github/workflows/bu
 
 ## v2.0.0
 Stryker-style dark cards/blue accents (original CTH branding), hamburger drawer, Settings sections (Engine/WiFi/Local Network/Privacy/System), VM page with resources/auto-tune/benchmark/experiments (applies via Termux/QEMU command), About card, hide-MAC toggle, debug log viewer. Authorized own-network tools only; no deauth/WPS cracking/credential theft/exploitation.
+
+## v2.1.0 Android Flashing Tool
+- Dashboard tab ⚡ Flashing: USB Host API (OTG enumeration/permission), Shizuku API 13.1.5 (status/permission), adb/fastboot binary check + allowlisted execution with live console.
+- Brand profiles: Xiaomi/Redmi/POCO, Realme, OPPO, Nothing, OnePlus, AOSP. ROM sideload, boot/init_boot root helper, GSI/vbmeta/format, Xiaomi ARB info, normal EDL reboot command, .sh/.bat script parser.
+- Safety: own device + officially unlocked bootloader + backup + correct codename + type FLASH. No unlock/ARB/EDL/auth bypass.
+- Structure: `android/app/src/main/java/com/cyberteamhelp/kalinonroot/FlashEngine.kt`, `MainActivity.kt` bridge, `assets/index.html` UI, `res/xml/usb_device_filter.xml`.
+- Dependencies: Material 1.12.0, Shizuku api/provider 13.1.5. Manifest: usb.host feature, storage (legacy), Shizuku provider.
+- Termux: `pkg install android-tools` for adb/fastboot; Android sandbox may block cross-app binary execution — command copy fallback included.

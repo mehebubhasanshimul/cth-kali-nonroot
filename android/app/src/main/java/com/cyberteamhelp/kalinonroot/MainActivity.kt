@@ -365,7 +365,7 @@ class MainActivity : AppCompatActivity() {
     .toString()
   }
 
-  @JavascriptInterface fun appVersion(): String = "2.0.0"
+  @JavascriptInterface fun appVersion(): String = "2.1.0"
   @JavascriptInterface fun terminalStart(root: Boolean): String = startTerminalInternal(root)
   @JavascriptInterface fun terminalStop(): String {
    stopTerminalInternal(); pushTerminalState("⏹️ থামানো")
@@ -1197,6 +1197,15 @@ class MainActivity : AppCompatActivity() {
    add(suPaths().isEmpty(), 10, "Root নেই (আক্রমণের ঝুঁকি কম)")
    return org.json.JSONObject().put("score", score).put("items", org.json.JSONArray(items)).toString()
   }
+
+  private fun pushFlash(t:String)=runOnUiThread{ if(::web.isInitialized) web.evaluateJavascript("window.onFlashData && window.onFlashData("+org.json.JSONObject.quote(t)+")",null) }
+  @JavascriptInterface fun flashUsbStatus():String=FlashEngine.usbStatus(this@MainActivity)
+  @JavascriptInterface fun flashUsbRequest():String=FlashEngine.requestUsb(this@MainActivity)
+  @JavascriptInterface fun flashShizukuStatus():String=FlashEngine.shizukuStatus()
+  @JavascriptInterface fun flashShizukuRequest():String=FlashEngine.shizukuRequest()
+  @JavascriptInterface fun flashBinaryStatus():String=FlashEngine.binaryStatus(this@MainActivity)
+  @JavascriptInterface fun flashParseScript(text:String):String=FlashEngine.parseScript(text)
+  @JavascriptInterface fun flashRun(command:String,confirmed:Boolean):String=FlashEngine.run(this@MainActivity,command,confirmed){pushFlash(it)}
   @JavascriptInterface fun copyText(t: String): String {
    val cm = getSystemService(ClipboardManager::class.java)
    cm.setPrimaryClip(ClipData.newPlainText("cmd", t)); return "কপি হয়েছে"
