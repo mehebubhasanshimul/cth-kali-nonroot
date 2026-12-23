@@ -119,3 +119,10 @@ Stryker-style dark cards/blue accents (original CTH branding), hamburger drawer,
 - Structure: `android/app/src/main/java/com/cyberteamhelp/kalinonroot/FlashEngine.kt`, `MainActivity.kt` bridge, `assets/index.html` UI, `res/xml/usb_device_filter.xml`.
 - Dependencies: Material 1.12.0, Shizuku api/provider 13.1.5. Manifest: usb.host feature, storage (legacy), Shizuku provider.
 - Termux: `pkg install android-tools` for adb/fastboot; Android sandbox may block cross-app binary execution — command copy fallback included.
+
+
+## v2.1.1 — আপডেট পপআপ + uninstall ছাড়া আপডেট
+
+- নতুন রিলিজ থাকলেই অ্যাপ খুললে আপডেট পপআপ (সর্বশেষ সংস্করণে পপআপ আসবে না), ডাউনলোড progress সহ, FileProvider দিয়ে ইনস্টলার।
+- Stable signing key (`android/app/debug.keystore.b64`) — প্রতি Actions বিল্ডে একই key, তাই v2.1.1 থেকে পরের আপডেট uninstall ছাড়াই ডেটা রেখে হবে।
+- ⚠️ v2.1.0 বা আগের random-signed বিল্ড থেকে v2.1.1 লাগাতে একবার uninstall লাগতে পারে।

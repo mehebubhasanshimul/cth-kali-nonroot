@@ -440,7 +440,7 @@ nethunter kex &amp;</code><button onclick="cp(this)"> কপি</button>
 <button class="ghost" id="termCopyBtn"> আউটপুট কপি</button><button class="ghost" id="termClearBtn"> পরিষ্কার</button>
 </div>
 <div class="termShell"><div class="termHead"><span class="termDot" style="background:#00e676"></span><span class="termDot" style="background:#f59e0b"></span><span class="termDot" style="background:#22c55e"></span><b>cth@kali</b><span class="small">sh / su · নিজের ডিভাইস</span></div>
-<pre id="termOut">CTH KALI Terminal v2.1.0
+<pre id="termOut">CTH KALI Terminal v2.1.1
 ▶ চালু চাপো, অথবা কমান্ড লিখে Enter দাও।
 উদাহরণ: pwd · id · ls -la · uname -a
 Kali: Termux-এ nethunter · Full NetHunter: bootkali
@@ -690,7 +690,7 @@ Kali: Termux-এ nethunter · Full NetHunter: bootkali
 </svg></div>
 <div class="devName">MEHEBUB HASAN SHIMUL</div>
 <div class="sub">CYBER TEAM HELP</div>
-<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v2.1.0</b> · CTH KALI NON-ROOT</p>
+<p class="small"><span data-bn="সংস্করণ" data-en="Version"></span>: <b id="appVer">v2.1.1</b> · CTH KALI NON-ROOT</p>
 <div class="row" style="justify-content:center">
 <button class="ghost" onclick="openLink('https://github.com/mehebubhasanshimul')"> GitHub</button>
 <button class="ghost" onclick="openLink('https://mehebubhasanshimul-official-portfol.vercel.app')"> Portfolio</button>
@@ -888,7 +888,7 @@ function powerInfo(){var o=document.getElementById('powerOut'),fill=document.get
  }).catch(function(){o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য পাবে।':' Battery info unavailable in this browser. Use the Android app.'});}
  else{o.textContent=lang==='bn'?' এই ব্রাউজারে ব্যাটারি তথ্য পাওয়া যায় না। Android অ্যাপে আসল তথ্য (তাপমাত্রা/ভোল্টেজ/হেলথসহ) পাবে।':' Battery info unavailable in this browser. The Android app shows full info.'}}
 /* ===== Developer: update check (honest) ===== */
-var APP_VERSION='2.1.0';
+var APP_VERSION='2.1.1';
 function cmpVer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);
  for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return 1;if((x[i]||0)<(y[i]||0))return -1}return 0}
 function checkUpdate(){var o=document.getElementById('updOut');
@@ -901,7 +901,7 @@ function checkUpdate(){var o=document.getElementById('updOut');
  if(!r.ok)throw new Error(r.status);return r.json()})
  .then(function(j){if(!j)return;var tag=(j.tag_name||'').replace(/^v/,'');
  var asset=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name||'')})[0];
- window._updateApkUrl=asset?asset.browser_download_url:'';
+ window._updateApkUrl=asset?asset.browser_download_url:'';if(tag&&cmpVer(tag,APP_VERSION)>0&&window.showUpdPopup)showUpdPopup(tag,window._updateApkUrl,j.body||'');
  var db=document.getElementById('updDownloadBtn');
  if(db)db.style.display=(tag&&cmpVer(tag,APP_VERSION)>0&&window._updateApkUrl)?'':'none';
  o.textContent=(tag&&cmpVer(tag,APP_VERSION)>0)
@@ -1320,8 +1320,10 @@ function secretCode(btn){
 
 window.onUpdateProgress=function(t){
  var o=document.getElementById('updOut');if(o)o.textContent=t;
- var m=String(t).match(/(\d+)%/);var bar=document.getElementById('updBar');
- if(bar)bar.style.width=(m?m[1]:/শেষ|ইনস্টলার/.test(t)?100:0)+'%';
+ var ps=document.getElementById('updPopStatus');if(ps)ps.textContent=t;
+ var m=String(t).match(/(\d+)%/);var w=(m?m[1]:/শেষ|ইনস্টলার/.test(t)?100:0)+'%';
+ var bar=document.getElementById('updBar');if(bar)bar.style.width=w;
+ var pb=document.getElementById('updPopBar');if(pb)pb.style.width=w;
 };
 function downloadUpdateApk(){
  var url=window._updateApkUrl||'https://github.com/mehebubhasanshimul/cth-kali-nonroot/releases/latest/download/app-debug.apk';
@@ -1809,5 +1811,53 @@ function flashParse(){var t=document.getElementById('flashScriptTxt').value;
  else{var lines=t.split(/\n/).filter(function(l){return /^\s*(fastboot|adb)\s/.test(l)});document.getElementById('flashOut').textContent=lines.length+'টি কমান্ড:\n'+lines.join('\n')}}
 function flashScript(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('flashScriptTxt').value=r.result;flashParse()};r.readAsText(f)}
 document.addEventListener('DOMContentLoaded',function(){try{flashProfile()}catch(e){}});
+</script>
+
+<style>
+@keyframes updPopIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes updGlow{0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 28px rgba(34,197,94,.35)}}
+#updPopup>div{animation:updPopIn .38s cubic-bezier(.2,.9,.25,1.2),updGlow 2.6s ease-in-out infinite;background:linear-gradient(160deg,#0d2138,#081426 60%,#0a1f18)!important}
+#updPopDownload{background:linear-gradient(90deg,#16a34a,#22c55e,#0ea5e9);background-size:200% 100%;transition:transform .15s}
+#updPopDownload:active{transform:scale(.97)}
+#updPopBar{background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .3s ease}
+@media(prefers-reduced-motion:reduce){#updPopup>div{animation:none}}
+</style>
+<!-- v2.1.1 update popup: only when newer release exists -->
+<div id="updPopup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px">
+ <div style="width:100%;max-width:380px;max-height:82dvh;overflow:auto;background:#0b1626;border:1px solid #1f6f4a;border-radius:18px;padding:20px;color:#e8f5ee;box-shadow:0 18px 50px rgba(0,0,0,.6)">
+  <div style="font-size:20px;font-weight:800">⬆️ নতুন আপডেট আছে</div>
+  <div id="updPopVer" style="margin:8px 0;color:#7ee2a8;font-weight:700"></div>
+  <div id="updPopNotes" style="font-size:13.5px;line-height:1.55;white-space:pre-wrap"></div>
+  <p style="font-size:13px;line-height:1.55;color:#ffd98a">⚠️ পুরনো (v2.1.0 বা আগের) অ্যাপ থেকে এইবার একবার uninstall করে লাগাতে হতে পারে, কারণ সাইনিং key বদলেছে। v2.1.1 থেকে পরের সব আপডেট uninstall ছাড়াই, ডেটা রেখে হবে।</p>
+  <div class="bar" style="margin:10px 0"><i id="updPopBar"></i></div>
+  <div id="updPopStatus" style="font-size:13px;min-height:18px"></div>
+  <div style="display:flex;gap:10px;margin-top:14px">
+   <button id="updPopDownload" style="flex:1;padding:13px;border-radius:12px;border:0;background:#16a34a;color:#fff;font-weight:800" onclick="downloadUpdateApk()">⬇️ ডাউনলোড ও আপডেট</button>
+   <button style="padding:13px 16px;border-radius:12px;border:1px solid #335;background:#12233d;color:#dbeafe" onclick="closeUpdPopup()">পরে</button>
+  </div>
+ </div>
+</div>
+<script>
+function closeUpdPopup(){var p=document.getElementById('updPopup');if(p)p.style.display='none';
+ try{localStorage.setItem('cthKaliUpdSnooze',Date.now())}catch(e){}}
+function showUpdPopup(tag,url,notes){
+ if(!tag||cmpVer(tag,APP_VERSION)<=0)return; /* latest: no popup */
+ window._updateApkUrl=url||window._updateApkUrl||'';
+ var v=document.getElementById('updPopVer');if(v)v.textContent='v'+APP_VERSION+' → v'+tag;
+ var n=document.getElementById('updPopNotes');
+ if(n)n.textContent=String(notes||'').slice(0,420);
+ var p=document.getElementById('updPopup');if(p)p.style.display='flex';
+ var db=document.getElementById('updDownloadBtn');if(db)db.style.display='';
+}
+(function(){try{
+ var snooze=+localStorage.getItem('cthKaliUpdSnooze')||0;
+ if(Date.now()-snooze<21600000)return; /* পরে চাপলে ৬ ঘণ্টা চুপ */
+ fetch('https://api.github.com/repos/mehebubhasanshimul/cth-kali-nonroot/releases/latest')
+ .then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
+  var tag=(j.tag_name||'').replace(/^v/,'');
+  var asset=(j.assets||[]).filter(function(a){return /\.apk$/i.test(a.name||'')})[0];
+  showUpdPopup(tag,asset?asset.browser_download_url:'',j.body||'');
+ }).catch(function(){});
+}catch(e){}})();
 </script>
 </body></html>
