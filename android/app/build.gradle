@@ -1,14 +1,51 @@
-plugins{id 'com.android.application';id 'org.jetbrains.kotlin.android'}
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
 // Stable signing: same key every GitHub Actions build -> updates install
 // in place, no uninstall, data kept (after one-time switch from old
 // random-signed builds). Keystore stored base64 (text push only).
-def stableKeystore=file("$buildDir/stable-debug.keystore.p12")
+def stableKeystore = file("$buildDir/stable-debug.keystore.p12")
 stableKeystore.parentFile.mkdirs()
-stableKeystore.bytes=file('debug.keystore.b64').text.replaceAll(/\s/,'').decodeBase64()
-android{namespace 'com.cyberteamhelp.kalinonroot';compileSdk 34
- defaultConfig{applicationId 'com.cyberteamhelp.kalinonroot';minSdk 24;targetSdk 34;versionCode 14;versionName '2.1.1'}
- signingConfigs{debug{storeFile stableKeystore;storePassword 'android';keyAlias 'androiddebugkey';keyPassword 'android';storeType 'PKCS12'}}
- buildTypes{debug{signingConfig signingConfigs.debug}release{minifyEnabled false;signingConfig signingConfigs.debug}}
- compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
- kotlinOptions{jvmTarget='17'}}
-dependencies{implementation 'androidx.core:core-ktx:1.13.1';implementation 'androidx.appcompat:appcompat:1.7.0';implementation 'com.google.android.material:material:1.12.0';implementation 'dev.rikka.shizuku:api:13.1.5';implementation 'dev.rikka.shizuku:provider:13.1.5'}
+stableKeystore.bytes = file('debug.keystore.b64').text.replaceAll(/\s/, '').decodeBase64()
+
+android {
+    namespace 'com.cyberteamhelp.kalinonroot'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.cyberteamhelp.kalinonroot'
+        minSdk 24
+        targetSdk 34
+        versionCode 14
+        versionName '2.1.1'
+    }
+    signingConfigs {
+        debug {
+            storeFile stableKeystore
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+            storeType 'PKCS12'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}
